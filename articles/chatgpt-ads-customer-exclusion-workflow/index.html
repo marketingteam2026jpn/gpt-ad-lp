@@ -1,0 +1,116 @@
+<!doctype html><html lang="ja"><head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W62G2NT3');</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChatGPT広告の既存顧客除外｜CRMリストの更新と確認｜GPT広告専門店</title><meta name="description" content="ChatGPT広告で新規顧客向けの配信から既存顧客を除外するときに、CRMの抽出条件、使える識別子、追加・削除・置換の選び方を整理します。包含との件数条件の違い、処理完了とキャンペーン設定の確認、個別の照合を行わず運用状況を確認する記入表を紹介します。"><link rel="canonical" href="https://ads.ikigaiinc.com/articles/chatgpt-ads-customer-exclusion-workflow/"><meta property="og:locale" content="ja_JP"><meta property="og:type" content="article"><meta property="og:site_name" content="GPT広告専門店"><meta property="og:title" content="ChatGPT広告の既存顧客除外｜CRMリストの更新と確認"><meta property="og:description" content="ChatGPT広告で新規顧客向けの配信から既存顧客を除外するときに、CRMの抽出条件、使える識別子、追加・削除・置換の選び方を整理します。包含との件数条件の違い、処理完了とキャンペーン設定の確認、個別の照合を行わず運用状況を確認する記入表を紹介します。"><meta property="og:url" content="https://ads.ikigaiinc.com/articles/chatgpt-ads-customer-exclusion-workflow/"><meta property="og:image" content="https://ads.ikigaiinc.com/articles/assets/chatgpt-ads-customer-exclusion-workflow.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="760"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#10131A"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/articles/assets/style.css"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="manifest" href="/site.webmanifest">
+<style>.prose ul.checklist{list-style:none}.prose ul.checklist li{position:relative;padding-left:28px}.prose ul.checklist li::before{content:"";position:absolute;left:0;top:.6em;width:14px;height:14px;border:2px solid var(--ink);border-radius:3px}.prose pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.9;margin:24px 0}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "ChatGPT広告の既存顧客除外｜CRMリストの更新と確認", "description": "ChatGPT広告で新規顧客向けの配信から既存顧客を除外するときに、CRMの抽出条件、使える識別子、追加・削除・置換の選び方を整理します。包含との件数条件の違い、処理完了とキャンペーン設定の確認、個別の照合を行わず運用状況を確認する記入表を紹介します。", "mainEntityOfPage": "https://ads.ikigaiinc.com/articles/chatgpt-ads-customer-exclusion-workflow/", "url": "https://ads.ikigaiinc.com/articles/chatgpt-ads-customer-exclusion-workflow/", "datePublished": "2026-12-01T00:00:00+09:00", "dateModified": "2026-12-01T00:00:00+09:00", "inLanguage": "ja", "author": {"@type": "Organization", "name": "GPT広告専門店", "url": "https://ads.ikigaiinc.com/"}, "publisher": {"@type": "Organization", "name": "株式会社Ikigai", "url": "https://ikigaiinc.com"}, "image": "https://ads.ikigaiinc.com/articles/assets/chatgpt-ads-customer-exclusion-workflow.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ads.ikigaiinc.com/"}, {"@type": "ListItem", "position": 2, "name": "記事一覧", "item": "https://ads.ikigaiinc.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "ChatGPT広告の既存顧客除外｜CRMリストの更新と確認", "item": "https://ads.ikigaiinc.com/articles/chatgpt-ads-customer-exclusion-workflow/"}]}]}</script></head><body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W62G2NT3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><a class="skip" href="#main">本文へ移動</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/">GPT広告専門店<span>.</span><small>by 株式会社Ikigai</small></a><nav aria-label="メインナビゲーション"><a href="/articles/">記事一覧</a><a class="button small" href="/#cta">相談する <span aria-hidden="true">↗</span></a></nav></div></header><main id="main"><div class="wrap"><nav class="breadcrumbs" aria-label="パンくず"><a href="/">ホーム</a><span>/</span><a href="/articles/">記事一覧</a><span>/</span><span>配信設計</span></nav><header class="article-heading"><p class="eyebrow">CHATGPT ADS GUIDE <span>配信設計</span></p><h1>ChatGPT広告の既存顧客除外｜CRMリストの更新と確認</h1><div class="byline"><span>企画・編集：GPT広告専門店（株式会社Ikigai）</span><time datetime="2026-12-01">公開：2026年12月1日／情報確認：2026年11月30日</time></div><p class="lead">ChatGPT広告で新規顧客向けの配信から既存顧客を除外するときに、CRMの抽出条件、使える識別子、追加・削除・置換の選び方を整理します。</p></header><div class="reading-layout"><aside class="toc"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">この記事の結論</a></li><li><a href="#s2">CRMで除外する顧客の条件を先に決める</a></li><li><a href="#s3">除外、包含、入札調整で違う条件を確認する</a></li><li><a href="#s4">利用できるデータと管理する担当を確認する</a></li><li><a href="#s5">追加、削除、置換のどれを使うか決める</a></li><li><a href="#s6">アップロードと除外の設定を、別々に読み戻す</a></li><li><a href="#s7">除外したつもりの顧客から配信を見たと連絡があったら</a></li><li><a href="#s8">更新頻度とケースごとの対応を運用表に残す</a></li><li><a href="#s9">よくある質問</a></li><li><a href="#s10">まとめ</a></li><li><a href="#s11">出典</a></li><li><a href="#s12">変更履歴</a></li></ol></details><a class="toc-back" href="/articles/">← すべての記事を見る</a></aside><article class="prose" aria-label="記事本文"><h2 id="s1">この記事の結論</h2>
+<ol>
+<li><strong>既存顧客を除外する前に、CRMで誰を既存顧客と数えるかを決めます。</strong> 購入者全員、現在の契約者、直近の購入者など、広告の目的によって対象は変わります。</li>
+<li><strong>除外と包含には違う人数条件があります。</strong> 公式ヘルプによると、包含と入札調整には照合済み25,000人以上が必要で、それより小さいオーディエンスも除外に使えます。両方を指定する場合は、除外後に残る対象にも包含の人数条件があります。</li>
+<li><strong>更新後は、ファイル処理の状態と、対象キャンペーンが選んでいるオーディエンスを確認します。</strong> アップロード行数と照合済みの人数は異なり得ます。管理画面で見られる範囲を記録し、個人ごとの配信結果と混同しないようにします。 <a href="https://help.openai.com/en/articles/20001346-set-up-custom-audiences-for-your-campaign">OpenAI公式ヘルプ｜Set up Custom Audiences</a></li>
+</ol>
+<p>新規購入者や新規法人を対象に広告を計画し、既存顧客向けの施策と役割を分けたい方に向けて、CRMから広告の除外に使うリストを管理する流れを整理します。機能は2026年11月30日確認のOpenAI公式資料を参照し、抽出条件、更新頻度、件数の例は説明のための提案と仮定です。</p>
+<h2 id="s2">CRMで除外する顧客の条件を先に決める</h2>
+<p>完全な新規購入者への案内と、しばらく購入していない人への案内では、除外する範囲が違います。広告を担当する人とCRMを管理する人で、誰に広告を案内したいかを確認してから、購入や契約のどの状態を使うか決めます。</p>
+<p>例えば新規の初回相談が目的なら、条件の例は、現在契約中の顧客と、すでに営業が見積もりに進めている担当者を除外することです。小売で初回購入者向けの案内をする場合、購入が成立した日時や注文の状態を確認します。会員登録だけで購入していない人を入れるかどうかは、広告が扱う商品と事業の方針で決めます。</p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">広告の仮の目的</th><th scope="col">除外する候補</th><th scope="col">抽出を行う前に決める項目</th></tr>
+<tr><td>新規の初回購入を獲得</td><td>当該ストアで購入済みと確認できる顧客</td><td>全商品か特定商品か。確定注文、取消、返金の扱い</td></tr>
+<tr><td>一定期間購入がない人に案内</td><td>現在継続中の人や直近に購入した人</td><td>何日以内を直近とするか。判定日の定義</td></tr>
+<tr><td>法人向けの初回相談</td><td>契約中の法人や進行中の案件で対応している担当者</td><td>会社と担当者の単位。営業が確認した状態の反映方法</td></tr>
+<tr><td>既存の契約者に専用案内</td><td>新規向け広告で除外するリストを参考に整理</td><td>除外と包含では使える人数条件が別。施策ごとに方向を確かめる</td></tr>
+</table></div>
+<p>CRM上で会社名や顧客IDを使っているときも、広告で照合する識別子は資料にある形式に合わせます。自社の契約者として把握している範囲と、媒体で直接照合できる識別子を用意できた範囲を分けて数えます。法人単位で既存取引があるだけで、その法人に所属する個人全員を識別できるとは判断できません。 <a href="https://help.openai.com/en/articles/20001346-set-up-custom-audiences-for-your-campaign">OpenAI公式ヘルプ｜Set up Custom Audiences</a></p>
+<p>除外を短い期間だけ使う施策では、対象がいつ変わるかも明記します。例えば直近30日の購入者を対象にするなら、日が変わるたびに新しい購入者が入り、期間の外に出る購入者があります。停止中の施策で同じリストを使っていた場合も、次回配信の前に最後の更新日と条件を確認します。</p>
+<figure><a aria-label="図を拡大する" href="/articles/assets/chatgpt-ads-customer-exclusion-workflow.png"><img alt="CRMの対象者を決め、処理状態とキャンペーン設定を確認する手順" height="760" loading="lazy" src="/articles/assets/chatgpt-ads-customer-exclusion-workflow.svg" width="1200"></a><figcaption>CRMの対象者を決め、処理状態とキャンペーン設定を確認する手順</figcaption></figure>
+<h2 id="s3">除外、包含、入札調整で違う条件を確認する</h2>
+<p>OpenAIはカスタムオーディエンスを、広告主が持つ顧客・見込み客データを使って配信対象や入札条件を調整する機能として案内しています。除外と包含はキャンペーンの対象に関わり、広告グループの入札調整は対象者であるかどうかと別の働きをします。処理が終わってReadyになったリストも、用途に応じた条件があります。 <a href="https://help.openai.com/en/articles/20001346-set-up-custom-audiences-for-your-campaign">OpenAI公式ヘルプ｜Set up Custom Audiences</a> <a href="https://help.openai.com/en/articles/20001210-creating-campaigns-for-chatgpt-ads">OpenAI公式ヘルプ｜Creating campaigns for ChatGPT Ads</a></p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">設定</th><th scope="col">何を決めるか</th><th scope="col">人数の考え方</th></tr>
+<tr><td><span style="white-space:nowrap">Exclude</span> <span style="white-space:nowrap">audience</span></td><td>選んだリストに照合された人をキャンペーンの対象から除く</td><td>25,000人未満の照合済みリストも利用可能</td></tr>
+<tr><td><span style="white-space:nowrap">Include</span> <span style="white-space:nowrap">audience</span></td><td>選んだリストの照合済み対象に配信候補を絞る</td><td>照合済み25,000人以上が必要</td></tr>
+<tr><td>包含と除外の併用</td><td>包含の候補から、除外にも含まれる人を差し引く</td><td>除外後に残る対象も包含の人数条件を満たす必要がある</td></tr>
+<tr><td><span style="white-space:nowrap">Audience</span> bid <span style="white-space:nowrap">adjustments</span></td><td>選んだリストと照合された人に対する広告グループの入札を調整</td><td>照合済み25,000人以上が必要。除外の設定とは別</td></tr>
+</table></div>
+<p>例えば、条件に合う約30,000人を包含し、別で用意した既存顧客のうち7,000人がその中に重なっていると仮定します。単純化した計算では残り23,000人になるため、併用すると包含条件を下回ります。実際の重なりは二つのリストの生の件数だけからは確定できません。使用方法に対する適格性と状態を対象アカウントで調べます。また同じカスタムオーディエンスを一つのキャンペーンで包含と除外の両方に指定する使い方は、公式案内では扱えません。 <a href="https://help.openai.com/en/articles/20001346-set-up-custom-audiences-for-your-campaign">OpenAI公式ヘルプ｜Set up Custom Audiences</a></p>
+<p>配信する国も確認します。公式ヘルプでは、広告のパーソナライズが提供されていない間、EEAまたはスイスを対象とするキャンペーンでカスタムオーディエンスの使用を避けるよう案内しています。広告ポリシーも運営地域と広告の対象地域の要件を確認するよう求めています。国内向けの設定を別地域の施策にコピーする前に、対象国と現在の提供条件を確認します。 <a href="https://help.openai.com/en/articles/20001210-creating-campaigns-for-chatgpt-ads">OpenAI公式ヘルプ｜Creating campaigns for ChatGPT Ads</a> <a href="https://help.openai.com/en/articles/20001346-set-up-custom-audiences-for-your-campaign">OpenAI公式ヘルプ｜Set up Custom Audiences</a> <a href="https://openai.com/policies/ad-policies/">OpenAI広告ポリシー</a></p>
+<h2 id="s4">利用できるデータと管理する担当を確認する</h2>
+<p>CRMの項目を出す前に、広告に利用してよい顧客データなのか、誰が抽出・確認・更新できるのかを確かめます。OpenAIの開発者向け資料では、広告に利用する権利を持つ第一者データに限り、データブローカーから取得した情報を使わないこと、必要な権利、利用者への通知、同意、許可、法的根拠、適用する規約を確認するよう案内しています。各組織では、通常の承認経路で対象データの扱いを判断します。 <a href="https://developers.openai.com/ads/custom-audiences">OpenAI開発者向けガイド｜Custom Audiences</a></p>
+<p>入稿用のファイルで利用できる識別子には、メールアドレス、電話番号、ハッシュ化したメールアドレスや電話番号、対応するGAIDがあります。ハッシュ化して送る場合も、利用を認められたデータの範囲と確認する担当は共通です。OpenAIのヘルプにはUTF-8のCSVまたはTXT、識別子の列名、ハッシュ化前に正規化する条件が案内されています。どの形式を使うかを先に決め、CRM内の列と対応表を作ります。 <a href="https://help.openai.com/en/articles/20001346-set-up-custom-audiences-for-your-campaign">OpenAI公式ヘルプ｜Set up Custom Audiences</a></p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">担当</th><th scope="col">扱う情報と確認する内容</th></tr>
+<tr><td>事業またはCRMの管理者</td><td>除外対象の条件、抽出日、元データの扱い</td></tr>
+<tr><td>データの適用範囲を確認する担当</td><td>どの利用が認められるか、申請・承認の範囲、停止や取下げへの対応</td></tr>
+<tr><td>広告運用担当</td><td>対象アカウント、リストの識別子、処理状態、使っているキャンペーン</td></tr>
+<tr><td>運用の確認者</td><td>一覧の件数、配信範囲、次回の更新期限、変更時の承認</td></tr>
+</table></div>
+<p>実務で共有する運用表に必要なのは、抽出件数や区分、使ったリストの識別子、処理時刻、確認者です。顧客の一覧や識別子の値の扱いは、アクセスできる担当や保存先を決めて管理します。OpenAIはアップロードしたオーディエンスファイルを処理後に削除し、通常はアップロードから24時間以内と説明しています。社内の元データや更新記録の保持条件は別に決めます。 <a href="https://help.openai.com/en/articles/20001346-set-up-custom-audiences-for-your-campaign">OpenAI公式ヘルプ｜Set up Custom Audiences</a></p>
+<h2 id="s5">追加、削除、置換のどれを使うか決める</h2>
+<p>公式ヘルプによると、作成済みのカスタムオーディエンスには、メンバーの追加、削除、置換ができます。同じオーディエンスを使うキャンペーンや広告グループの設定を一つずつ作り直さずに更新できる方法です。対象者の条件を変えるときは、同じリストを参照する施策への影響を先に確認します。 <a href="https://help.openai.com/en/articles/20001346-set-up-custom-audiences-for-your-campaign">OpenAI公式ヘルプ｜Set up Custom Audiences</a> <a href="https://help.openai.com/en/articles/20001210-creating-campaigns-for-chatgpt-ads">OpenAI公式ヘルプ｜Creating campaigns for ChatGPT Ads</a></p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">CRMで起きたこと</th><th scope="col">更新案</th><th scope="col">更新前に確認すること</th></tr>
+<tr><td>新規購入者が増えた</td><td>承認範囲内の新規分を追加する</td><td>抽出期間と重複、利用対象の条件</td></tr>
+<tr><td>除外期間を過ぎた人が出た</td><td>今回外す対象を確認して削除する</td><td>別の継続条件にも該当していないか</td></tr>
+<tr><td>利用情報の取下げを受けた</td><td>事業側の手順に沿って処理し、リスト側も適用範囲を点検する</td><td>対象データ、関連する更新先、処理後の確認役</td></tr>
+<tr><td>購入の定義や対象範囲を変更</td><td>新しい正本から全件を出し、置換を検討する</td><td>更新後に残したい対象者と、参照中のキャンペーン</td></tr>
+<tr><td>追加処理が途中まで進んだ</td><td>処理状態と受付結果を確認する</td><td>同じ操作を重ねる前に現時点の状態を照合する</td></tr>
+</table></div>
+<p>例えば、前回の抽出結果が重複を除き5,600人。今回、新たに400人が対象となり、取下げまたは事前に決めた対象期間の外に出た100人を取り除く場合、CRM上の管理人数は5,900人です。これらは対象間で重複がないという仮定の計算です。広告システムで照合済みの人数とは区別し、社内の抽出条件を再現できる値として残します。</p>
+<p>置換用のファイルを作る場合は、今回は増やしたい人のリストだけでなく、更新後に残したい全対象を用意します。例えば全国向けリストの一部として西日本の顧客分だけを書き出した場合には、全件置換の入力にすると意図しない削除につながります。更新の範囲が分かりにくいときは、変更方法、対象地域、更新前後の想定を確認者に見せます。開発者向け資料では、追加・削除・置換と、処理の完了を確認して次の処理に入る考え方が示されています。 <a href="https://developers.openai.com/ads/custom-audiences">OpenAI開発者向けガイド｜Custom Audiences</a></p>
+<h2 id="s6">アップロードと除外の設定を、別々に読み戻す</h2>
+<p>処理が終わったかは、Ads ManagerのAudiencesの状態で確認します。公式ヘルプの案内では初回の処理時間は通常20〜30分程度で、ファイルの大きさなどによって変動します。受け付けた時刻とReadyを確認した時刻を別に記録します。 <a href="https://help.openai.com/en/articles/20001346-set-up-custom-audiences-for-your-campaign">OpenAI公式ヘルプ｜Set up Custom Audiences</a></p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">画面で見える状態</th><th scope="col">実施する確認</th></tr>
+<tr><td><span style="white-space:nowrap">Processing</span>など</td><td>処理が進行中。完了前の結果として記録し、次回の確認時刻を置く</td></tr>
+<tr><td><span style="white-space:nowrap">Ready</span></td><td>利用可能な状態。目的に合う用途で使えるかと対象キャンペーンを確認</td></tr>
+<tr><td><span style="white-space:nowrap">Ready</span>と<span style="white-space:nowrap">Exclusion</span> only</td><td>小規模リストを除外に使う場合の表示。包含条件には別に人数が必要</td></tr>
+<tr><td><span style="white-space:nowrap">Failed</span></td><td>UTF-8、識別子の種類、列名、ファイル条件を確認して原因を記録する</td></tr>
+</table></div>
+<p>ファイルの処理完了を確認した後は、キャンペーン側でどのオーディエンスが除外として指定されているかを読み戻します。例えば旧リストと更新済みリストの名称が似ている場合は、広告アカウント、対象キャンペーン、適用したリストの管理情報を突き合わせます。新規の別キャンペーンに同じ条件を適用する予定なら、そのキャンペーンも個別に確認します。 <a href="https://help.openai.com/en/articles/20001346-set-up-custom-audiences-for-your-campaign">OpenAI公式ヘルプ｜Set up Custom Audiences</a></p>
+<p>ファイルに含めた行数と、照合済み人数が同じになるとは限りません。無効な値や重複、照合できなかった識別子などが人数差に関わります。Ads Managerは個別に照合された利用者を表示しないと案内しています。運用上の確認は、CRMで抽出・承認した範囲、公式画面で確認できたリストの状態、除外対象として参照したキャンペーンまでを記録します。 <a href="https://help.openai.com/en/articles/20001346-set-up-custom-audiences-for-your-campaign">OpenAI公式ヘルプ｜Set up Custom Audiences</a></p>
+<h2 id="s7">除外したつもりの顧客から配信を見たと連絡があったら</h2>
+<p>連絡を受けたときは、その人を照合画面で探すより、いつ見たと申告があり、当時どの広告が配信されていたかを確認します。更新の前に広告を見ていた可能性、同じ広告主の別のキャンペーンが稼働していた可能性、最近の契約・購入でまだCRMの抽出に入っていなかった可能性を、確認できるものから調べます。</p>
+<p>例えば11月29日に購入し、その日の夕方に広告を見たという報告があり、除外リストの更新が毎週月曜だとします。購入時刻、抽出した日、処理完了、当時のキャンペーン設定を並べると、調査の対象を絞れます。リストが更新済みでキャンペーンの除外指定も確認できても、媒体で個別の照合可否を確認できないため、個人の表示理由を確定しないまま点検結果を残します。</p>
+<p>社内では、同じ条件で顧客からの申出が続いたときにどの担当が調べ、更新頻度や別キャンペーンの確認を見直すかまで決めておくと、連絡ごとの対応がそろいます。</p>
+<h2 id="s8">更新頻度とケースごとの対応を運用表に残す</h2>
+<p>更新頻度は購入や契約の変化と、広告に間に合わせたい時期に合わせます。例えば週末に販売する商品で注文が急増するなら、週明けの平常運用だけで必要な状態を保てるかを見直します。更新する時刻、点検する時刻、前回の処理が止まっているときに次の更新をどう扱うかを事前に決めます。</p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">管理表の項目</th><th scope="col">仮の記入例</th></tr>
+<tr><td>除外の対象と利用目的</td><td>新規購入向けの広告で既存購入者を除外する</td></tr>
+<tr><td>CRMの抽出と管理人数</td><td>今回5,900人。重複や対象期間外を確認済み</td></tr>
+<tr><td>使用先</td><td>広告アカウント、カスタムオーディエンス、参照するキャンペーン</td></tr>
+<tr><td>更新頻度と担当</td><td>毎週の購入・取下げの差分を確認し、担当が処理結果を照合</td></tr>
+<tr><td>今回の処理結果</td><td><span style="white-space:nowrap">Ready</span>を確認した日時と、適用している設定を記録</td></tr>
+<tr><td>次に点検すること</td><td>購入後の動き、取下げ対応、対象キャンペーンに加わる変更</td></tr>
+<tr><td>差が出た場合</td><td>広告の前に対象の定義、取り込んだファイル、処理と適用の状態を確認</td></tr>
+</table></div>
+<p>運用の報告では、例えば「今回の更新は11月30日の午前。対象はCRM上の5,900人。画面で処理完了とキャンペーンの除外指定まで確認した」と書けます。これだけでは更新した各人について実際にどの広告を見たかは分からないため、管理画面の確認結果の範囲を明記します。</p>
+<h2 id="s9">よくある質問</h2>
+<p><strong>Q1. 既存顧客が25,000人未満でもキャンペーンから除外できますか？</strong></p>
+<p>公式ヘルプでは、照合済み25,000人未満のオーディエンスも除外に使えます。作ったリストの画面で処理状態と対象キャンペーンの指定を確認します。 <a href="https://help.openai.com/en/articles/20001346-set-up-custom-audiences-for-your-campaign">OpenAI公式ヘルプ｜Set up Custom Audiences</a></p>
+<p><strong>Q2. CRMの行数と媒体の照合済み人数が違う理由は何ですか？</strong></p>
+<p>無効な識別子、重複、照合できなかった値などが反映されます。処理と形式を確認し、分かる範囲を集計します。 <a href="https://help.openai.com/en/articles/20001346-set-up-custom-audiences-for-your-campaign">OpenAI公式ヘルプ｜Set up Custom Audiences</a></p>
+<p><strong>Q3. 顧客が増えるたびに新しいキャンペーンを作り直しますか？</strong></p>
+<p>作成済みリストに追加、削除、置換ができると案内されています。どのキャンペーンがそのリストを参照しているかを事前に確認し、更新後に状態も読み戻します。 <a href="https://help.openai.com/en/articles/20001346-set-up-custom-audiences-for-your-campaign">OpenAI公式ヘルプ｜Set up Custom Audiences</a></p>
+<p><strong>Q4. ハッシュ化すれば、取得した識別子をすべて使えますか？</strong></p>
+<p>公式の開発者向け資料は、広告利用の権利がある第一者データを使い、必要な通知や同意などを確認するよう求めています。扱う識別子、提供方法、社内で承認した利用の範囲を確認します。 <a href="https://developers.openai.com/ads/custom-audiences">OpenAI開発者向けガイド｜Custom Audiences</a></p>
+<p><strong>Q5. 特定のお客様が実際に除外されたことを管理画面で確認できますか？</strong></p>
+<p>公式ヘルプは、個別に照合できたユーザーを表示せず、特定の個人をオーディエンスから選ぶ操作もできないと案内しています。運用で確かめるのは処理の状態、照合の集計、対象キャンペーンの除外指定です。 <a href="https://help.openai.com/en/articles/20001346-set-up-custom-audiences-for-your-campaign">OpenAI公式ヘルプ｜Set up Custom Audiences</a></p>
+<h2 id="s10">まとめ</h2>
+<p>既存顧客除外には、CRMで対象を決める工程と、広告側で処理・適用を確認する工程があります。除外と包含の人数条件を区別し、誰がいつ更新するかを残しましょう。処理後のReady表示と対象キャンペーンの除外指定を照合すれば、次回の更新でも同じ手順で点検できます。</p>
+<p>どの対象を除外するか、CRMの更新方法と広告の確認方法を整理したい場合は、顧客情報を含まない判定条件と施策の目的を用意してご相談ください。</p>
+<p><a href="https://ads.ikigaiinc.com/#cta">ChatGPT広告の出稿・運用を相談する</a></p>
+<h2 id="s11">出典</h2>
+<p>いずれも2026年11月30日に確認しました。</p>
+<ul>
+<li><a href="https://help.openai.com/en/articles/20001346-set-up-custom-audiences-for-your-campaign">OpenAI公式ヘルプ｜Set up Custom Audiences</a></li>
+<li><a href="https://help.openai.com/en/articles/20001210-creating-campaigns-for-chatgpt-ads">OpenAI公式ヘルプ｜Creating campaigns for ChatGPT Ads</a></li>
+<li><a href="https://developers.openai.com/ads/custom-audiences">OpenAI開発者向けガイド｜Custom Audiences</a></li>
+<li><a href="https://openai.com/policies/ad-policies/">OpenAI広告ポリシー</a></li>
+</ul>
+<h2 id="s12">変更履歴</h2>
+<ul>
+<li>2026年11月30日 初版原稿を作成。</li>
+</ul>
+</article></div><section class="consult"><div><span class="eyebrow">NEXT STEP</span><h2>自社の商材なら、<br>何から試す？</h2></div><div><p>商材・主要な成果・検証予算から、準備することを整理します。<br>広告や計測のどこから手をつけるか、まずはご相談ください。</p><a href="/#cta" class="button">ChatGPT広告の出稿・運用を相談する <span aria-hidden="true">↗</span></a><p class="small-text">GPT広告専門店の20分無料相談</p></div></section><section class="related"><div class="section-top"><p class="eyebrow">RELATED ARTICLES</p><h2>次に読む記事</h2></div><div class="cards two"><a class="article-card" href="/articles/chatgpt-ads-custom-audiences/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/articles/assets/custom-audiences.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>ChatGPT広告のカスタムオーディエンス｜顧客リストの作り方と、除外・包含・入札調整の条件</h3><p>ChatGPT広告のカスタムオーディエンスは、自社の顧客リストから作り、キャンペーンの除外・包含と広告グループの入札調整に使います。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+<a class="article-card" href="/articles/chatgpt-ads-targeting/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/articles/assets/targeting-scope.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>ChatGPT広告のターゲティング｜指定できる条件と確認すべき制約</h3><p>ChatGPT広告には、検索広告のキーワードも、SNS広告の詳細な興味関心ターゲティングもありません。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+<a class="article-card" href="/articles/chatgpt-ads-audience-privacy/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/articles/assets/audience-privacy.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>ChatGPT広告は誰に表示される？表示対象のプランとプライバシー</h3><p>ChatGPT広告が表示されるのはFreeとGoのプランで、Plus・Pro・Business・Enterprise・Eduには表示されません。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+</div></section></div></main><footer class="site-footer"><div class="wrap"><a class="brand" href="/">GPT広告専門店<span>.</span></a><p>運営：株式会社Ikigai<br>本サービスはOpenAIの公式・公認・提携サービスではありません。</p><div class="footer-links"><a href="/articles/">記事一覧</a><a href="/">サービス・料金</a><a href="https://ikigaiinc.com/privacypolicy">プライバシーポリシー</a><a href="https://ikigaiinc.com">会社情報</a></div><small>© 2026 株式会社Ikigai. ChatGPT・OpenAIは各権利者の商標です。</small></div></footer></body></html>

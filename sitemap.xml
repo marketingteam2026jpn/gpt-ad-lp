@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ads.ikigaiinc.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://ads.ikigaiinc.com/seo-llmo/</loc><lastmod>2026-10-30</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://ads.ikigaiinc.com/articles/</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ads.ikigaiinc.com/articles/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-start/</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-cases/</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-japan/</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -73,7 +73,7 @@
   <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-checklist/</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-mistakes/</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-with-llmo/</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/what-is-llmo/</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/aio-ai-overviews/</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/ai-crawlers-robots-txt/</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -86,4 +86,44 @@
   <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/structured-data-llmo/</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://ads.ikigaiinc.com/ai-visibility/</loc><lastmod>2026-11-22</lastmod></url>
 <url><loc>https://ads.ikigaiinc.com/ai-visibility/sample/</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-target-cpa/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-vs-shopping-results/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-media-budget-allocation/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-incrementality-test/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-branded-search-observation/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-cpa-increase-diagnosis/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-qualified-lead-economics/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-subscription-ecommerce/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-creative-refresh-decision/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-product-feed-stock-price-audit/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-prelaunch-approval-check/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-referral-disclosure/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-customer-exclusion-workflow/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-platform-performance/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-organization-sharing/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-agent-answer-testing/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-ga4-conversion-reconciliation/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-ga4-landing-url-audit/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-pixel-measurement-consent/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/articles/chatgpt-ads-event-quality-monitoring/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/llmo-agency-selection/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/llmo-audit-checklist/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/llmo-kpi-planning/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/seo-article-volume-planning/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/btob-seo-keyword-research/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/search-console-generative-ai-performance/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/llmo-inhouse-or-outsourcing/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/seo-article-brief/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/seo-article-acceptance-checklist/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/seo-comparison-article/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/seo-customer-case-study/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/seo-original-research/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/seo-llmo-refresh-priorities/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/search-console-impressions-clicks-diverge/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/chatgpt-search-missing-url/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/llmo-outdated-business-information/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/llmo-prompt-panel/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/ga4-ai-assistant-landing-pages/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/bing-topics-portfolio/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ads.ikigaiinc.com/seo-llmo/articles/seo-article-lead-path/</loc><lastmod>2026-12-01</lastmod></url>
 </urlset>

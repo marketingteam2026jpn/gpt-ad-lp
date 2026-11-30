@@ -1,0 +1,105 @@
+<!doctype html><html lang="ja"><head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W62G2NT3');</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChatGPT広告の商品フィードと在庫・価格｜公開前の不一致を見つける｜GPT広告専門店</title><meta name="description" content="ChatGPT広告の商品フィードを更新するとき、商品IDをキーにしてフィードと商品ページの価格・在庫を一致させる手順を解説します。商品ごとの表示、取り込みの結果、在庫と審査ステータスを切り分け、値引きや欠品が発生した日の確認表を使って判断します。"><link rel="canonical" href="https://ads.ikigaiinc.com/articles/chatgpt-ads-product-feed-stock-price-audit/"><meta property="og:locale" content="ja_JP"><meta property="og:type" content="article"><meta property="og:site_name" content="GPT広告専門店"><meta property="og:title" content="ChatGPT広告の商品フィードと在庫・価格｜公開前の不一致を見つける"><meta property="og:description" content="ChatGPT広告の商品フィードを更新するとき、商品IDをキーにしてフィードと商品ページの価格・在庫を一致させる手順を解説します。商品ごとの表示、取り込みの結果、在庫と審査ステータスを切り分け、値引きや欠品が発生した日の確認表を使って判断します。"><meta property="og:url" content="https://ads.ikigaiinc.com/articles/chatgpt-ads-product-feed-stock-price-audit/"><meta property="og:image" content="https://ads.ikigaiinc.com/articles/assets/chatgpt-ads-product-feed-stock-price-audit.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="760"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#10131A"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/articles/assets/style.css"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="manifest" href="/site.webmanifest">
+<style>.prose ul.checklist{list-style:none}.prose ul.checklist li{position:relative;padding-left:28px}.prose ul.checklist li::before{content:"";position:absolute;left:0;top:.6em;width:14px;height:14px;border:2px solid var(--ink);border-radius:3px}.prose pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.9;margin:24px 0}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "ChatGPT広告の商品フィードと在庫・価格｜公開前の不一致を見つける", "description": "ChatGPT広告の商品フィードを更新するとき、商品IDをキーにしてフィードと商品ページの価格・在庫を一致させる手順を解説します。商品ごとの表示、取り込みの結果、在庫と審査ステータスを切り分け、値引きや欠品が発生した日の確認表を使って判断します。", "mainEntityOfPage": "https://ads.ikigaiinc.com/articles/chatgpt-ads-product-feed-stock-price-audit/", "url": "https://ads.ikigaiinc.com/articles/chatgpt-ads-product-feed-stock-price-audit/", "datePublished": "2026-12-01T00:00:00+09:00", "dateModified": "2026-12-01T00:00:00+09:00", "inLanguage": "ja", "author": {"@type": "Organization", "name": "GPT広告専門店", "url": "https://ads.ikigaiinc.com/"}, "publisher": {"@type": "Organization", "name": "株式会社Ikigai", "url": "https://ikigaiinc.com"}, "image": "https://ads.ikigaiinc.com/articles/assets/chatgpt-ads-product-feed-stock-price-audit.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ads.ikigaiinc.com/"}, {"@type": "ListItem", "position": 2, "name": "記事一覧", "item": "https://ads.ikigaiinc.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "ChatGPT広告の商品フィードと在庫・価格｜公開前の不一致を見つける", "item": "https://ads.ikigaiinc.com/articles/chatgpt-ads-product-feed-stock-price-audit/"}]}]}</script></head><body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W62G2NT3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><a class="skip" href="#main">本文へ移動</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/">GPT広告専門店<span>.</span><small>by 株式会社Ikigai</small></a><nav aria-label="メインナビゲーション"><a href="/articles/">記事一覧</a><a class="button small" href="/#cta">相談する <span aria-hidden="true">↗</span></a></nav></div></header><main id="main"><div class="wrap"><nav class="breadcrumbs" aria-label="パンくず"><a href="/">ホーム</a><span>/</span><a href="/articles/">記事一覧</a><span>/</span><span>EC</span></nav><header class="article-heading"><p class="eyebrow">CHATGPT ADS GUIDE <span>EC</span></p><h1>ChatGPT広告の商品フィードと在庫・価格｜公開前の不一致を見つける</h1><div class="byline"><span>企画・編集：GPT広告専門店（株式会社Ikigai）</span><time datetime="2026-12-01">公開：2026年12月1日／情報確認：2026年11月30日</time></div><p class="lead">ChatGPT広告の商品フィードを更新するとき、商品IDをキーにしてフィードと商品ページの価格・在庫を一致させる手順を解説します。</p><p class="case-note">OpenAIの公式資料は商品フィードと広告作成、取得条件を説明しています。本文の変更管理、記入例、判断は株式会社Ikigaiの提案です。</p></header><div class="reading-layout"><aside class="toc"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">この記事の結論</a></li><li><a href="#s2">どの値が変わったかを商品IDでそろえる</a></li><li><a href="#s3">自社の価格や在庫をどの時刻で比べるか</a></li><li><a href="#s4">フィードの処理、商品の在庫、審査を分けて見る</a></li><li><a href="#s5">商品ページのURLは、利用者が見る状態で開く</a></li><li><a href="#s6">セール開始と在庫切れの記入例</a></li><li><a href="#s8">異なる価格が見えた行を再調査する</a></li><li><a href="#s9">価格や在庫を変更する日の確認票</a></li><li><a href="#s10">よくある質問</a></li><li><a href="#s11">まとめ</a></li><li><a href="#s12">出典</a></li><li><a href="#s13">変更履歴</a></li></ol></details><a class="toc-back" href="/articles/">← すべての記事を見る</a></aside><article class="prose" aria-label="記事本文"><h2 id="s1">この記事の結論</h2>
+<ol>
+<li>商品データを更新するときは、広告用フィードに送った値、Ads Managerで読み込まれた値、利用者が開く商品ページを商品ID単位で照合します。</li>
+<li>在庫表示と審査結果は役割が違います。価格や商品の状態がずれているときは、どの段階で値が変わったかを確認してください。</li>
+<li>セールと欠品の当日は、変更した商品の行を選び、旧値・新値・公開時刻を記録します。セール終了や在庫復帰までの担当も一枚にします。</li>
+</ol>
+<p>ECの販売情報とChatGPT広告の商品データを日々更新する担当者向けです。すでに商品ページとフィードを持ち、商品の価格や販売状況を広告に正しく反映したい場面を扱います。</p>
+<h2 id="s2">どの値が変わったかを商品IDでそろえる</h2>
+<p>広告で価格を見た利用者が商品ページを開いたとき、別の値段や色が表示されると、選んだ商品を買えるか判断できません。画面のタイトルには同じ商品名が並ぶことがあるため、商品名に加えて商品IDとバリエーションを使って比較します。OpenAIの開発者向けサンプルには、item_id、price、availability、url、image_urlなど、商品の情報を示す項目があります。フィードを作る際はその時点の必須項目と書式を確認します。 <a href="https://developers.openai.com/ads/product-feeds">OpenAI Developers「Product Feeds」</a></p>
+<p>担当者が見る値を同じ表に並べます。自社の商品マスターが価格と在庫を管理する場合は、まずこのマスターで掲載予定の日時を確認します。次にフィードへ書き出された行、Ads Managerで確認できる処理と商品選択の状況、商品ページに表示される内容を順に確認します。最後に条件の変わりやすい商品で、利用者が選んだ色・サイズのページを直接開きます。</p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">確認する対象</th><th scope="col">並べる内容</th><th scope="col">何が分かるか</th></tr>
+<tr><td>自社の商品マスター</td><td>商品ID、変更後の価格、在庫、変更時刻</td><td>販売側が今使う条件</td></tr>
+<tr><td>フィードの出力</td><td>同じID、価格、通貨、在庫、商品URL</td><td>マスターから書き出された値</td></tr>
+<tr><td>Ads <span style="white-space:nowrap">Manager</span></td><td>取り込み履歴、商品フィルタを適用した後の件数</td><td>処理状況と広告で使う候補の範囲</td></tr>
+<tr><td>商品ページ</td><td>URL、選択状態、表示価格、購入可能か</td><td>利用者が到達したときに見える条件</td></tr>
+</table></div>
+<p>商品IDは先にどの項目が基準かを決めます。在庫管理システムの親商品と、フィードで色やサイズごとに発行した子商品のIDが別の場合は、対応表を作ります。セール時に親商品だけを更新しても、広告に使う子商品の値が変わらないことがあります。どの行まで更新対象かを明記しましょう。</p>
+<figure><a aria-label="図を拡大する" href="/articles/assets/chatgpt-ads-product-feed-stock-price-audit.png"><img alt="商品マスター、フィード、Ads Manager、商品ページを確認する順序。OpenAIの公式資料を参照して編集部で整理。" height="760" loading="lazy" src="/articles/assets/chatgpt-ads-product-feed-stock-price-audit.svg" width="1200"></a><figcaption>商品マスター、フィード、Ads Manager、商品ページを確認する順序。OpenAIの公式資料を参照して編集部で整理。</figcaption></figure>
+<h2 id="s3">自社の価格や在庫をどの時刻で比べるか</h2>
+<p>セール開始日には、自社側の金額を評価した時刻と、広告の内容をみた時刻を別に記録します。予約更新すると、商品マスターでは翌日のセール価格が登録されているものの、利用者のページはまだ通常価格という場面があります。フィードを送った時点、処理された時点、価格が販売ページで切り替わる時点を、すべて同じ日時として扱うと差の理由を追えません。</p>
+<p>価格を見比べるときは、税込か送料込みか、通貨、対象のバリエーションを先に確認します。セット商品と単品、会員向けの限定価格と通常価格が一つの商品ページに載る場合は、広告側が案内する条件を明確にします。フィードの通貨や書式は公式の項目仕様に沿って書き、例示されている外貨や商品名を自社の条件に読み替えます。 <a href="https://developers.openai.com/ads/product-feeds">OpenAI Developers「Product Feeds」</a></p>
+<p>在庫は「倉庫にあるか」だけでは、利用者が注文できるかを示せません。特定サイズが売り切れていても別のサイズを購入できる商品があります。自社側では、フィードの行が何を指すのか、商品ページで最初に選択済みになるのはどの色やサイズかを合わせます。商品ページが親商品を表示していて、利用者が別の色を選び直さないといけない場合は、遷移のテストで記録します。</p>
+<h2 id="s4">フィードの処理、商品の在庫、審査を分けて見る</h2>
+<p>OpenAIのヘルプは、フィードの処理の進み具合やエラーをUpload Historyで確認するよう案内しています。エラーが出たときは、必須項目、フィールド名、値の書式を照合します。フィードをもう一度送る前に、前のファイルがすでに処理されたか、どの行が処理されたかを確認すると、複数の修正版を見比べやすくなります。 <a href="https://help.openai.com/en/articles/20001268-create-campaigns-from-product-feeds">OpenAI ヘルプ「Create Campaigns from Product Feeds」</a></p>
+<p>公開前はAds Managerの広告グループ作成画面で、商品フィルタに一致し、配信の準備が整っている商品の件数を確認します。商品単位の価格や在庫は、書き出した行と公開ページで照合します。Productsタブに商品が並ぶのは、稼働中の商品フィードキャンペーンで配信実績があり、レポートにデータが反映された後です。公式の初回表示の案内は配信開始から最大7時間で、フィード処理にかかる時間とは別です。公開前の確認票にはProductsの欄を「配信後に確認」として残せます。 <a href="https://help.openai.com/en/articles/20001268-create-campaigns-from-product-feeds">OpenAI ヘルプ「Create Campaigns from Product Feeds」</a></p>
+<p>Ads ManagerのProductsタブに商品が並んだ後は、Availabilityで在庫、Statusで審査結果を確認します。Statusのダッシュは現在の商品版で表示できる審査結果がない状態です。Unavailableは結果を読み込めなかった状態です。一度更新しても続く場合はフィードID、商品ID、確認時刻を用意してサポートに問い合わせるよう、公式が案内しています。 <a href="https://help.openai.com/en/articles/20001268-create-campaigns-from-product-feeds">OpenAI ヘルプ「Create Campaigns from Product Feeds」</a></p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">見つかった状態</th><th scope="col">最初に確かめること</th></tr>
+<tr><td>ファイルが処理されていない</td><td><span style="white-space:nowrap">Upload</span> <span style="white-space:nowrap">History</span>、送信した版と時刻、項目の書式</td></tr>
+<tr><td>公開前の<span style="white-space:nowrap">Products</span>タブが空</td><td>広告グループ作成時の件数、フィルタの条件</td></tr>
+<tr><td>一部の商品だけ表示が合わない</td><td>対象ID、バリエーション、該当行、商品ページ</td></tr>
+<tr><td>在庫は合っているが審査結果が見えない</td><td><span style="white-space:nowrap">Availability</span>と<span style="white-space:nowrap">Status</span>の区別、再読込後の結果</td></tr>
+<tr><td>在庫や価格に反して遷移後は購入できない</td><td>対象URL、表示された商品、アクセスと購入条件</td></tr>
+</table></div>
+<p>欠品が起きたときは、フィードに含まれるかという情報と、商品ページで買えるかの両方を確認します。広告に選ばれるかどうかは商品の状態以外にも設定と審査が関わるため、在庫が戻っただけで露出が戻ると決めず、対象商品、広告グループと配信実績の範囲を確かめます。</p>
+<p>Feed ConnectionのItemsには「Ingested」「Processed」「Not approved」「Ready」の集計があります。公式によると、これらは商品ごとの一意の件数ではなく、販売オファーのレコードを数えたものです。項目間で対象の範囲が異なることがあるため、差し引きで欠けた商品の件数を求めず、調べたい商品IDと処理に使ったファイルを特定します。 <a href="https://help.openai.com/en/articles/20001268-create-campaigns-from-product-feeds">OpenAI ヘルプ「Create Campaigns from Product Feeds」</a></p>
+<h2 id="s5">商品ページのURLは、利用者が見る状態で開く</h2>
+<p>OpenAIのフィードのガイドは商品ページと画像のURLを、公開アクセス可能なHTTPSのURLにすることを案内しています。管理者でログインした状態では開けるページでも、公開されていない場合や地域によって転送が発生する場合があります。商品の確認には、運用者のプレビューと公開ページを分けて、利用者が最終的にどこを開くかを見ます。 <a href="https://developers.openai.com/ads/product-feeds">OpenAI Developers「Product Feeds」</a> <a href="https://help.openai.com/en/articles/20001243-advertiser-guidance-for-allowing-openai-web-crawlers">OpenAI ヘルプ「Advertiser Guidance for Allowing OpenAI Web Crawlers」</a></p>
+<p>たとえばEC担当者が広告用のサイト内テストを行ったとします。ブラウザの保存値によって以前の選択が残る状態で商品を開くと、フィードが意図した色を正しく表示するか確かめにくくなります。ログインしないブラウザの状態でも同じURLを開き、対象商品、色、サイズ、販売価格、在庫の表示が同じになるか確認します。画像が新しい版を表示するか、スマートフォンでも遷移先が一致するかを見ます。</p>
+<p>ページを開けない場合は、アカウント認証、リダイレクト、応答状態、サイト側のアクセス制御をWeb担当者と切り分けます。フィードや画像が開けること、商品ページが公開されていること、広告の審査に通ることをそれぞれ確認します。フィードの内容が正しいのにページの内容だけが古ければ、Web側に変更が反映された日時を記録してから再び照合します。</p>
+<h2 id="s6">セール開始と在庫切れの記入例</h2>
+<p>下の例は仮の店舗が三つのバリエーションを販売する場合です。商品フィードに使う具体名・品番・金額はすべて仮定です。配信を承認する担当者には、変更した行と、商品ページでの確認結果を渡します。</p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">商品ID</th><th scope="col">状況</th><th scope="col">マスターと書き出した値</th><th scope="col">公開ページでの確認</th><th scope="col">取り扱い</th></tr>
+<tr><td>例 A-01</td><td>セール対象</td><td>7,800円から6,800円、在庫あり</td><td>設定した期間に6,800円</td><td>画像・価格・対象期間を確認</td></tr>
+<tr><td>例 A-02</td><td>サイズのみ欠品</td><td>7,800円、欠品を反映</td><td>選定したサイズで購入不可</td><td>影響する広告・商品セットを確認</td></tr>
+<tr><td>例 A-03</td><td>対象外</td><td>7,800円、在庫あり</td><td>通常価格7,800円を表示</td><td>変更の対象外として記録</td></tr>
+</table></div>
+<p>セール対象が複数ある場合は、まず変更した行を列挙します。次に価格が大きく変わるもの、売り切れているもの、セールの対象外、複数通貨で販売するものから代表例を選び、保存した版とページを比べます。代表例は大きなずれを早く見つけるための検査です。影響が及ぶ商品を特定できる場合は、そこまで照合して済みかどうかも分けて記録します。</p>
+<p>確認した時刻を残すと、セールが終わった後にも同じ表を使えます。価格を元に戻す予定の時刻、フィードに戻り値が入ること、商品ページでの表示、事前に選んだ広告については、開始時の記録とは別の行にします。開始時にだけ担当がいて、終了後にデータの切り戻しを誰も見ない状態を避けられます。</p>
+<h3 id="s7">Shopify連携と独自フィードに共通する確認</h3>
+<p>OpenAIのShopify向けヘルプでは、連携が商品カタログとコマースイベントをAds Managerに接続し、在庫の情報を合わせる助けになると案内しています。提供されている国・対象・アカウントで利用できるかは、出稿に使う店舗とアカウントで確認してください。Shopifyでつながっている状態でも、当日の価格や在庫と商品ページが合うかは対象商品単位で照合できます。 <a href="https://help.openai.com/en/articles/20001523-set-up-chatgpt-ads-for-shopify">OpenAI ヘルプ「Set up ChatGPT Ads for Shopify」</a></p>
+<p>SFTPで定期更新する場合は、同じ商品が複数ファイルに重複しないか、対象国の価格と在庫が必要なバリエーションの行に入っているかを確認します。開発者向けガイドでは、ファイル一式で最新のカタログ全体を表し、各商品を一回ずつ含めるよう案内しています。欠品した商品も行に残し、在庫切れには<code>out_of_stock</code>、入荷した商品には最新の販売条件と<code>in_stock</code>を明示します。更新のたびに「送信に成功した時刻」と「処理後に確認した時刻」を記録し、連携が止まったときの連絡先を決めます。 <a href="https://developers.openai.com/ads/product-feeds">OpenAI Developers「Product Feeds」</a></p>
+<p>在庫連携に誤りがあったときは、すぐに全文を送り直す前に、どの版が処理されたかを確認します。基準から漏れた項目、対象商品、確認タイムゾーン、次に誰が知らせるかを揃えたうえで、最新版の取り込みと商品ページの読戻しを行います。</p>
+<h2 id="s8">異なる価格が見えた行を再調査する</h2>
+<p>同じ商品IDでフィードが6,800円、公開ページが7,800円と表示されたとします。最初に二つの値を採った時刻と閲覧条件を固定します。商品ページが会員用の値を表示しているか、税込表示と税別表示が混ざっているか、選ばれた色やサイズが同じかを確認します。値の違いがいつから見えるかを再現できる状態にすると、ECと広告のどちらの担当が直すかを判断できます。</p>
+<p>次に、取得したファイルを使って、更新された行と前の版の行を比べます。マスターの変更が出力に入っていなければ、倉庫・商品管理や書き出しを担当する人に該当IDを渡します。出力にあり処理結果を確認できない場合は、送信したファイル名、処理で表示されたエラー、対象のフィードを確かめます。マスターと出力値が揃っていてページだけ違う場合は、転送後に表示する対象商品と販売の日時を商品ページの担当と見直します。</p>
+<p>調査票に「観測した時刻、商品ID、販売の基準値、送った値、管理画面上の値、ページで開いた値、直す担当、次に確認する時刻」を一行にします。複数の理由が見つかったときは、ユーザーが誤った価格で案内される範囲を先に確認します。原因が確定するまでは修正済みとは記録せず、どこまで確認できたかを書きます。</p>
+<p>数週間続くセールでは、開始時、予定外の値引き、終了時がそれぞれ違う担当になることがあります。担当者が一人抜けても再確認できるよう、現在使っているファイル、次の差し替え時刻、対象商品を共有します。通常価格に戻る日の検査も、社員の予定やサイトの更新時刻に合わせます。</p>
+<h2 id="s9">価格や在庫を変更する日の確認票</h2>
+<ul>
+<li>変更対象の商品IDとバリエーションを記録する。セール対象外、欠品、復帰した商品にも目印を付ける。</li>
+<li>販売マスターと広告用フィードを、価格、通貨、在庫、商品URLで照合する。</li>
+<li>画像と商品ページの公開状態を開いて、最新の情報を表示するか確かめる。</li>
+<li>Upload Historyの処理結果と、広告グループ作成画面のフィルタ適用後の件数を記録する。配信後にProductsへ表示された段階で、在庫と審査結果を別々に記録する。</li>
+<li>セール終了または在庫復帰後に見る時刻と担当を決める。</li>
+<li>実際の提供範囲、商品セット、対象キャンペーンを記録し、差が解消してから社内の確認を完了にする。</li>
+</ul>
+<h2 id="s10">よくある質問</h2>
+<p><strong>Q1. フィードをアップロードできれば、すべての商品が広告に出ますか？</strong></p>
+<p>取り込みと広告配信には別々の条件があります。処理状況、商品情報、審査、広告に選んだ商品の範囲を確認します。 <a href="https://help.openai.com/en/articles/20001268-create-campaigns-from-product-feeds">OpenAI ヘルプ「Create Campaigns from Product Feeds」</a></p>
+<p><strong>Q2. 画像だけ更新したい場合も商品ページを見ますか？</strong></p>
+<p>同じ商品IDとバリエーションを示す画像か、公開URLから実際に読み込めるかを見ます。広告と商品ページで商品が異なって見える場合は、どの画像を使うか確認します。</p>
+<p><strong>Q3. 在庫が変わるたびすぐに結果が反映されますか？</strong></p>
+<p>自社の更新、フィード処理、広告側の表示はそれぞれ時刻を記録します。特定のアカウントでの反映時刻は、取り込み履歴と商品ページ、確認時点の公式資料で確かめます。</p>
+<p><strong>Q4. Productsにダッシュと出たら、広告を全部直しますか？</strong></p>
+<p>公式の説明では、ダッシュは現在の商品版について審査結果を表示する情報がない状態です。まずデータが取り込まれた版と対象商品を確認します。 <a href="https://help.openai.com/en/articles/20001268-create-campaigns-from-product-feeds">OpenAI ヘルプ「Create Campaigns from Product Feeds」</a></p>
+<p><strong>Q5. 広告を出す前に最低限どの商品の照合が必要ですか？</strong></p>
+<p>出稿する商品のうち、価格・在庫の変化が大きいもの、主要なバリエーション、ページが別言語や別通貨に切り替わるものから確認します。変更対象全体をリストにし、代表テストと全件確認の範囲を記します。</p>
+<h2 id="s11">まとめ</h2>
+<p>ChatGPT広告の商品フィードを更新するときは、商品IDで販売マスター、フィード、Ads Manager、商品ページをつなぎます。在庫と審査結果、データの登録と処理、実際のページを分け、値引きや欠品が起きた時刻に照合します。</p>
+<p>対象商品ID、販売ページ、直近のフィードの更新結果を整理したうえで、<a href="https://ads.ikigaiinc.com/#cta">ChatGPT広告の無料相談</a>をご利用ください。</p>
+<h2 id="s12">出典</h2>
+<ul>
+<li><a href="https://developers.openai.com/ads/product-feeds">OpenAI Developers「Product Feeds」</a></li>
+<li><a href="https://help.openai.com/en/articles/20001268-create-campaigns-from-product-feeds">OpenAI ヘルプ「Create Campaigns from Product Feeds」</a></li>
+<li><a href="https://help.openai.com/en/articles/20001523-set-up-chatgpt-ads-for-shopify">OpenAI ヘルプ「Set up ChatGPT Ads for Shopify」</a></li>
+<li><a href="https://help.openai.com/en/articles/20001243-advertiser-guidance-for-allowing-openai-web-crawlers">OpenAI ヘルプ「Advertiser Guidance for Allowing OpenAI Web Crawlers」</a></li>
+</ul>
+<p>いずれも2026年11月30日に本文を確認しました。</p>
+<h2 id="s13">変更履歴</h2>
+<ul>
+<li>2026年11月30日 初稿。出典と記入例を確認。</li>
+</ul>
+</article></div><section class="consult"><div><span class="eyebrow">NEXT STEP</span><h2>自社の商材なら、<br>何から試す？</h2></div><div><p>商材・主要な成果・検証予算から、準備することを整理します。<br>広告や計測のどこから手をつけるか、まずはご相談ください。</p><a href="/#cta" class="button">ChatGPT広告の出稿・運用を相談する <span aria-hidden="true">↗</span></a><p class="small-text">GPT広告専門店の20分無料相談</p></div></section><section class="related"><div class="section-top"><p class="eyebrow">RELATED ARTICLES</p><h2>次に読む記事</h2></div><div class="cards two"><a class="article-card" href="/articles/chatgpt-ads-product-feed/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/articles/assets/product-feed.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>ChatGPT広告の商品フィードの作り方｜必須項目・アップロード・フィード広告の作成手順</h3><p>ChatGPT広告の商品フィード広告（ベータ）は、商品ファイルを取り込んでから、キャンペーン・広告グループ・テンプレートを作ります。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+<a class="article-card" href="/articles/chatgpt-ads-shopify/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/articles/assets/shopify-setup.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>ShopifyでChatGPT広告を始めるには｜公式アプリと商品連携・計測の準備</h3><p>OpenAIはShopify向けの公式アプリ「ChatGPT Ads」を提供しています。アプリでできること、日本のストアで使う前に確認したい提供状況、商品データ・計測・データの扱いの準備、商品フィード広告の配信の制約を、公式発表とアプリの掲載内容をもとに整理します。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+<a class="article-card" href="/articles/chatgpt-ads-crawler/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/articles/assets/crawler.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>ChatGPT広告のクローラー許可｜OAI-AdsBotを止めない設定と、LPが読めないときの対処</h3><p>ChatGPT広告の審査では、OpenAIのクローラーOAI-AdsBotがリンク先を読めることが必須です。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+</div></section></div></main><footer class="site-footer"><div class="wrap"><a class="brand" href="/">GPT広告専門店<span>.</span></a><p>運営：株式会社Ikigai<br>本サービスはOpenAIの公式・公認・提携サービスではありません。</p><div class="footer-links"><a href="/articles/">記事一覧</a><a href="/">サービス・料金</a><a href="https://ikigaiinc.com/privacypolicy">プライバシーポリシー</a><a href="https://ikigaiinc.com">会社情報</a></div><small>© 2026 株式会社Ikigai. ChatGPT・OpenAIは各権利者の商標です。</small></div></footer></body></html>

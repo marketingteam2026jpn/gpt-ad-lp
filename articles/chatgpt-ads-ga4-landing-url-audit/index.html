@@ -1,0 +1,110 @@
+<!doctype html><html lang="ja"><head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W62G2NT3');</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChatGPT広告からGA4に訪問が出ないとき｜UTMと最終URLをたどる｜GPT広告専門店</title><meta name="description" content="ChatGPT広告ではクリックを確認できるのにGA4で訪問が見つからないときに、広告URL、UTMマクロ、転送後の最終ページ、タグの受信を順に点検します。URL設定の優先順と、セッションの参照元・メディアを確認する方法、検査表の記入例も掲載します。"><link rel="canonical" href="https://ads.ikigaiinc.com/articles/chatgpt-ads-ga4-landing-url-audit/"><meta property="og:locale" content="ja_JP"><meta property="og:type" content="article"><meta property="og:site_name" content="GPT広告専門店"><meta property="og:title" content="ChatGPT広告からGA4に訪問が出ないとき｜UTMと最終URLをたどる"><meta property="og:description" content="ChatGPT広告ではクリックを確認できるのにGA4で訪問が見つからないときに、広告URL、UTMマクロ、転送後の最終ページ、タグの受信を順に点検します。URL設定の優先順と、セッションの参照元・メディアを確認する方法、検査表の記入例も掲載します。"><meta property="og:url" content="https://ads.ikigaiinc.com/articles/chatgpt-ads-ga4-landing-url-audit/"><meta property="og:image" content="https://ads.ikigaiinc.com/articles/assets/chatgpt-ads-ga4-landing-url-audit.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="760"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#10131A"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/articles/assets/style.css"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="manifest" href="/site.webmanifest">
+<style>.prose ul.checklist{list-style:none}.prose ul.checklist li{position:relative;padding-left:28px}.prose ul.checklist li::before{content:"";position:absolute;left:0;top:.6em;width:14px;height:14px;border:2px solid var(--ink);border-radius:3px}.prose pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.9;margin:24px 0}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "ChatGPT広告からGA4に訪問が出ないとき｜UTMと最終URLをたどる", "description": "ChatGPT広告ではクリックを確認できるのにGA4で訪問が見つからないときに、広告URL、UTMマクロ、転送後の最終ページ、タグの受信を順に点検します。URL設定の優先順と、セッションの参照元・メディアを確認する方法、検査表の記入例も掲載します。", "mainEntityOfPage": "https://ads.ikigaiinc.com/articles/chatgpt-ads-ga4-landing-url-audit/", "url": "https://ads.ikigaiinc.com/articles/chatgpt-ads-ga4-landing-url-audit/", "datePublished": "2026-12-01T00:00:00+09:00", "dateModified": "2026-12-01T00:00:00+09:00", "inLanguage": "ja", "author": {"@type": "Organization", "name": "GPT広告専門店", "url": "https://ads.ikigaiinc.com/"}, "publisher": {"@type": "Organization", "name": "株式会社Ikigai", "url": "https://ikigaiinc.com"}, "image": "https://ads.ikigaiinc.com/articles/assets/chatgpt-ads-ga4-landing-url-audit.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ads.ikigaiinc.com/"}, {"@type": "ListItem", "position": 2, "name": "記事一覧", "item": "https://ads.ikigaiinc.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "ChatGPT広告からGA4に訪問が出ないとき｜UTMと最終URLをたどる", "item": "https://ads.ikigaiinc.com/articles/chatgpt-ads-ga4-landing-url-audit/"}]}]}</script></head><body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W62G2NT3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><a class="skip" href="#main">本文へ移動</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/">GPT広告専門店<span>.</span><small>by 株式会社Ikigai</small></a><nav aria-label="メインナビゲーション"><a href="/articles/">記事一覧</a><a class="button small" href="/#cta">相談する <span aria-hidden="true">↗</span></a></nav></div></header><main id="main"><div class="wrap"><nav class="breadcrumbs" aria-label="パンくず"><a href="/">ホーム</a><span>/</span><a href="/articles/">記事一覧</a><span>/</span><span>計測</span></nav><header class="article-heading"><p class="eyebrow">CHATGPT ADS GUIDE <span>計測</span></p><h1>ChatGPT広告からGA4に訪問が出ないとき｜UTMと最終URLをたどる</h1><div class="byline"><span>企画・編集：GPT広告専門店（株式会社Ikigai）</span><time datetime="2026-12-01">公開：2026年12月1日／情報確認：2026年11月30日</time></div><p class="lead">ChatGPT広告ではクリックを確認できるのにGA4で訪問が見つからないときに、広告URL、UTMマクロ、転送後の最終ページ、タグの受信を順に点検します。</p></header><div class="reading-layout"><aside class="toc"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">この記事の結論</a></li><li><a href="#s2">広告のクリックと、Webサイトへの訪問を別の値として確認する</a></li><li><a href="#s3">UTMで識別する項目と命名を先にそろえる</a></li><li><a href="#s4">Ads Managerで、同じキーのどの設定が有効か確認する</a></li><li><a href="#s5">クリック後に開いたURLと、転送の先を比較する</a></li><li><a href="#s6">GA4でセッションの参照元を選び、タグと集計範囲を調べる</a></li><li><a href="#s7">GA4接続の集計データと、自社で見た訪問を分ける</a></li><li><a href="#s8">再発を判定できるように検査の記入表を作る</a></li><li><a href="#s9">よくある質問</a></li><li><a href="#s10">まとめ</a></li><li><a href="#s11">出典</a></li><li><a href="#s12">変更履歴</a></li></ol></details><a class="toc-back" href="/articles/">← すべての記事を見る</a></aside><article class="prose" aria-label="記事本文"><h2 id="s1">この記事の結論</h2>
+<ol>
+<li><strong>クリックの数があっても訪問が見当たらないときは、設定した広告URLから最終URLまでをたどります。</strong> 転送、アプリ内ブラウザの表示、URLの識別値、最終ページのタグの順に確認します。</li>
+<li><strong>同じURLパラメータは、広告のリンク先URL、広告、広告グループ、キャンペーンの順で優先されます。</strong> 複数の階層に同名のUTMがあるときは、配信で展開したときの値を調べます。</li>
+<li><strong>GA4では対象プロパティのトラフィック獲得で、セッションの参照元・メディアやキャンペーンを確認します。</strong> Ads ManagerへのGA4接続は集計データを使う別の機能です。クリック後の一件を追う点検は、元のサイトと解析を見ながら行います。 <a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI公式ヘルプ｜Measure Results</a> <a href="https://help.openai.com/en/articles/20001562-connecting-google-analytics-4-to-openai-ads-manager">OpenAI公式ヘルプ｜Connecting Google Analytics 4</a> <a href="https://support.google.com/analytics/answer/10917952?hl=en">Google公式ヘルプ｜UTM付きURLでキャンペーンを集計する</a></li>
+</ol>
+<p>ChatGPT広告に設定した行き先とGA4に入る訪問の範囲を確認したい方向けです。2026年11月30日に確認した公式資料を参照します。記事内のURL、広告ID、件数は説明用の例です。</p>
+<h2 id="s2">広告のクリックと、Webサイトへの訪問を別の値として確認する</h2>
+<p>最初に広告のレポートで、いつ、どの広告に、どのくらいクリックがあったかを確認します。GA4では広告からの流入条件と対象ページを選び、訪問が見つからない期間を確かめます。広告をクリックした後にページが読み込まれるか、同意の状態やブラウザに応じて解析が受信できるかは、クリックの記録とは別の工程です。 <a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI公式ヘルプ｜Measure Results</a></p>
+<p>例えば一つの広告で200クリックが確認できた期間に、GA4で広告と判別できたセッションが110件だったとします。110÷200は55%です。これは確認した集計の比であり、訪問できなかった人が90人と確定したことは示しません。一人が複数回アクセスする場合、参照元が別の条件で記録される場合、転送やタグの状態によって訪問の記録が変わる場合などがあるためです。 <a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI公式ヘルプ｜Measure Results</a></p>
+<p>比較表では、広告側のクリック、最終ページで確認した到達、GA4に確認できたセッションを別の列にします。どの広告が計測に使うURLを持っていたかを先に調べ、集計に含めた日付とタイムゾーンを合わせます。対象期間、広告ID、最終URL、GA4のプロパティIDを残すと、問い合わせ時に別のサイトやキャンペーンを点検する事態を避けられます。</p>
+<figure><a aria-label="図を拡大する" href="/articles/assets/chatgpt-ads-ga4-landing-url-audit.png"><img alt="広告URLから最終ページとGA4の受信までを別々に確認する順序" height="760" loading="lazy" src="/articles/assets/chatgpt-ads-ga4-landing-url-audit.svg" width="1200"></a><figcaption>広告URLから最終ページとGA4の受信までを別々に確認する順序</figcaption></figure>
+<h2 id="s3">UTMで識別する項目と命名を先にそろえる</h2>
+<p>UTMは、URLへ付けた値を使って、サイトへの訪問をどの施策から来たものとして集計するか決めるための手段です。Googleの案内では、参照元のutm_source、メディアのutm_medium、施策を表すutm_campaignを使うことを推奨しています。広告やクリエイティブを分けたい場合はutm_contentも設計できます。値は、自社の複数の媒体で意味を繰り返し使える形にします。 <a href="https://support.google.com/analytics/answer/10917952?hl=en">Google公式ヘルプ｜UTM付きURLでキャンペーンを集計する</a></p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">項目</th><th scope="col">仮の値</th><th scope="col">集計で分かること</th></tr>
+<tr><td>utm_<span style="white-space:nowrap">source</span></td><td><span style="white-space:nowrap">chatgpt</span></td><td>この会社の集計で<span style="white-space:nowrap">ChatGPT</span>を示す値</td></tr>
+<tr><td>utm_<span style="white-space:nowrap">medium</span></td><td>paid</td><td>有料施策を区別するために社内で採用した値</td></tr>
+<tr><td>utm_<span style="white-space:nowrap">campaign</span></td><td><span style="white-space:nowrap">winter2026</span></td><td>比較する広告施策</td></tr>
+<tr><td>utm_<span style="white-space:nowrap">content</span></td><td>{ad_id}</td><td>配信時に展開された広告の識別子</td></tr>
+</table></div>
+<p>表の値は説明用です。社内の命名で、ChatGPTからの有料広告と広告以外の参照が識別できるかを確認します。GoogleのGA4公式資料は、大文字・小文字など値の書き方が違うと集計が分かれ得ること、名称を統一するとレポートの確認がしやすくなることを案内しています。チェックする際は、例えばwinter2026という値が、広告と最終URL、GA4の表の間で同じかを確かめます。 <a href="https://support.google.com/analytics/answer/10917952?hl=en">Google公式ヘルプ｜UTM付きURLでキャンペーンを集計する</a></p>
+<p>特定のデフォルトチャネルに入ることを前提にせず、セッションの参照元・メディアやキャンペーンでも確認します。GA4のチャネルグループはルールによる分類です。想定のチャネル名で見つからない場合も、同じプロパティと条件を使い、識別値の側から調べると、記録したセッションを探せます。 <a href="https://support.google.com/analytics/answer/9756891?hl=en">Google公式ヘルプ｜GA4のデフォルトチャネルグループ</a> <a href="https://support.google.com/analytics/answer/10917952?hl=en">Google公式ヘルプ｜UTM付きURLでキャンペーンを集計する</a></p>
+<h2 id="s4">Ads Managerで、同じキーのどの設定が有効か確認する</h2>
+<p>Ads Managerの公式ガイドは、動的URLパラメータで、campaign_id、ad_group_id、ad_id、ad_account_idなどの対応マクロを使用できると案内しています。対応するマクロは中括弧付きで設定し、配信時に値が入ります。例えば広告を分ける運用で、utm_content={ad_id}を用意できます。社内で名前を見て管理したい項目と、配信時に入る値を使いたい項目を分けます。 <a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI公式ヘルプ｜Measure Results</a></p>
+<p>同じキーが複数の階層にある場合、公式の優先順は <strong>Ad URL → Ad → Ad Group → Campaign</strong> です。広告に直接設定した行き先URLに同じキーがあると、下の優先度の設定で上書きできません。プレビューや既に観測したURLで、どの値が最終的に付いたかを確かめます。 <a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI公式ヘルプ｜Measure Results</a></p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">仮の設定場所</th><th scope="col">同じutm_<span style="white-space:nowrap">campaign</span>に置かれた値</th><th scope="col">この例での優先結果</th></tr>
+<tr><td>キャンペーン</td><td><span style="white-space:nowrap">winter2026</span></td><td>上位の設定がなければ使う</td></tr>
+<tr><td>広告グループ</td><td><span style="white-space:nowrap">winter</span>-b2b</td><td>広告とリンク先の直接設定がなければ使う</td></tr>
+<tr><td>広告</td><td><span style="white-space:nowrap">winter</span>-<span style="white-space:nowrap">leads</span></td><td>リンク先URLに同じキーがなければ使う</td></tr>
+<tr><td>広告に設定した行き先URL</td><td><span style="white-space:nowrap">launch</span>-test</td><td>この四つが同時にある例ではこちらが優先</td></tr>
+</table></div>
+<p>例えば表の設定でGA4をwinter2026に絞り、訪問がゼロに見えた場合は、launch-testの値が記録されていないかを確認します。識別値を整理するときは、どの階層を今後の正本にするかを決め、複数箇所で同じキーを管理する必要があるかを検討します。変更前に既存のレポートや他の広告への影響も確認します。</p>
+<p>マクロを使っている場合は、たとえば配信されたURLに広告IDの値が入ったか、そのまま中括弧が残ったかを確認します。広告画面で設定したテキストだけから、訪問側のURLへ展開できたと確定できません。URLをコピーするときは、ドメイン名や表示されたページ名だけで判断せず、クエリを含む全体を記録します。</p>
+<h2 id="s5">クリック後に開いたURLと、転送の先を比較する</h2>
+<p>広告のURLからショッピングサイト、言語選択、アプリの案内を経てページが開くと、URLが変わることがあります。設定したURL、広告から実際に観測できたURL、リダイレクトの後に確定した最終URLを並べると、UTMがなくなった箇所を探せます。OpenAIは、追加の有料クリックを作らず、すでに観測したリンクをもとに点検する方法を案内しています。 <a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI公式ヘルプ｜Measure Results</a></p>
+<p>iOSのChatGPTアプリ内ブラウザでホスト名だけが見える場合、OpenAIの広告作成ガイドは、共有機能を使ってURL全体をコピーし、トラッキングパラメータを調べる手順を示しています。広告で選んだ別の画像が同じURLを開く複数画像形式も案内されているため、広告素材と選択された遷移先、実際に開いたページを確認してから調査します。 <a href="https://help.openai.com/en/articles/20001212-creating-ads-for-chatgpt-ads">OpenAI公式ヘルプ｜Creating ads for ChatGPT Ads</a></p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">検査の時点</th><th scope="col">確認できた状態の例</th><th scope="col">次に調べること</th></tr>
+<tr><td>設定値を確認</td><td>商品に対応するページ。UTMに<span style="white-space:nowrap">chatgpt</span>、paid、<span style="white-space:nowrap">winter2026</span></td><td>他の階層に同じキーや古い値が残っていないか</td></tr>
+<tr><td>観測したURL</td><td>アプリ内ブラウザの共有からURL全体を確認</td><td>マクロが展開されたか、設定のどの値が使われたか</td></tr>
+<tr><td>転送の途中</td><td>言語選択に移り、URLが変わった</td><td>どの遷移で識別値がなくなるか、影響する操作・端末</td></tr>
+<tr><td>最終ページ</td><td>商品は表示されたがUTMがない</td><td>社内のページ担当が転送先の受け渡しを点検</td></tr>
+<tr><td>解析での受信</td><td>想定した参照元・メディアのセッションが見つからない</td><td>取得対象のプロパティ、タグ、同意、フィルタ、時間帯</td></tr>
+</table></div>
+<p>例えば、広告URLに期待する値があり、言語選択後だけ失われるケースでは、広告のパラメータを追加し直す前に、ページ側の転送経路を見ます。反対に、観測した最初のURLにすでに古い値が入っていれば、広告の階層ごとの設定が点検先です。最終URLに値が残った状態でGA4に見えない場合は、ページタグの読み込みや計測を受信できる条件を確かめます。</p>
+<h2 id="s6">GA4でセッションの参照元を選び、タグと集計範囲を調べる</h2>
+<p>GA4でサイトへの訪問を調べるときは、対象プロパティのトラフィック獲得を起点に、セッションの参照元・メディアやセッションのキャンペーンを確認します。最初に利用者を獲得した経路の列、イベントに付く列、セッションの列は表す範囲が異なります。今回調べる訪問を選べるように、広告UTMの値と、セッションを集計する範囲を記録します。 <a href="https://support.google.com/analytics/answer/10917952?hl=en">Google公式ヘルプ｜UTM付きURLでキャンペーンを集計する</a> <a href="https://support.google.com/analytics/answer/9756891?hl=en">Google公式ヘルプ｜GA4のデフォルトチャネルグループ</a></p>
+<p>ページに解析タグが読み込まれたか、最終URLで解析が必要な条件を満たすかを確認します。サイトで利用者の同意に応じて計測条件が変わる場合は、その選択と環境を尊重します。ブラウザの制限、タイムゾーン、想定外のフィルタでも、広告のクリック数と解析のセッション数は異なり得ます。 <a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI公式ヘルプ｜Measure Results</a></p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">発見した状況</th><th scope="col">優先して確認すること</th><th scope="col">報告する範囲</th></tr>
+<tr><td>期待したページが開かない</td><td>URL、転送、ページの公開状態</td><td>確認できた端末・操作・発生時刻</td></tr>
+<tr><td>期待したページまで開くがUTMが変わる</td><td>設定階層と観測した初回・最終URL</td><td>値が変わった場所と、担当者が調べる項目</td></tr>
+<tr><td>最終URLにUTMがあるがタグに届かない</td><td>対象プロパティ、タグの動作、許可された計測範囲</td><td>確かめた計測の前提と環境</td></tr>
+<tr><td>タグが動き、別の参照元に出る</td><td>セッション列、識別値の違い、チャネル区分</td><td>どのレポートとフィルタで見つけたか</td></tr>
+<tr><td>一部にしか識別値がない</td><td>解析を受信できた端末・日付、差が出る経路</td><td>不明な訪問を見込みで広告に割り当てず、確認できた件数を残す</td></tr>
+</table></div>
+<p>最終ページを確認できる情報が手元になく、比較に参加する担当が複数いる場合は、ケース番号、日時、見えたホスト名、広告ID、ページが開いた後の画面などを社内の許可された範囲で控えます。どのページとプロパティを確認したかが明確になれば、同じ確認を条件をそろえて繰り返せます。</p>
+<h2 id="s7">GA4接続の集計データと、自社で見た訪問を分ける</h2>
+<p>OpenAIのGA4接続は確認時点でベータで、プロパティの集計レポートを取り込みます。公式によると、日付、イベント名と件数、参照元・メディア、キャンペーン名、キーイベント数、購入収益などが対象です。取り込みは全流入の活動を含むため、Data SourcesのEventsは、その広告からの個別のセッションを示すものと区別します。 <a href="https://help.openai.com/en/articles/20001562-connecting-google-analytics-4-to-openai-ads-manager">OpenAI公式ヘルプ｜Connecting Google Analytics 4</a></p>
+<p>広告のリンクを開いた後の訪問を探す本記事では、元のGA4プロパティ、最終ページの状態、広告レポートのクリックを確認します。広告キャンペーン画面でGA4 Conversionsが使える場合も、どの成果イベントを対応づけたかを確認するための列として扱います。ベータ接続が利用できることや、取り込んだイベントが表示されることから、特定の広告リンクのUTMとセッションの受信が確認できたとは判断しません。 <a href="https://help.openai.com/en/articles/20001562-connecting-google-analytics-4-to-openai-ads-manager">OpenAI公式ヘルプ｜Connecting Google Analytics 4</a> <a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI公式ヘルプ｜Measure Results</a></p>
+<h2 id="s8">再発を判定できるように検査の記入表を作る</h2>
+<p>調査の終わりに、確認した事実、まだ確かめていない事柄、次に確認する日を残します。例えば「UTMが消えた」という連絡では、URLの転送経路とGA4の参照元を別々に調べ、直した後に、新しい訪問でどの値が記録されるかを確かめます。以前に記録されなかった訪問が戻るかは別問題です。 <a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI公式ヘルプ｜Measure Results</a></p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">残す項目</th><th scope="col">記入例</th></tr>
+<tr><td>対象の広告</td><td>ID、キャンペーン、素材、日付、時間帯</td></tr>
+<tr><td>想定するUTM</td><td><span style="white-space:nowrap">chatgpt</span> / paid / <span style="white-space:nowrap">winter2026</span>、個別値は表に記録</td></tr>
+<tr><td>観測した結果</td><td>初回のURLには値があったが、言語選択の後で確認できない</td></tr>
+<tr><td>GA4で見た条件</td><td>対象プロパティ、セッション、該当のキャンペーン、取得時刻</td></tr>
+<tr><td>次に確認する担当</td><td>ページの担当が転送を点検し、広告担当と最終URLを確認</td></tr>
+<tr><td>再検証</td><td>修正の日時、修正後の検査、次の集計で見る値</td></tr>
+</table></div>
+<p>広告を調べた担当がURLのどこで問題を確認したかと、自社の解析を見た担当が何を受信したかを一つの記入表にします。変えた設定と以前の条件を残すと、次の調査で同じURLが再び計測されないときに、どの工程が変わったのかを確認できます。</p>
+<h2 id="s9">よくある質問</h2>
+<p><strong>Q1. 広告クリックがあるのにGA4のセッションがゼロになるのはなぜですか？</strong></p>
+<p>ページのロード、転送、同意、ブラウザ、UTM、解析の設定などの影響があり得ます。広告のクリックとサイトの訪問は別々に記録されるため、設定したURL、観測したURL、最終URL、GA4の順に確認します。 <a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI公式ヘルプ｜Measure Results</a></p>
+<p><strong>Q2. キャンペーンのUTMを変更したのに以前の値が出ます。</strong></p>
+<p>広告に設定した行き先URL、広告、広告グループ、キャンペーンの優先順を確認します。上位に同じキーが直接付いているときは、キャンペーンで指定した値より先に使われます。 <a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI公式ヘルプ｜Measure Results</a></p>
+<p><strong>Q3. デフォルトチャネルが想定した分類に出ません。</strong></p>
+<p>GA4のチャネルグループは定義された条件で分類されます。まず同じ期間のセッションの参照元・メディアやキャンペーンに、意図した値があるか調べます。 <a href="https://support.google.com/analytics/answer/9756891?hl=en">Google公式ヘルプ｜GA4のデフォルトチャネルグループ</a> <a href="https://support.google.com/analytics/answer/10917952?hl=en">Google公式ヘルプ｜UTM付きURLでキャンペーンを集計する</a></p>
+<p><strong>Q4. GA4への接続を行えば、広告のクリックから訪問が見えるようになりますか？</strong></p>
+<p>公式の接続はプロパティの集計を取り込む機能です。訪問を調べる場合は、個別の広告URL、最終ページの条件、元のGA4で確認したセッションを使います。 <a href="https://help.openai.com/en/articles/20001562-connecting-google-analytics-4-to-openai-ads-manager">OpenAI公式ヘルプ｜Connecting Google Analytics 4</a> <a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI公式ヘルプ｜Measure Results</a></p>
+<p><strong>Q5. 修正後まで以前のデータも同じように記録できますか？</strong></p>
+<p>修正後の新しい訪問で識別値やセッションを確認します。OpenAIは、計測の点検を行っても、過去に記録されなかった訪問が回復することまでは示していません。集計には、どの日に何を直したかを記録します。 <a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI公式ヘルプ｜Measure Results</a></p>
+<h2 id="s10">まとめ</h2>
+<p>ChatGPT広告からの訪問をGA4で探すときは、広告クリックと訪問を別々に確認してから、URLの優先順、展開された値、最終ページ、解析のセッションを照合します。確認した広告と日時を記録し、値を変えた後は新しく届いた訪問で点検しましょう。</p>
+<p>どの段階で訪問を識別できなくなったか調べたい場合は、対象広告の設定値と最終URL、自社のレポートの条件をご用意ください。</p>
+<p><a href="https://ads.ikigaiinc.com/#cta">ChatGPT広告の出稿・運用を相談する</a></p>
+<h2 id="s11">出典</h2>
+<p>いずれも2026年11月30日に確認しました。</p>
+<ul>
+<li><a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI公式ヘルプ｜Measure Results</a></li>
+<li><a href="https://help.openai.com/en/articles/20001562-connecting-google-analytics-4-to-openai-ads-manager">OpenAI公式ヘルプ｜Connecting Google Analytics 4</a></li>
+<li><a href="https://help.openai.com/en/articles/20001212-creating-ads-for-chatgpt-ads">OpenAI公式ヘルプ｜Creating ads for ChatGPT Ads</a></li>
+<li><a href="https://support.google.com/analytics/answer/10917952?hl=en">Google公式ヘルプ｜UTM付きURLでキャンペーンを集計する</a></li>
+<li><a href="https://support.google.com/analytics/answer/9756891?hl=en">Google公式ヘルプ｜GA4のデフォルトチャネルグループ</a></li>
+</ul>
+<h2 id="s12">変更履歴</h2>
+<ul>
+<li>2026年11月30日 初版原稿を作成。</li>
+</ul>
+</article></div><section class="consult"><div><span class="eyebrow">NEXT STEP</span><h2>自社の商材なら、<br>何から試す？</h2></div><div><p>商材・主要な成果・検証予算から、準備することを整理します。<br>広告や計測のどこから手をつけるか、まずはご相談ください。</p><a href="/#cta" class="button">ChatGPT広告の出稿・運用を相談する <span aria-hidden="true">↗</span></a><p class="small-text">GPT広告専門店の20分無料相談</p></div></section><section class="related"><div class="section-top"><p class="eyebrow">RELATED ARTICLES</p><h2>次に読む記事</h2></div><div class="cards two"><a class="article-card" href="/articles/chatgpt-ads-ga4/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/articles/assets/ga4.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>ChatGPT広告とGA4の連携｜接続手順・ベータの条件・数字が合わない理由</h3><p>ChatGPT広告のAds ManagerにはGA4を接続する機能（ベータ）があります。2026年11月4日時点のヘルプをもとに、提供の条件、必要な権限と社内の承認、接続とイベントの対応づけの手順、取り込まれるデータの意味、Ads ManagerとGA4の数字が合わない理由と比べ方を整理します。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+<a class="article-card" href="/articles/chatgpt-ads-tracking-troubleshooting/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/articles/assets/tracking-troubleshooting.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>ChatGPT広告の計測のトラブル対応｜イベントが届かない・成果が0・数字が合わないときの確認順</h3><p>ChatGPT広告の計測がおかしいときは、1件の行動を記録し、送信・受付・受信・計上のどこで止まったかを確かめます。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+<a class="article-card" href="/articles/chatgpt-ads-reporting/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/articles/assets/reporting.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>ChatGPT広告のレポートの見方｜指標の意味・成果の列・内訳と、読み違えやすい点</h3><p>ChatGPT広告のレポートは、指標ごとに反映の速さが違い、成果の列は帰属期間・日付の基準・成果イベントの設定で数が変わります。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+</div></section></div></main><footer class="site-footer"><div class="wrap"><a class="brand" href="/">GPT広告専門店<span>.</span></a><p>運営：株式会社Ikigai<br>本サービスはOpenAIの公式・公認・提携サービスではありません。</p><div class="footer-links"><a href="/articles/">記事一覧</a><a href="/">サービス・料金</a><a href="https://ikigaiinc.com/privacypolicy">プライバシーポリシー</a><a href="https://ikigaiinc.com">会社情報</a></div><small>© 2026 株式会社Ikigai. ChatGPT・OpenAIは各権利者の商標です。</small></div></footer></body></html>

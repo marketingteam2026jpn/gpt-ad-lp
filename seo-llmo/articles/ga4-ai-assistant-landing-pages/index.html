@@ -1,0 +1,98 @@
+<!doctype html><html lang="ja"><head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W62G2NT3');</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GA4でAIアシスタントの入口ページを分析する｜訪問後の行動まで見る｜GPT広告専門店</title><meta name="description" content="GA4でAIアシスタントから訪れたセッションを絞り、参照元・ランディングページ・セッションのキーイベント率を読む手順を解説します。架空の数値で記事、サービス、料金ページを比較し、入口ページと実際の行動を区別。分類できない訪問や、Google検索のAI機能の確認先も整理します。"><link rel="canonical" href="https://ads.ikigaiinc.com/seo-llmo/articles/ga4-ai-assistant-landing-pages/"><meta property="og:locale" content="ja_JP"><meta property="og:type" content="article"><meta property="og:site_name" content="GPT広告専門店"><meta property="og:title" content="GA4でAIアシスタントの入口ページを分析する｜訪問後の行動まで見る"><meta property="og:description" content="GA4でAIアシスタントから訪れたセッションを絞り、参照元・ランディングページ・セッションのキーイベント率を読む手順を解説します。架空の数値で記事、サービス、料金ページを比較し、入口ページと実際の行動を区別。分類できない訪問や、Google検索のAI機能の確認先も整理します。"><meta property="og:url" content="https://ads.ikigaiinc.com/seo-llmo/articles/ga4-ai-assistant-landing-pages/"><meta property="og:image" content="https://ads.ikigaiinc.com/seo-llmo/articles/assets/ga4-ai-assistant-landing-pages.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="760"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#10131A"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/seo-llmo/articles/assets/style.css"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="manifest" href="/site.webmanifest">
+<style>.prose ul.checklist{list-style:none}.prose ul.checklist li{position:relative;padding-left:28px}.prose ul.checklist li::before{content:"";position:absolute;left:0;top:.6em;width:14px;height:14px;border:2px solid var(--ink);border-radius:3px}.prose pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.9;margin:24px 0}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "GA4でAIアシスタントの入口ページを分析する｜訪問後の行動まで見る", "description": "GA4でAIアシスタントから訪れたセッションを絞り、参照元・ランディングページ・セッションのキーイベント率を読む手順を解説します。架空の数値で記事、サービス、料金ページを比較し、入口ページと実際の行動を区別。分類できない訪問や、Google検索のAI機能の確認先も整理します。", "mainEntityOfPage": "https://ads.ikigaiinc.com/seo-llmo/articles/ga4-ai-assistant-landing-pages/", "url": "https://ads.ikigaiinc.com/seo-llmo/articles/ga4-ai-assistant-landing-pages/", "datePublished": "2026-12-01T00:00:00+09:00", "dateModified": "2026-12-01T00:00:00+09:00", "inLanguage": "ja", "author": {"@type": "Organization", "name": "GPT広告専門店", "url": "https://ads.ikigaiinc.com/"}, "publisher": {"@type": "Organization", "name": "株式会社Ikigai", "url": "https://ikigaiinc.com"}, "image": "https://ads.ikigaiinc.com/seo-llmo/articles/assets/ga4-ai-assistant-landing-pages.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ads.ikigaiinc.com/"}, {"@type": "ListItem", "position": 2, "name": "記事一覧", "item": "https://ads.ikigaiinc.com/seo-llmo/articles/"}, {"@type": "ListItem", "position": 3, "name": "GA4でAIアシスタントの入口ページを分析する｜訪問後の行動まで見る", "item": "https://ads.ikigaiinc.com/seo-llmo/articles/ga4-ai-assistant-landing-pages/"}]}]}</script></head><body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W62G2NT3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><a class="skip" href="#main">本文へ移動</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/seo-llmo/">GPT広告専門店<span>.</span><small>by 株式会社Ikigai</small></a><nav aria-label="メインナビゲーション"><a href="/seo-llmo/articles/">記事一覧</a><a class="button small" href="/seo-llmo/#cta">相談する <span aria-hidden="true">↗</span></a></nav></div></header><main id="main"><div class="wrap"><nav class="breadcrumbs" aria-label="パンくず"><a href="/seo-llmo/">ホーム</a><span>/</span><a href="/seo-llmo/articles/">記事一覧</a><span>/</span><span>AI計測</span></nav><header class="article-heading"><p class="eyebrow">SEO / LLMO GUIDE <span>AI計測</span></p><h1>GA4でAIアシスタントの入口ページを分析する｜訪問後の行動まで見る</h1><div class="byline"><span>企画・編集：GPT広告専門店（株式会社Ikigai）</span><time datetime="2026-12-01">公開：2026年12月1日／情報確認：2026年11月30日</time></div><p class="lead">GA4でAIアシスタントから訪れたセッションを絞り、参照元・ランディングページ・セッションのキーイベント率を読む手順を解説します。</p><p class="case-note">Google アナリティクスとSearch Consoleの公式資料を2026年11月30日に確認しました。ページの集計と判断手順は当社の提案です。表に載せる数値は架空の記入例です。</p></header><div class="reading-layout"><aside class="toc"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">この記事の結論</a></li><li><a href="#s2">まずAI Assistantが含む流入を確かめる</a></li><li><a href="#s3">参照元とランディングページを同じ範囲で見る</a></li><li><a href="#s5">セッションのキーイベント率で、入口とその後の行動を読む</a></li><li><a href="#s7">入口ページごとの表から、次に確かめることを決める</a></li><li><a href="#s10">AI Assistantに見つからないときの調べ方</a></li><li><a href="#s11">レポートを作るときのチェックリスト</a></li><li><a href="#s12">よくある質問</a></li><li><a href="#s13">まとめ</a></li><li><a href="#s14">出典</a></li><li><a href="#s15">変更履歴</a></li></ol></details><a class="toc-back" href="/seo-llmo/articles/">← すべての記事を見る</a></aside><article class="prose" aria-label="記事本文"><h2 id="s1">この記事の結論</h2>
+<ol>
+<li>GA4でAIアシスタントから訪れたセッションを調べるときは、セッションのデフォルト チャネル グループで「AI Assistant」を確認します。参照元と、最初に表示されたページを組み合わせます。</li>
+<li>記事、サービス、料金などの入口ページごとに、訪問の件数と、確認したいキーイベントが起きたセッションの割合を比べます。発生したイベントの回数と、イベントが一度以上起きたセッションの数を分けます。</li>
+<li>AI Assistantに分類されない流入と、Google検索のAIによる概要・AIモードは別に確認します。訪問数が少ないページは、割合の大小とあわせて、どの行動に進めるかを点検します。</li>
+</ol>
+<p>本記事は、AIアシスタントからの訪問者が最初にどのページを開き、サイト上で何をしたかをGA4で読みたい企業の担当者向けです。AIの回答そのものに社名が出た回数や、引用の多さを測る作業は別の資料を使います。</p>
+<h2 id="s2">まずAI Assistantが含む流入を確かめる</h2>
+<p>Googleは、GA4のデフォルト チャネル グループで、ChatGPT、Gemini、Deepseek、Copilot、GrokなどをAI Assistantの例に挙げています。認識されるAIアシスタントの参照元に一致した場合、メディアがai-assistant、キャンペーンが(ai-assistant)に設定されると案内しています。自社のレポートで実際にどの値に分類されているかも確認します。 <a href="https://support.google.com/analytics/answer/9756891?hl=en">Google アナリティクス ヘルプ「Default channel group」</a></p>
+<p>ここで含まれるのは、アクセスをGA4で収集でき、条件が当てはまったセッションです。AIの回答にリンクが出た場合も、利用者がサイトを開かなかったり、参照元が伝わらずAI Assistantに分類されなかったりする場合があります。AI Assistantの表示がない期間を、そのサービスで自社情報が表示されなかった期間として扱わないようにします。</p>
+<p>また、公式のチャネル説明では、Google検索のAIによる概要とAIモードはAI Assistantに含まれません。Search Consoleの生成AIパフォーマンス レポートを利用できる場合、対象となるGoogle検索のAI機能でサイトのリンクが表示された回数を別に確認できます。GA4で見る訪問と、Search Consoleで見る対象機能のリンク表示は、別の単位で扱います。 <a href="https://support.google.com/analytics/answer/9756891?hl=en">Google アナリティクス ヘルプ「Default channel group」</a> <a href="https://support.google.com/webmasters/answer/16984139">Search Console ヘルプ「生成 AI パフォーマンス レポート」</a></p>
+<h2 id="s3">参照元とランディングページを同じ範囲で見る</h2>
+<p>最初に対象のGA4プロパティと期間を決め、レポートの「トラフィック獲得」で、セッションに関するチャネルや参照元を確認します。Googleの公式ガイドでは、トラフィック獲得の行を「Session source / medium」にし、二つ目の項目に「Landing page + query string」を加える方法を案内しています。逆に「ランディング ページ」レポートに、セッションの参照元／メディアを加える見方もあります。 <a href="https://support.google.com/analytics/answer/12923437?hl=en">Google アナリティクス ヘルプ「Traffic acquisition report」</a> <a href="https://support.google.com/analytics/answer/12931766?hl=en">Google アナリティクス ヘルプ「Landing page report」</a></p>
+<p>セッションのデフォルト チャネル グループでAI Assistantを選べる比較や、利用中のレポート・探索で組み合わせられるセッション条件を使用します。絞り込みを付けたら、まず抽出した行のメディアと参照元を見ます。そのプロパティで使うカスタムチャネルに似た名前があるなら、どのルールで集めた範囲かを記録します。</p>
+<p>ここでは、ユーザーの最初の獲得元を示す項目と、今回のセッションの獲得元を示す項目を区別します。例えば、最初は自然検索で来た人が、翌日にAIアシスタントの参照元から再訪した場合、初回のチャネルと再訪セッションのチャネルは異なります。AIアシスタントから入ったこの回に何が起きたか見たいときは、セッションの項目を使います。 <a href="https://support.google.com/analytics/answer/9756891?hl=en">Google アナリティクス ヘルプ「Default channel group」</a></p>
+<h3 id="s4">入口ページと、途中で見たページを分ける</h3>
+<p>Googleの指標一覧では、ランディング ページは、セッションの最初のページビューに対応するページパスです。ページとスクリーンのレポートでは途中で見たページも扱うため、入口を調べるときはランディング ページを使います。例えば、最初に記事を開いた後、そのセッションで料金ページを訪れた場合、記事が入口で、料金ページは途中に訪れたページです。 <a href="https://support.google.com/analytics/table/13948007?hl=en">Google アナリティクス ヘルプ「Analytics dimensions and metrics」</a> <a href="https://support.google.com/analytics/answer/12931766?hl=en">Google アナリティクス ヘルプ「Landing page report」</a></p>
+<p>クエリ文字列付きのディメンションでは、同じページでもURLのパラメータによって行が分かれる場合があります。記事、サービス、料金ページの違いを見たいときは、元の明細を確認してから、URLのどこまでで同じページとして集約するかを決めます。値が異なると別の内容になるパラメータまで一律にまとめないようにします。</p>
+<h2 id="s5">セッションのキーイベント率で、入口とその後の行動を読む</h2>
+<p>キーイベントは、資料請求の完了など、自社にとって重要な行動を測るために指定したイベントです。「キーイベント」という件数は、条件に当てはまるイベントが計測された数です。「セッションのキーイベント率」は、キーイベントが発生したセッション数を、セッション全体の数で割った値です。 <a href="https://support.google.com/analytics/answer/9267568?hl=en">Google アナリティクス ヘルプ「About key events」</a> <a href="https://support.google.com/analytics/table/13948007?hl=en">Google アナリティクス ヘルプ「Analytics dimensions and metrics」</a></p>
+<p>例えば、ある入口ページから始まる80セッションのうち、4セッションで資料請求の完了があり、その一つのセッションで二度記録されて5回のイベントになったとします。キーイベントが発生したセッションの割合は4÷80で5%です。イベント件数をそのまま分子にした5÷80とは違います。</p>
+<p>資料請求と問い合わせを両方キーイベントに設定している場合は、表示中の指標が「すべてのキーイベント」か、特定のイベントに絞られているかを確認します。どのイベントを選べるかは、使っているレポートや探索の条件を確認します。資料請求だけを比較するなら、その条件で分子を確認できる設定を使い、分母の入口セッションの範囲を揃えます。 <a href="https://support.google.com/analytics/answer/9267568?hl=en">Google アナリティクス ヘルプ「About key events」</a></p>
+<h3 id="s6">行動の起点と、実際に行動した画面を確かめる</h3>
+<p>入口が解説記事で、資料請求はフォーム完了ページで起こる場面があります。入口ページの表の値から分かるのは、指定した行動を含むセッションがどこから始まったかです。どのページを通ったかを確認する場合は、GA4の経路データ探索などで、ランディングページを起点にして次に見た内容を調べます。 <a href="https://support.google.com/analytics/answer/12931766?hl=en">Google アナリティクス ヘルプ「Landing page report」</a></p>
+<p>レポートの構造によって一度に見られない項目があるなら、参照元と入口の表と、入口後の行動の表を作り、期間と対象ページを揃えます。別々のセッションを一人の行動として結び付けられない場合は、観測できる範囲を記載します。</p>
+<h2 id="s7">入口ページごとの表から、次に確かめることを決める</h2>
+<p>以下は架空のレポート例です。AI Assistantに分類され、同じGA4プロパティで観測したセッションを、入口の種類に分けています。資料請求の完了だけを集計対象にした想定です。</p>
+<figure><a aria-label="図を拡大する" href="/seo-llmo/articles/assets/ga4-ai-assistant-landing-pages.png"><img alt="GA4でAIアシスタントの参照元、入口ページ、訪問後の行動を読む流れ" height="760" loading="lazy" src="/seo-llmo/articles/assets/ga4-ai-assistant-landing-pages.svg" width="1200"></a><figcaption>GA4でAIアシスタントの参照元、入口ページ、訪問後の行動を読む流れ</figcaption></figure>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">参照元の範囲と入口</th><th scope="col">セッション</th><th scope="col">資料請求のキーイベント件数</th><th scope="col">キーイベントが起きたセッションの割合</th><th scope="col">次に確かめること</th></tr>
+<tr><td>複数のAIアシスタント。解説記事</td><td>80</td><td>5</td><td>4÷80の5%</td><td>記事から資料請求へ辿る途中で、利用条件や対象を読めるか</td></tr>
+<tr><td>複数のAIアシスタント。サービスページ</td><td>40</td><td>4</td><td>4÷40の10%</td><td>サービスの範囲と資料で分かることの説明が一致するか</td></tr>
+<tr><td>複数のAIアシスタント。料金ページ</td><td>10</td><td>2</td><td>1÷10の10%</td><td>1セッションで2回記録された理由と、完了計測の状態</td></tr>
+</table></div>
+<p>この例では、サービスと料金の割合が同じ10%でも、発生したセッション数は4と1です。小さな違いからどちらの入口が優れているかを決めず、記事で実際に利用者が資料の内容を確認できるか、料金ページのイベント重複が想定される挙動かを点検します。</p>
+<p>参照元をさらに細かく分ける場合は、全体の表を保存して、セッションの参照元／メディアを追加した表に切り替えます。例えば、ある記事への閲覧が数回しかなければ、参照元別に分けた際に割合は大きく動きます。比較期間を延ばせるか、結果を数字の優劣ではなく、修正箇所の調査候補にするかを選びます。</p>
+<h3 id="s8">表の一行から、読者が次へ進めるかを点検する</h3>
+<p>架空の集計例で、解説記事に80のセッションが入り、料金ページに10のセッションが入ったとします。解説記事へ来る人が探していることと、料金ページを開く人が確認したいことは同じとは限りません。解説記事の率が低いという理由だけで問い合わせボタンを目立たせる前に、読者が記事の内容から利用条件や料金を知れるリンクがあるかを見ます。料金ページ側では、資料を受け取る条件や、ボタンの先で見るフォームの内容を確認します。</p>
+<p>実際に案内を見直すなら、入口URL、点検したこと、修正した日を記録します。例えば「開始条件を説明した記事の末尾に料金ページがなかったため、料金への案内を実装。フォームの完了条件は以前と同じ」です。次月にセッション数やキーイベント率が動いても、入口の記事や対象の行動が変わっていれば同じ結果を比べられません。見直したページと対象にした期間を表へ残します。</p>
+<h3 id="s9">参照元とイベントを変えてしまった行を分ける</h3>
+<p>同じ資料請求でも、フォームの更新に伴い完了の計測方法を変えた場合は、変更前後を分けます。架空の料金ページで一つのセッションに二度記録された行について、担当者が動作を確かめ、想定した二回の行動だったか、一度の行動を重複して記録したかを調べます。結果が判明するまで、その行を成果の改善として扱わず、キーイベント件数の点検が必要と記載します。</p>
+<p>施策や計測を変えた月の比較では、AI Assistantのセッションに加え、そのセッションの参照元を可能な範囲で記録します。参照元の内訳が変わり、流入が料金ページに集中した場合、入口全体のキーイベント率も変わり得ます。全体の率、入口別の値、参照元別の件数を一つずつ見てから、強調する内容を選びます。</p>
+<h2 id="s10">AI Assistantに見つからないときの調べ方</h2>
+<p>チャネルの表示がない場合は、まず計測したプロパティ、期間、絞り込み、画面の指標を見ます。参照元の明細を確認し、訪問が想定した条件で記録されているかを調べます。既に自社が管理する配信やコンテンツでUTMを付けたURLを使う場合は、セッションのトラフィックにどの参照元、メディア、キャンペーンが記録されたかを確認できます。 <a href="https://support.google.com/analytics/answer/10917952?hl=en">Google アナリティクス ヘルプ「URL builders: Collect campaign data with custom URLs」</a></p>
+<p>自社で公開する配信用URLを検査するときは、付けたパラメータが遷移先に残るか、対象のGA4プロパティの記録に反映されるかを確かめます。第三者が生成した回答のリンクを、自社が設定したキャンペーンURLのように変更して管理できるとは限りません。明細にAI由来だと判断できる情報がなければ「分類できず」と残し、Directなどの行を一律にAI由来へ振り替えません。</p>
+<p>一方、Google検索のAI機能でリンクが出ることを調べている場合は、GA4のAI Assistantに加えるのではなく、Search Consoleの対象レポートで表示を確認します。対象レポートが出ていないときは、Googleが挙げるインプレッション不足などの条件も確認します。 <a href="https://support.google.com/webmasters/answer/16984139">Search Console ヘルプ「生成 AI パフォーマンス レポート」</a></p>
+<h2 id="s11">レポートを作るときのチェックリスト</h2>
+<p>次の月に同じ観点で比較できるよう、入口と行動を調べたときの条件を保存します。数値の差が出た場合は、計測条件、ページの変更、参照元を順に確認します。</p>
+<ul class="checklist">
+<li>同じプロパティ、期間、セッションのデフォルト チャネル グループを使った。</li>
+<li>セッションの参照元／メディアとランディング ページを区別した。</li>
+<li>クエリ文字列の有無と、同じ入口にまとめる条件を記録した。</li>
+<li>対象キーイベントと、セッションのキーイベント率の分母を書いた。</li>
+<li>件数が少ない行や分類できない流入を、分かる範囲まで記載した。</li>
+<li>入口後の行動を調べる画面と、次に確認するページを決めた。</li>
+</ul>
+<p>記入例は「AI Assistantに分類されたセッション。入口は解説、製品、料金で集約。資料請求の完了だけを比較。料金ページの完了イベントが同一セッションで二度記録されたため、計測の挙動を確認」です。</p>
+<h2 id="s12">よくある質問</h2>
+<p>分類や指標で迷った場合は、サイトへの入口、そこで始まったセッション、その後に発生した行動の順に確認します。</p>
+<p><strong>Q1. AIの回答のどの文が流入につながったか分かりますか？</strong></p>
+<p>参照元と入口ページを確認できますが、このGA4レポートだけで回答の文面や言及は分かりません。回答自体を調べる場合は、質問と出典を別の観測に記録します。</p>
+<p><strong>Q2. レポートの数値がゼロなら、AIから人は来ていませんか？</strong></p>
+<p>期間と設定の範囲でAI Assistantとして観測できたセッションを示します。分類されない訪問や計測されない訪問まで推定することはできません。</p>
+<p><strong>Q3. 入口ページとフォーム完了ページが異なるときに割合は出ますか？</strong></p>
+<p>セッションの開始したページを入口とし、同じセッションに対象のキーイベントがあったかを観測します。別の訪問に移った場合の貢献を調べるには、今回のセッション単位の比較とは別の設定と見方を確認します。</p>
+<p><strong>Q4. AI Assistantの率と自然検索の率を直接比べてよいですか？</strong></p>
+<p>対象イベント、入口の種類、期間、セッションの数を揃えてから読みます。比較で起きた差を、参照した媒体だけの効果と判断できるかは別の問題です。</p>
+<p><strong>Q5. キーイベントが起きなかったページは全部修正しますか？</strong></p>
+<p>まず訪問数と、そのページが案内する用途を確認します。少数のセッションで結果が出ないページでも、役に立つ説明や次のページへの案内があれば、続けて条件を記録して比較できます。</p>
+<h2 id="s13">まとめ</h2>
+<p>GA4でAIアシスタントの流入を調べるときは、セッションのチャネルで対象を揃え、参照元と入口ページを確認します。記事、サービス、料金ページの種類と分母を見ながら、訪問後の行動、案内の使いやすさ、計測の状態を調べます。入口・イベント・セッションを区別した表があると、次にどのページを見直すかを決められます。</p>
+<p>入口ページと訪問後の行動を一緒に確認したい方は、GA4で見ているプロパティ、期間、対象とするキーイベントを整理し、<a href="https://ads.ikigaiinc.com/seo-llmo/#cta">SEO・LLMO運用の相談</a>をご利用ください。</p>
+<h2 id="s14">出典</h2>
+<ul>
+<li><a href="https://support.google.com/analytics/answer/9756891?hl=en">Google アナリティクス ヘルプ「Default channel group」</a></li>
+<li><a href="https://support.google.com/analytics/answer/12923437?hl=en">Google アナリティクス ヘルプ「Traffic acquisition report」</a></li>
+<li><a href="https://support.google.com/analytics/answer/12931766?hl=en">Google アナリティクス ヘルプ「Landing page report」</a></li>
+<li><a href="https://support.google.com/analytics/table/13948007?hl=en">Google アナリティクス ヘルプ「Analytics dimensions and metrics」</a></li>
+<li><a href="https://support.google.com/analytics/answer/9267568?hl=en">Google アナリティクス ヘルプ「About key events」</a></li>
+<li><a href="https://support.google.com/analytics/answer/10917952?hl=en">Google アナリティクス ヘルプ「URL builders: Collect campaign data with custom URLs」</a></li>
+<li><a href="https://support.google.com/webmasters/answer/16984139">Search Console ヘルプ「生成 AI パフォーマンス レポート」</a></li>
+</ul>
+<p>いずれも2026年11月30日に本文を確認しました。</p>
+<h2 id="s15">変更履歴</h2>
+<ul>
+<li>初版。公式資料の確認日 2026年11月30日。</li>
+</ul>
+</article></div><section class="consult"><div><span class="eyebrow">NEXT STEP</span><h2>SEO・LLMOの運用を相談する</h2></div><div><p>記事制作、運用、計測のうち、見直したい範囲をお聞かせください。</p><a href="/seo-llmo/#cta" class="button">SEO・LLMOの運用を相談する <span aria-hidden="true">↗</span></a><p class="small-text">相談フォーム</p></div></section><section class="related"><div class="section-top"><p class="eyebrow">RELATED ARTICLES</p><h2>次に読む記事</h2></div><div class="cards two"><a class="article-card" href="/seo-llmo/articles/measure-ai-citations/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/seo-llmo/articles/assets/ai-citations.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>AI回答での自社表示の測り方｜言及・引用・流入の計測</h3><p>AI回答での自社の見え方は、言及・引用・流入に分けて測ります。GoogleはSearch Consoleで生成AI機能の表示回数を、MicrosoftはBing Webmaster Toolsで引用の回数を、GA4は2026年5月からAIアシスタントのチャネルで流入を示します。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+<a class="article-card" href="/seo-llmo/articles/aio-ai-overviews/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/seo-llmo/articles/assets/aio.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>AIO対策とは｜AIによる概要・AIモードで引用されるために、Googleが示す条件</h3><p>AIO対策は「AI Overviews対策」と「AI最適化の総称」の両方の意味で使われます。GoogleのAIによる概要・AIモードのための特別な最適化は不要で、索引登録とスニペット表示、Search Consoleの生成AIの設定が条件です。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+</div></section></div></main><footer class="site-footer"><div class="wrap"><a class="brand" href="/seo-llmo/">GPT広告専門店<span>.</span></a><p>運営：株式会社Ikigai<br>本サービスはOpenAIの公式・公認・提携サービスではありません。</p><div class="footer-links"><a href="/seo-llmo/articles/">記事一覧</a><a href="/seo-llmo/">サービス・料金</a><a href="https://ikigaiinc.com/privacypolicy">プライバシーポリシー</a><a href="https://ikigaiinc.com">会社情報</a></div><small>© 2026 株式会社Ikigai. ChatGPT・OpenAIは各権利者の商標です。</small></div></footer></body></html>
