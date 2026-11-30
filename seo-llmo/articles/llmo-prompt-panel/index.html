@@ -1,0 +1,111 @@
+<!doctype html><html lang="ja"><head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W62G2NT3');</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LLMOの定点質問を作る｜指名・非指名の質問と観測条件｜GPT広告専門店</title><meta name="description" content="LLMOの定点質問を設計するWeb担当者向けに、企業名を含む指名質問と、用途から選択肢を探す非指名質問の作り方を解説します。質問文、利用サービス、観測条件を固定し、言及・公式URLの引用・正答を分けて記録。評価可能な件数を分母とする架空の記入例を示します。"><link rel="canonical" href="https://ads.ikigaiinc.com/seo-llmo/articles/llmo-prompt-panel/"><meta property="og:locale" content="ja_JP"><meta property="og:type" content="article"><meta property="og:site_name" content="GPT広告専門店"><meta property="og:title" content="LLMOの定点質問を作る｜指名・非指名の質問と観測条件"><meta property="og:description" content="LLMOの定点質問を設計するWeb担当者向けに、企業名を含む指名質問と、用途から選択肢を探す非指名質問の作り方を解説します。質問文、利用サービス、観測条件を固定し、言及・公式URLの引用・正答を分けて記録。評価可能な件数を分母とする架空の記入例を示します。"><meta property="og:url" content="https://ads.ikigaiinc.com/seo-llmo/articles/llmo-prompt-panel/"><meta property="og:image" content="https://ads.ikigaiinc.com/seo-llmo/articles/assets/llmo-prompt-panel.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="760"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#10131A"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/seo-llmo/articles/assets/style.css"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="manifest" href="/site.webmanifest">
+<style>.prose ul.checklist{list-style:none}.prose ul.checklist li{position:relative;padding-left:28px}.prose ul.checklist li::before{content:"";position:absolute;left:0;top:.6em;width:14px;height:14px;border:2px solid var(--ink);border-radius:3px}.prose pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.9;margin:24px 0}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "LLMOの定点質問を作る｜指名・非指名の質問と観測条件", "description": "LLMOの定点質問を設計するWeb担当者向けに、企業名を含む指名質問と、用途から選択肢を探す非指名質問の作り方を解説します。質問文、利用サービス、観測条件を固定し、言及・公式URLの引用・正答を分けて記録。評価可能な件数を分母とする架空の記入例を示します。", "mainEntityOfPage": "https://ads.ikigaiinc.com/seo-llmo/articles/llmo-prompt-panel/", "url": "https://ads.ikigaiinc.com/seo-llmo/articles/llmo-prompt-panel/", "datePublished": "2026-12-01T00:00:00+09:00", "dateModified": "2026-12-01T00:00:00+09:00", "inLanguage": "ja", "author": {"@type": "Organization", "name": "GPT広告専門店", "url": "https://ads.ikigaiinc.com/"}, "publisher": {"@type": "Organization", "name": "株式会社Ikigai", "url": "https://ikigaiinc.com"}, "image": "https://ads.ikigaiinc.com/seo-llmo/articles/assets/llmo-prompt-panel.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ads.ikigaiinc.com/"}, {"@type": "ListItem", "position": 2, "name": "記事一覧", "item": "https://ads.ikigaiinc.com/seo-llmo/articles/"}, {"@type": "ListItem", "position": 3, "name": "LLMOの定点質問を作る｜指名・非指名の質問と観測条件", "item": "https://ads.ikigaiinc.com/seo-llmo/articles/llmo-prompt-panel/"}]}]}</script></head><body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W62G2NT3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><a class="skip" href="#main">本文へ移動</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/seo-llmo/">GPT広告専門店<span>.</span><small>by 株式会社Ikigai</small></a><nav aria-label="メインナビゲーション"><a href="/seo-llmo/articles/">記事一覧</a><a class="button small" href="/seo-llmo/#cta">相談する <span aria-hidden="true">↗</span></a></nav></div></header><main id="main"><div class="wrap"><nav class="breadcrumbs" aria-label="パンくず"><a href="/seo-llmo/">ホーム</a><span>/</span><a href="/seo-llmo/articles/">記事一覧</a><span>/</span><span>AI計測</span></nav><header class="article-heading"><p class="eyebrow">SEO / LLMO GUIDE <span>AI計測</span></p><h1>LLMOの定点質問を作る｜指名・非指名の質問と観測条件</h1><div class="byline"><span>企画・編集：GPT広告専門店（株式会社Ikigai）</span><time datetime="2026-12-01">公開：2026年12月1日／情報確認：2026年11月30日</time></div><p class="lead">LLMOの定点質問を設計するWeb担当者向けに、企業名を含む指名質問と、用途から選択肢を探す非指名質問の作り方を解説します。</p><p class="case-note">OpenAIとMicrosoft Bingの公開資料を2026年11月30日に確認しました。質問の例、観測回数と分類は当社の提案で、数値は記事の説明用に設定した架空の記入例です。</p></header><div class="reading-layout"><aside class="toc"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">この記事の結論</a></li><li><a href="#s2">指名質問と非指名質問を、見る目的に合わせて選ぶ</a></li><li><a href="#s4">質問文と観測するときの条件を記録する</a></li><li><a href="#s6">言及、公式URLの引用、正答を別々に評価する</a></li><li><a href="#s7">評価可能な回数を分母にして記入する</a></li><li><a href="#s10">媒体のレポートと、自社で試した質問を区別する</a></li><li><a href="#s11">観測を始める前のチェックリスト</a></li><li><a href="#s12">よくある質問</a></li><li><a href="#s13">まとめ</a></li><li><a href="#s14">出典</a></li><li><a href="#s15">変更履歴</a></li></ol></details><a class="toc-back" href="/seo-llmo/articles/">← すべての記事を見る</a></aside><article class="prose" aria-label="記事本文"><h2 id="s1">この記事の結論</h2>
+<ol>
+<li>定点質問は、名前を知る人が条件を確かめる指名質問と、名前を知らない人が候補を探す非指名質問に分けます。何を確認したいかで、言及、出典、正しさのうち見る項目を決めます。</li>
+<li>質問文、対象サービス、観測条件、実施した日を記録します。比較したいときは条件を揃え、質問を加えた場合は、以前から追う質問と別に集計します。</li>
+<li>割合を出すときは、試した回数、回答が得られた回数、項目を評価できた回数を記録します。定点質問の結果は、決めた条件での観測を表します。</li>
+</ol>
+<p>本記事は、AIの回答に自社の名前、公式ページ、現在の情報がどのように出るかを、定期的に確かめたいWeb担当者向けです。問いの作り方と、後の担当者が同じ条件を再現できる記録を扱います。</p>
+<h2 id="s2">指名質問と非指名質問を、見る目的に合わせて選ぶ</h2>
+<p>「自社のことを尋ねると何が出るか」と「名前を知らない読者の候補に自社が出るか」は違う問いです。同じ質問票に両方を入れる場合も、分けて書き、見る項目を決めます。</p>
+<p>指名質問では、自社名やサービス名を指定します。例えば架空の在庫管理サービスAなら、「在庫管理サービスAで、複数店舗の在庫を一つの画面から確認できますか」と聞くと、名称を知る人が条件を確かめる場面を調べられます。回答にサービス名が含まれていても、質問に入れた名前を言及しただけかもしれません。現在の条件と回答が合うか、公式の情報へ辿れるかを重視します。</p>
+<p>非指名質問は、困っている業務と読み手の制約を入れ、企業名や製品名を指定せずに聞きます。「二つの店舗で在庫を共有する場合に比較できる選択肢を、必要な準備も含めて教えてください」といった質問です。名前が出るかを観測する場合は、自社サービス、会社名、商品名のどれが出たら言及として記録するか決めます。</p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">質問の型</th><th scope="col">架空の問い</th><th scope="col">記録する項目</th></tr>
+<tr><td>指名・機能</td><td>在庫管理サービスAは、店舗ごとに閲覧範囲を分けられますか</td><td>現行条件と一致するか。公式仕様への引用があるか</td></tr>
+<tr><td>指名・対象</td><td>在庫管理サービスAの初期導入に必要な準備は何ですか</td><td>対象の範囲が正しいか。古い案内が出ていないか</td></tr>
+<tr><td>非指名・候補</td><td>二つの店舗で在庫を共有するための業務ツールを比較してください</td><td>自社の名称、公式のURLと第三者のURL</td></tr>
+<tr><td>非指名・制約</td><td>拠点ごとに在庫一覧の閲覧範囲を分けたい場合、何を比較するとよいですか</td><td>選択肢に出た名前と、説明に用いられた出典</td></tr>
+</table></div>
+<p>質問を作る材料には、営業担当がよく聞かれる問い、公開している仕様と価格、サービスの利用に影響する条件を用います。全般を尋ねる問いだけにせず、例えば「店舗ごとの権限の違い」のように、回答の正誤を確認できる条件を含めます。未公開情報を入力する必要はありません。</p>
+<h3 id="s3">定点にする問いと、臨時に調べる問いを分ける</h3>
+<p>毎月同じ答えを確認する質問は、営業の相談で繰り返し扱うことと、公式に確認できる内容があって、一定期間追いたいものから選びます。今月だけ問い合わせが多い催しや、開始を告知した直後の機能は、臨時に観測する記録へ置けます。臨時の質問で分かったことを既存の月次比較へ混ぜず、次に固定質問へ加えるかを決めます。</p>
+<p>非指名質問に業界や拠点数を入れることは、使う場面を揃えるためです。自社の製品だけが持つ固有名称や販売条件を毎回入れると、一般的な候補の観測から離れる場合があります。条件を変えた観測も価値があるため、「一般条件」「特定条件」のように質問の意図を記録して、結果を別の行で確認します。</p>
+<h2 id="s4">質問文と観測するときの条件を記録する</h2>
+<p>同じ質問IDに対し、実施した日に何をしたかが分かるようにします。媒体や製品名、利用した機能、質問文、言語、日付、地域に関わる条件、会話の続きか新しい会話かを記録します。自動で検索するか手動で検索機能を使うかなどを選べる場合は、その条件を分けます。</p>
+<p>OpenAIは、ChatGPT検索で位置情報が回答に関係することや、入力した質問を複数の検索クエリへ書き換える場合があることを説明しています。同じ質問文でも、観測者の条件を揃えた記録があれば、何を比較しているかを後から確認できます。条件を揃えても、全員が同じ回答を見るという意味にはなりません。 <a href="https://help.openai.com/en/articles/9237897-chatgpt-search">OpenAI Help Center「ChatGPT search」</a></p>
+<p>質問文と同じくらい、前の会話に情報が含まれているかが重要です。例として、先に自社製品の名前を尋ねた会話で、次に「この用途のおすすめは」と入力した場合、その応答で名前が出ても、製品名を一度も入力していない条件とは違います。名前を指定しない形を比べたいなら、会話を始める条件を揃えます。</p>
+<p>質問が想定の言い方と違うと分かったら、上書きせず、改訂した質問IDを作ります。同じ比較期間の間に修正する場合は、残っている旧質問を同じ条件で続けるか、新質問を別のシリーズにするか決めます。企画者は、当初の質問、改訂した理由、使い始めた日を残します。</p>
+<h3 id="s5">試す回数と、実施できなかった回の扱いを決める</h3>
+<p>少ない回数で始める場合も、同じ期間で何回試すか、同じ日時に集めるのか異なる日に分けるのかを決めます。媒体によって機能が使えない日や、回答を記録できなかった日があれば、観測できなかったと記録します。再実施を可能にする場合は、理由と、比較期間のどこまでに代替するかを先に決めます。</p>
+<p>良い回答が出るまで質問を繰り返し、最後の一回だけを残すと、試した回の分母が分からなくなります。回答が得られた時点で記録し、誤った答え、参照先が見つからないもの、調べたい問いに答えず確認できないものを区別します。</p>
+<h2 id="s6">言及、公式URLの引用、正答を別々に評価する</h2>
+<p>観測結果を読むときは、同じ回答に対して見る項目を一つずつ分けます。会社名が出ていても、出典に公式サイトが表示されていないことがあります。逆に、出典として公式ページが表示されても、質問の条件に対する説明が正しいとは限りません。</p>
+<ul>
+<li>言及は、事前に定めた会社名や商品名の表記が、回答の対象として記されたかで判定します。同名の別会社か見分けられない場合は保留します。</li>
+<li>公式URLの引用は、評価対象の回答に、あらかじめ定めた公式サイトやその対象ページが出典として表示されたかで判定します。関連リンクとして表示しただけの場合の扱いは別に定めます。</li>
+<li>正答は、現行の公式ページで確認した個別の条件と一致するかで判定します。情報が出ていない場合と、条件を出したが誤っていた場合を分けます。</li>
+</ul>
+<p>OpenAIは、ChatGPTがウェブ検索を用いた応答に引用を付ける場合があり、出典は不完全・古い・不正確なことがあると説明しています。回答の文字列とURLを残す際は、どのページに何が書かれているかを開いて確かめます。 <a href="https://help.openai.com/en/articles/9237897-chatgpt-search">OpenAI Help Center「ChatGPT search」</a></p>
+<p>例えば指名質問で、「全店舗で同じ情報を閲覧できる」と答えたものの、店舗ごとの閲覧設定を尋ねた問いに答えていない回があったとします。その場合、名称は観測できても、閲覧設定について答えたとは言えません。「正誤を評価できず」と記録し、正答率を出す場合は評価可能な回を分母にします。問いに答えられた回の割合も併記すると、分母の小ささが判断できます。</p>
+<h2 id="s7">評価可能な回数を分母にして記入する</h2>
+<p>次の例は、ある期間に、指名質問二つと非指名質問二つを各三回計画した架空の記録です。質問ごとに実施、取得、評価の各段階を残します。数値は手順の説明用で、製品や媒体で実測した結果ではありません。</p>
+<figure><a aria-label="図を拡大する" href="/seo-llmo/articles/assets/llmo-prompt-panel.png"><img alt="LLMOの定点質問で、質問を分け、条件を揃え、評価の分母を記録する図" height="760" loading="lazy" src="/seo-llmo/articles/assets/llmo-prompt-panel.svg" width="1200"></a><figcaption>LLMOの定点質問で、質問を分け、条件を揃え、評価の分母を記録する図</figcaption></figure>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">種別と質問ID</th><th scope="col">計画と実施</th><th scope="col">回答を取得</th><th scope="col">評価できた項目と結果</th><th scope="col">残す理由</th></tr>
+<tr><td>指名・機能 Q-A</td><td>計画3、実施3</td><td>3回</td><td>条件の正誤を判定できた2回中1回が正答</td><td>1回は設定の可否を回答しなかった</td></tr>
+<tr><td>指名・準備 Q-B</td><td>計画3、実施3</td><td>3回</td><td>条件の正誤を判定できた3回中3回が正答</td><td>同条件で次回も観測</td></tr>
+<tr><td>非指名・候補 Q-C</td><td>計画3、実施3</td><td>3回</td><td>名称を判定できた3回中1回に言及。公式URLの出典は0回</td><td>名前と出典を別々に記録</td></tr>
+<tr><td>非指名・制約 Q-D</td><td>計画3、実施2</td><td>2回</td><td>名称を判定できた2回中0回に言及</td><td>1回は予定日に実施できず</td></tr>
+</table></div>
+<p>この例の指名質問では、正誤を評価できた5回中4回が正答です。質問全体は6回行い、1回は条件への答えがありません。非指名では、言及を評価できた5回中1回に名前が出ました。残りの一回は実施できていないため、言及なしに含めません。計画した回数、実施回数、取得結果、項目ごとの分母の順で読み戻します。</p>
+<p>次月に追加された質問は、同じ表の別の欄へ置きます。例えば追加の非指名質問だけで名称が複数回出たとき、それまでの質問でも増えたかは分かりません。定点で比較したい場合は、同じ質問と条件の集計を並べ、追加した問いは発見した内容として読む方法があります。</p>
+<h3 id="s8">比較期間のある行を、同じ問いの結果から作る</h3>
+<p>次月にQ-Aを一回しか実施できず、その一回は正答だったとします。前月の1回／評価可能2回と、次月の1回／評価可能1回を並べられますが、回数が少なく、確かな改善を示すには足りません。報告には、同じ問いを使ったか、試せなかった理由、回答できたが判定できなかった理由を併記し、観測を続けるか決めます。</p>
+<p>サービス側で使う機能を変更した場合も比較の列を分けます。前月は検索を使う条件、次月は別の機能を選んだ条件なら、各結果は別の観測として残します。旧条件で継続できる場合は、条件を戻して行った回を同じ系列へ記録し、そうできない場合は、どの月から条件が変わったかを明記します。</p>
+<p>判定者が交代した場合は、数件を同じ手順で評価してもらいます。以前の記録が「公式URL」だけを対象にしたのに、次の人が公式会社名の記載も引用として数えた場合は、集計の差の意味が変わります。旧ルールと新ルールの定義を保存し、同じ集計の列で追う場合は対象が一致していることを確認します。</p>
+<p>保存するデータは、後から判断を確認するのに必要な量を選びます。問いや公式URLなど公開情報で観測できる範囲があれば、顧客との商談や社内限定の価格表を入力する必要はありません。観測結果を共有するときも、評価に使った応答の箇所、出典、観測日を取り出し、無関係な会話を一緒に配布しないようにします。</p>
+<h3 id="s9">公式URLの集計で「確認不能」を分ける</h3>
+<p>出典欄を確認できた応答と、検索を使わなかった応答、出典を開けなかった応答は区別します。検索を用いた結果で公式サイトへの引用があったかを調べるなら、出典を判定できた回を使い、残りは理由を欄外に書きます。質問の回数を比較する別の欄で、検索を使わなかった回を何回観測したかを残せます。</p>
+<p>また、一つの回答に自社の公式リンクが三つあった場合、「公式URLを一つ以上表示した回数」は一回です。一方で、どのページが使われ始めたかを調べたい場合は、調査目的に合わせて別の表へURLを記録します。一つの質問の回答回数と、URLの出現数のどちらを比較したかを明確にします。</p>
+<h2 id="s10">媒体のレポートと、自社で試した質問を区別する</h2>
+<p>Microsoft BingのAI Performanceは、対象となるCopilotやBingのAI要約などでの出典の活動を集計します。「Grounding queries」は検索で参照された情報を取得する際に使われた語句の一部を示します。自社で入力した質問の全文を観測する方法とは、対象と範囲が違います。 <a href="https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/">Microsoft Bing「Introducing AI Performance」</a></p>
+<p>Microsoft Bingが説明する「Citation Share」は、特定のgrounding queryについて全サイトに表示された引用のうち、自サイトに帰属する引用の割合です。定点で試した回数のうち、自社名や公式URLが出た回数の割合とは分母が異なります。レポートで見た領域の動きは、次に調べる質問やURLを選ぶ材料にできます。 <a href="https://blogs.bing.com/search/2026/6/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare/">Microsoft Bing「New AI Visibility Insights in Bing Webmaster Tools」</a></p>
+<p>月の比較で新たな公式URLを引用していたときは、該当する回答を開いて、内容に正しい条件が使われたことを確認します。URLの出現が増えたという記録だけで、自社の改稿が原因だとは言えません。比較条件や変更日を記録し、他の問いでも変化が見えるかを続けて確認します。</p>
+<h2 id="s11">観測を始める前のチェックリスト</h2>
+<p>最初の観測前に、質問を考えた人と結果を評価する人で、質問と判定の条件を共有します。別の担当が同じ回答を読んでも、なるべく同じ条件で区分できるようにします。</p>
+<ul class="checklist">
+<li>指名と非指名を分け、読者の場面に合う質問を作った。</li>
+<li>質問文、媒体、機能、会話の条件、対象期間を記録した。</li>
+<li>言及、公式URLの引用、条件の正確さの判定ルールを決めた。</li>
+<li>実施できなかった回と、項目が評価できない回の扱いを決めた。</li>
+<li>同じ質問の結果と、追加・変更した質問の結果を分けた。</li>
+<li>各指標に使った分母と、その外に置いた理由を記録した。</li>
+</ul>
+<p>記入例は「Q-C、非指名の候補比較。三回実施し、三回とも回答を確認。名称は一回、公式URLはゼロ。出典を開けなかった回はなし。同じ条件で次回も実施」です。</p>
+<h2 id="s12">よくある質問</h2>
+<p>結果が異なる場合は、まず質問と判定条件を確認します。記録されなかったものは、根拠がないままゼロに書き換えないようにします。</p>
+<p><strong>Q1. 指名と非指名を合わせて言及率にできますか？</strong></p>
+<p>目的の違う問いなので、まず別々に記録します。合わせて集計する必要がある場合は、各区分の件数と、混ぜて見る目的を明記します。</p>
+<p><strong>Q2. 正答できなかった回答をすべて誤答にしますか？</strong></p>
+<p>具体的な答えを述べていない場合は、判定できない理由を記録します。誤りを述べた回と、評価できない回を分けて集計します。</p>
+<p><strong>Q3. 出典が毎回変わる場合、どこを重視しますか？</strong></p>
+<p>同じ問いで使われたURLの違いを記録し、回答が現行の情報と合うかを優先して確認します。複数のページが出た場合は、どれが該当する主張を裏づけているかを開いて見ます。</p>
+<p><strong>Q4. 自社サービスが一度も出なければ、すぐ記事を増やした方がよいですか？</strong></p>
+<p>質問した条件、観測数、既存の公式情報が答えられる内容かを確認します。そのうえで既存ページを直すか、未対応の疑問に新しい記事を作るかを判断します。</p>
+<p><strong>Q5. 観測をどれくらいの頻度で行いますか？</strong></p>
+<p>変更を確認して判断する時期、担当者が続けられる回数、質問の数を決めます。記事公開の前後で観測を増やす場合も、通常と異なる回数を記録します。</p>
+<h2 id="s13">まとめ</h2>
+<p>LLMOの定点質問は、名前を含む問いと、業務の条件だけで候補を探す問いを分けて作ります。条件と質問文を揃え、言及、公式URL、回答の正確さを各項目で記録します。計画した回数・実施した回数・評価可能だった回数を示せば、次の担当者が同じ範囲で比較できます。</p>
+<p>自社の疑問を定点観測に落としたい方は、候補の問いと公式情報を用意し、<a href="https://ads.ikigaiinc.com/seo-llmo/#cta">SEO・LLMO運用の相談</a>をご利用ください。</p>
+<h2 id="s14">出典</h2>
+<ul>
+<li><a href="https://help.openai.com/en/articles/9237897-chatgpt-search">OpenAI Help Center「ChatGPT search」</a></li>
+<li><a href="https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/">Microsoft Bing「Introducing AI Performance」</a></li>
+<li><a href="https://blogs.bing.com/search/2026/6/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare/">Microsoft Bing「New AI Visibility Insights in Bing Webmaster Tools」</a></li>
+</ul>
+<p>いずれも2026年11月30日に本文を確認しました。</p>
+<h2 id="s15">変更履歴</h2>
+<ul>
+<li>初版。公式資料の確認日 2026年11月30日。</li>
+</ul>
+</article></div><section class="consult"><div><span class="eyebrow">NEXT STEP</span><h2>SEO・LLMOの運用を相談する</h2></div><div><p>記事制作、運用、計測のうち、見直したい範囲をお聞かせください。</p><a href="/seo-llmo/#cta" class="button">SEO・LLMOの運用を相談する <span aria-hidden="true">↗</span></a><p class="small-text">相談フォーム</p></div></section><section class="related"><div class="section-top"><p class="eyebrow">RELATED ARTICLES</p><h2>次に読む記事</h2></div><div class="cards two"><a class="article-card" href="/seo-llmo/articles/measure-ai-citations/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/seo-llmo/articles/assets/ai-citations.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>AI回答での自社表示の測り方｜言及・引用・流入の計測</h3><p>AI回答での自社の見え方は、言及・引用・流入に分けて測ります。GoogleはSearch Consoleで生成AI機能の表示回数を、MicrosoftはBing Webmaster Toolsで引用の回数を、GA4は2026年5月からAIアシスタントのチャネルで流入を示します。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+<a class="article-card" href="/seo-llmo/articles/what-is-llmo/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/seo-llmo/articles/assets/llmo-basics.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>LLMO対策とは｜SEOとの違いと、やること・やらなくてよいこと</h3><p>LLMO対策は、AIの回答の中で自社が言及・引用されるようにサイトと情報を整える取り組みです。Googleは、AIによる概要・AIモードのための特別な対策は不要で、SEOの基本がそのまま当てはまると説明しています。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+<a class="article-card" href="/seo-llmo/articles/aio-ai-overviews/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/seo-llmo/articles/assets/aio.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>AIO対策とは｜AIによる概要・AIモードで引用されるために、Googleが示す条件</h3><p>AIO対策は「AI Overviews対策」と「AI最適化の総称」の両方の意味で使われます。GoogleのAIによる概要・AIモードのための特別な最適化は不要で、索引登録とスニペット表示、Search Consoleの生成AIの設定が条件です。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+</div></section></div></main><footer class="site-footer"><div class="wrap"><a class="brand" href="/seo-llmo/">GPT広告専門店<span>.</span></a><p>運営：株式会社Ikigai<br>本サービスはOpenAIの公式・公認・提携サービスではありません。</p><div class="footer-links"><a href="/seo-llmo/articles/">記事一覧</a><a href="/seo-llmo/">サービス・料金</a><a href="https://ikigaiinc.com/privacypolicy">プライバシーポリシー</a><a href="https://ikigaiinc.com">会社情報</a></div><small>© 2026 株式会社Ikigai. ChatGPT・OpenAIは各権利者の商標です。</small></div></footer></body></html>

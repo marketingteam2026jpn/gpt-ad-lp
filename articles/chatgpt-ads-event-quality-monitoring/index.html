@@ -1,0 +1,111 @@
+<!doctype html><html lang="ja"><head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W62G2NT3');</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChatGPT広告のイベント品質の見方｜警告を検査結果と7日間で照合する｜GPT広告専門店</title><meta name="description" content="ChatGPT広告のイベント品質スコアや警告を、データソース、照合情報、送信遅延、繰り返し発火に分けて確認します。実装を直した日に見る受信状況と、完了済み7暦日を使う日次評価を区別し、APIの送信例と確認票で、結果と次の担当を記録する方法を説明します。"><link rel="canonical" href="https://ads.ikigaiinc.com/articles/chatgpt-ads-event-quality-monitoring/"><meta property="og:locale" content="ja_JP"><meta property="og:type" content="article"><meta property="og:site_name" content="GPT広告専門店"><meta property="og:title" content="ChatGPT広告のイベント品質の見方｜警告を検査結果と7日間で照合する"><meta property="og:description" content="ChatGPT広告のイベント品質スコアや警告を、データソース、照合情報、送信遅延、繰り返し発火に分けて確認します。実装を直した日に見る受信状況と、完了済み7暦日を使う日次評価を区別し、APIの送信例と確認票で、結果と次の担当を記録する方法を説明します。"><meta property="og:url" content="https://ads.ikigaiinc.com/articles/chatgpt-ads-event-quality-monitoring/"><meta property="og:image" content="https://ads.ikigaiinc.com/articles/assets/chatgpt-ads-event-quality-monitoring.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="760"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#10131A"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/articles/assets/style.css"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="manifest" href="/site.webmanifest">
+<style>.prose ul.checklist{list-style:none}.prose ul.checklist li{position:relative;padding-left:28px}.prose ul.checklist li::before{content:"";position:absolute;left:0;top:.6em;width:14px;height:14px;border:2px solid var(--ink);border-radius:3px}.prose pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.9;margin:24px 0}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "ChatGPT広告のイベント品質の見方｜警告を検査結果と7日間で照合する", "description": "ChatGPT広告のイベント品質スコアや警告を、データソース、照合情報、送信遅延、繰り返し発火に分けて確認します。実装を直した日に見る受信状況と、完了済み7暦日を使う日次評価を区別し、APIの送信例と確認票で、結果と次の担当を記録する方法を説明します。", "mainEntityOfPage": "https://ads.ikigaiinc.com/articles/chatgpt-ads-event-quality-monitoring/", "url": "https://ads.ikigaiinc.com/articles/chatgpt-ads-event-quality-monitoring/", "datePublished": "2026-12-01T00:00:00+09:00", "dateModified": "2026-12-01T00:00:00+09:00", "inLanguage": "ja", "author": {"@type": "Organization", "name": "GPT広告専門店", "url": "https://ads.ikigaiinc.com/"}, "publisher": {"@type": "Organization", "name": "株式会社Ikigai", "url": "https://ikigaiinc.com"}, "image": "https://ads.ikigaiinc.com/articles/assets/chatgpt-ads-event-quality-monitoring.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ads.ikigaiinc.com/"}, {"@type": "ListItem", "position": 2, "name": "記事一覧", "item": "https://ads.ikigaiinc.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "ChatGPT広告のイベント品質の見方｜警告を検査結果と7日間で照合する", "item": "https://ads.ikigaiinc.com/articles/chatgpt-ads-event-quality-monitoring/"}]}]}</script></head><body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W62G2NT3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><a class="skip" href="#main">本文へ移動</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/">GPT広告専門店<span>.</span><small>by 株式会社Ikigai</small></a><nav aria-label="メインナビゲーション"><a href="/articles/">記事一覧</a><a class="button small" href="/#cta">相談する <span aria-hidden="true">↗</span></a></nav></div></header><main id="main"><div class="wrap"><nav class="breadcrumbs" aria-label="パンくず"><a href="/">ホーム</a><span>/</span><a href="/articles/">記事一覧</a><span>/</span><span>計測</span></nav><header class="article-heading"><p class="eyebrow">CHATGPT ADS GUIDE <span>計測</span></p><h1>ChatGPT広告のイベント品質の見方｜警告を検査結果と7日間で照合する</h1><div class="byline"><span>企画・編集：GPT広告専門店（株式会社Ikigai）</span><time datetime="2026-12-01">公開：2026年12月1日／情報確認：2026年11月30日</time></div><p class="lead">ChatGPT広告のイベント品質スコアや警告を、データソース、照合情報、送信遅延、繰り返し発火に分けて確認します。</p><p class="case-note">OpenAI公式のイベント品質と計測資料を参照しています。調査票、設定の確認順、テスト例は株式会社Ikigaiの提案です。</p></header><div class="reading-layout"><aside class="toc"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">この記事の結論</a></li><li><a href="#s2">どのデータソースに、何の警告が出たかを残す</a></li><li><a href="#s3">警告を開発担当が確認できる項目に変える</a></li><li><a href="#s4">設定を変更する前に、テストする行動を一つ決める</a></li><li><a href="#s5">APIの遅延と繰り返し発火を仮の一例で調べる</a></li><li><a href="#s6">実装を直した日と、評価を読み直す日を分ける</a></li><li><a href="#s7">成果の目標を増やしたときは受信と活動量を別に見る</a></li><li><a href="#s9">修正と再評価を記録する確認票</a></li><li><a href="#s10">よくある質問</a></li><li><a href="#s11">まとめ</a></li><li><a href="#s12">出典</a></li><li><a href="#s13">変更履歴</a></li></ol></details><a class="toc-back" href="/articles/">← すべての記事を見る</a></aside><article class="prose" aria-label="記事本文"><h2 id="s1">この記事の結論</h2>
+<ol>
+<li>イベント品質は、対象のデータソースで受信したコンバージョン情報を計測に使ううえでの状態を示します。警告の名前を、担当者が実装で確かめられる問いに変えます。</li>
+<li>設定を直した日は、正しい成果が送信され、意図したデータソースに届くかを確認します。スコアは完了済み7暦日で評価されるため、直後の一日だけで判断しません。</li>
+<li>警告の解消を目的に、存在しない成果や識別子を作らないようにします。実際の行動、元の時刻、送信が許可された情報を使って点検します。</li>
+</ol>
+<p>ChatGPT広告のPixelやConversions APIでイベントを受信している一方、Ads Managerのイベント品質に警告が出た企業の広告・開発担当者向けです。データソース単位で、確認した結果と次に見る日を記録します。</p>
+<h2 id="s2">どのデータソースに、何の警告が出たかを残す</h2>
+<p>Ads Managerのイベント品質は、データソースごとに評価されます。警告を見つけたら、対象、表示された日、選択した成果イベント、警告の原文、実装の送信経路を記録します。会社の別サービスが同じ広告アカウントにある場合も、警告を調べるPixel IDと受信を確認する対応先を照合します。 <a href="https://help.openai.com/en/articles/20001513-understanding-and-improving-event-quality">OpenAI ヘルプ「Understanding and improving event quality」</a></p>
+<p>同じ「未評価」に見える場合も、目標の未設定、イベントがまだ少ない、特定の照合に必要な情報が足りない、処理中などの理由があり得ます。スコアが表示されない場合は、数値がゼロの評価と区別します。問題と判断する前に、対象のイベントを最近受信したか、どの目標を設定したかを確認します。 <a href="https://help.openai.com/en/articles/20001513-understanding-and-improving-event-quality">OpenAI ヘルプ「Understanding and improving event quality」</a></p>
+<p>コンバージョン測定には、データソースがイベントを受け取ることに加え、キャンペーンで使う成果と照合する条件があります。広告へ帰属するには、受信したイベントが設定した成果と一致し、適用される期間内の対象となる広告接触と関連づけられることが必要です。品質評価には、広告へ帰属しなかった受信イベントも対象になる確認項目があります。イベントの受信、品質の評価、広告への帰属は、調査票に日付や対象を分けて記録します。 <a href="https://help.openai.com/en/articles/20001409-conversion-measurement">OpenAI ヘルプ「Conversion Measurement」</a> <a href="https://help.openai.com/en/articles/20001604-troubleshooting-conversion-tracking-for-chatgpt-ads">OpenAI ヘルプ「Troubleshooting conversion tracking for ChatGPT Ads」</a> <a href="https://help.openai.com/en/articles/20001513-understanding-and-improving-event-quality">OpenAI ヘルプ「Understanding and improving event quality」</a></p>
+<figure><a aria-label="図を拡大する" href="/articles/assets/chatgpt-ads-event-quality-monitoring.png"><img alt="イベント品質の警告を見つけたときの調査と再確認。OpenAI公式資料を参照し、確認の順を編集部で整理。" height="760" loading="lazy" src="/articles/assets/chatgpt-ads-event-quality-monitoring.svg" width="1200"></a><figcaption>イベント品質の警告を見つけたときの調査と再確認。OpenAI公式資料を参照し、確認の順を編集部で整理。</figcaption></figure>
+<h2 id="s3">警告を開発担当が確認できる項目に変える</h2>
+<p>同じ「品質が低い」という相談でも、イベントの送信時刻に問題があるケースと、照合に使う情報が足りないケースでは必要なログが異なります。警告の原文から確かめる項目を選び、実際に起きた成果の一件を試験します。</p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">警告の内容</th><th scope="col">確認すること</th><th scope="col">主に確認する担当</th></tr>
+<tr><td>照合情報が限られる</td><td>対象の成果で許可されている情報、対応フィールド、書式がそろうか</td><td>実装とデータの担当</td></tr>
+<tr><td>広告クリック情報が不足</td><td>正しいクリック参照値が遷移先やサーバー処理で保持されるか</td><td>広告、Web、計測の担当</td></tr>
+<tr><td>APIからの到着が遅れる</td><td>行動の確定から送信までのキュー、失敗、再送の時刻</td><td>サーバーの担当</td></tr>
+<tr><td>重複が疑われる照合や集中</td><td>一つの注文を再読込・通知の再送で複数送っていないか</td><td>Webと注文の担当</td></tr>
+<tr><td>設定した成果で受信実績が少ない</td><td>目標の名前と実際に受理する行動、最近届いたイベント</td><td>計測と営業・ECの担当</td></tr>
+</table></div>
+<p>同意の状態によって情報を送らない場合は、警告だけを理由に送る内容を増やしません。同じ人を照合する識別子には、許可された対応フィールドと正しい値を使います。ほかの人のクリック参照や共通の代替IDを入れる方法を避け、連携の書式、許可状態、実際の行動を確認します。 <a href="https://help.openai.com/en/articles/20001513-understanding-and-improving-event-quality">OpenAI ヘルプ「Understanding and improving event quality」</a> <a href="https://developers.openai.com/ads/measurement-pixel">OpenAI Developers「Measurement Pixel」</a> <a href="https://developers.openai.com/ads/conversions-api">OpenAI Developers「Conversions API」</a></p>
+<h2 id="s4">設定を変更する前に、テストする行動を一つ決める</h2>
+<p>最初の一件は、事業者が成果を確定できる動作にします。問い合わせであれば、送信ボタンの操作と受付の成功を別に見ます。受注後の再読み込み、同じ決済通知の再送、入力エラーなど、イベントが増えるべきでない状態も試します。</p>
+<p>公式の計測トラブルのガイドには、対象Web PixelでTestが利用できる場合に、Ads ManagerのConversionsからデータソースを選び、開いたページで操作してEvent Streamを確認する手順があります。Testのラベルが付くのは最大30分間で、選択したPixelと、開いたタブの同一オリジンに限られます。他のドメインやサブドメインに移る経路は別に確認します。Event Streamは一部のイベントだけを表示したり、反映が遅れたりすることがあります。テストを始めても既存の同意設定が適用され、テストイベントは通常の分析に含まれます。試験の時刻・対象・試験に使った動作は、自社の記録に明示します。 <a href="https://help.openai.com/en/articles/20001604-troubleshooting-conversion-tracking-for-chatgpt-ads">OpenAI ヘルプ「Troubleshooting conversion tracking for ChatGPT Ads」</a> <a href="https://developers.openai.com/ads/measurement-pixel">OpenAI Developers「Measurement Pixel」</a></p>
+<p>Conversions APIの<code>validate_only=true</code>で確認できるのはリクエストの検証で、この動作ではイベントは保存されません。実際の受信を確認したい場合は、適切な事業上の行動に対して送信されたイベントを対象にします。受信が分かっても、品質評価への反映や広告への帰属は別途確認します。 <a href="https://help.openai.com/en/articles/20001604-troubleshooting-conversion-tracking-for-chatgpt-ads">OpenAI ヘルプ「Troubleshooting conversion tracking for ChatGPT Ads」</a> <a href="https://developers.openai.com/ads/conversions-api">OpenAI Developers「Conversions API」</a></p>
+<p>管理する記録には、受付成功の時刻、確認した送信経路、イベント名、識別子の管理用表記、受信確認の有無を入れます。スクリーンショットに顧客の個人情報が含まれている場合は、共有する前に集計や識別情報の確認に必要な範囲へ絞ります。</p>
+<h2 id="s5">APIの遅延と繰り返し発火を仮の一例で調べる</h2>
+<p>以下は仮のECサイトの例です。注文受付が午前10時、サーバーからの初回送信が午前11時35分、管理画面での確認が正午だったとします。OpenAIのイベント品質の説明では、サーバーイベントが行動から1時間以内に受信されたかを調べる項目があります。時刻の単位・タイムゾーンと、配信先での実際の受信の記録を確認します。 <a href="https://help.openai.com/en/articles/20001513-understanding-and-improving-event-quality">OpenAI ヘルプ「Understanding and improving event quality」</a> <a href="https://developers.openai.com/ads/conversions-api">OpenAI Developers「Conversions API」</a></p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">記録</th><th scope="col">仮の時刻と状態</th><th scope="col">見る場所</th></tr>
+<tr><td>注文が確定</td><td>10:00</td><td>業務システムの確定時刻</td></tr>
+<tr><td>キューに追加</td><td>10:01</td><td>バックエンドの処理時刻</td></tr>
+<tr><td>初回送信を試行</td><td>11:35</td><td>定時実行のスケジュールや待ち時間</td></tr>
+<tr><td>対象の受信を確認</td><td>12:00の調査で表示</td><td>データソースの受信結果</td></tr>
+<tr><td>失敗した場合の再送</td><td>元の行動の時刻を保持</td><td>再送した経路と元の識別子</td></tr>
+</table></div>
+<p>この仮例では注文確定から初回送信まで95分かかっています。初回送信の時点で1時間を過ぎており、12時は担当者が画面で確認した時刻です。サーバーイベントが遅れた範囲を調べるには、他の注文の確定時刻と送信時刻、受信側で確認できる時刻を並べます。直す場合は、キューで待つ時間、定時処理、失敗リクエストの再試行を確認し、イベントの発生時刻は元のまま送信します。 <a href="https://help.openai.com/en/articles/20001513-understanding-and-improving-event-quality">OpenAI ヘルプ「Understanding and improving event quality」</a></p>
+<p>同じ成果をブラウザとサーバーが報告する構成では、同じPixel ID、イベント名、イベントIDを用いて、コピーを対応させる方法が案内されています。さらに、ログで一つの成果が複数回送られたかを確かめます。異なる注文が続いた場合は、それぞれが別イベントです。回数が集中している警告だけで、事業側の注文が重複したと判断しません。 <a href="https://help.openai.com/en/articles/20001513-understanding-and-improving-event-quality">OpenAI ヘルプ「Understanding and improving event quality」</a> <a href="https://developers.openai.com/ads/conversions-api">OpenAI Developers「Conversions API」</a></p>
+<h2 id="s6">実装を直した日と、評価を読み直す日を分ける</h2>
+<p>OpenAIの説明では、イベント品質は完了済みの7暦日を使って日次更新されます。最近のイベントが届くまでの時間も設けられており、更新が遅れる場合は、利用できる以前の評価が表示され続けることがあります。設定を直した直後には、評価の対象に修正前のイベントも含まれ得ます。 <a href="https://help.openai.com/en/articles/20001513-understanding-and-improving-event-quality">OpenAI ヘルプ「Understanding and improving event quality」</a></p>
+<p>変更日は、実装の受信と新しい状態を確認します。翌日以降は、評価が参照している期間や警告の種類を記録し、どの日から変更後の成果だけで評価される可能性があるかを見ます。一週間の経過だけで、評価が必ず改善する、警告が完全に消えるとは扱いません。十分な活動があるか、同じ問題が継続するかを確かめ、次の調査を決めます。</p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">時点</th><th scope="col">見る内容</th><th scope="col">残す証拠</th></tr>
+<tr><td>変更前</td><td>対象データソース、警告の内容、最近届いたイベント</td><td>警告と対象期間</td></tr>
+<tr><td>修正した日</td><td>正しい成果が予定した時点で送られるか</td><td>テスト、送信元、受信の記録</td></tr>
+<tr><td>翌日以降</td><td>対象期間、進行中の処理、警告の動き</td><td>日次の表示と対象のデータソース</td></tr>
+<tr><td>修正前のイベントが評価期間から外れた後</td><td>同条件で変化があったか、活動量が足りるか</td><td>新しい評価。残る場合の原因候補</td></tr>
+</table></div>
+<p>変更した日の件数だけを上げるために、追加の成果を人工的に送る方法は使いません。「事業の成果の数」「イベントを確認した数」「広告への帰属」「イベント品質」のそれぞれが、異なる問題に答えます。設定変更の再試験では、目的とする行動にだけイベントが起き、許可された情報が経路に合わせて送信されるかを確認します。 <a href="https://help.openai.com/en/articles/20001513-understanding-and-improving-event-quality">OpenAI ヘルプ「Understanding and improving event quality」</a> <a href="https://help.openai.com/en/articles/20001409-conversion-measurement">OpenAI ヘルプ「Conversion Measurement」</a></p>
+<h2 id="s7">成果の目標を増やしたときは受信と活動量を別に見る</h2>
+<p>同じサイトで「購入」と「資料請求」の二つを計測し、購入だけを目的に配信していたとします。新しい資料で資料請求も目標として設定した翌日に、受信実績の少ない目標について警告が出る場合があります。購入側の受信が健全でも、新しい資料請求の設定が正しいことまでは確認できません。それぞれの目標と送るイベント名、フォームの成功条件を対応づけます。</p>
+<p>仮に旧ページのフォームでは送信完了が取れているのに、新ページでは完了画面が別ドメインにあるとします。開発者に渡す資料では、どの画面で成果が確定し、どの経路からそのデータソースへ送る予定かを書きます。新ページを開いた時点、必須項目のエラー、送信成功の三つを比べると、どの操作で追加の記録が起きるべきか分かります。既存フォームから届くイベント名と混ざっていないかも別に確認します。</p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">調査で確認した状態</th><th scope="col">次に確かめること</th></tr>
+<tr><td>新しい目標の受信がない</td><td>実際の受付成功、イベント名、送信経路、送信先</td></tr>
+<tr><td>テストでは受信、本番の活動が少ない</td><td>その期間に事業上の行動があったか、同意と検証範囲</td></tr>
+<tr><td>目標の受信があり、広告では成果がない</td><td>キャンペーンでの選択、接触と帰属条件、反映待ち</td></tr>
+<tr><td>受信と費用の情報まで追える</td><td>評価期間を確認し、警告が続く条件を見分ける</td></tr>
+</table></div>
+<p>受信の報告を「すべて正常」と一行でまとめず、試験で分かった範囲、実際の成果の範囲、広告管理画面の状態を分けます。現実の受付が少ない事業では、動作確認を終えた時点と、評価の変化を判断できる時点が違います。運用責任者へは再確認の日と、受信件数以外に判断に必要な条件を渡します。</p>
+<h3 id="s8">評価が変わらないときに取り直す記録</h3>
+<p>警告を直したつもりでも、別のフォームやサブドメインで古い設定が動いている場合があります。たとえば一つのLPのフォームを直して、追加広告が使う別のLPに同じタグの旧版が残るケースです。追加の確認では、成果を送る入口、フォーム成功の判定、送信するデータソース、送信時刻をページ種別で分けます。</p>
+<p>受信が正しければ、評価される活動が十分か、帰属につながる条件が観測できているかを次に調べます。まず目標を変える案を出す前に、今の目標が事業の成果と合い、正しい情報が送られていることを確認します。成果がもともとまれな事業では、短い評価期間で低い活動が出ても原因が設定の不備とは限らないと公式に説明されています。 <a href="https://help.openai.com/en/articles/20001513-understanding-and-improving-event-quality">OpenAI ヘルプ「Understanding and improving event quality」</a></p>
+<p>広告担当者が状況を報告する際は、「修正した事実」と「改善が観測された結果」を別々に書きます。たとえば「12時にフォームが正しいイベントを送ることを確認。評価画面は前の点数。翌日から該当期間と警告を記録」と書けば、次の担当が同じ調査をやり直さずに済みます。広告の成果や事業側の問い合わせは同じ日に見ても、評価画面の数字だけで運用の変更を決めないようにします。</p>
+<h2 id="s9">修正と再評価を記録する確認票</h2>
+<ul>
+<li>対象のデータソース、設定した目標、警告の原文を記録した。</li>
+<li>行動の発生時刻、送信時刻、受信を調べられる担当を確認した。</li>
+<li>許可された情報と同意の設定に沿ったテストを行った。</li>
+<li>別の注文と同じ注文の再送を区別し、受信したログを残した。</li>
+<li>修正前のイベントが評価期間に含まれ得ることを報告に添えた。</li>
+<li>次に確認する日、繰り返す場合に見る資料、判断の担当者を決めた。</li>
+</ul>
+<h2 id="s10">よくある質問</h2>
+<p><strong>Q1. スコアが表示されない場合はゼロ点ですか？</strong></p>
+<p>OpenAIは活動不足や処理中など、評価が表示されない理由を示しています。受信状況、成果の設定、評価に必要な情報を調べます。 <a href="https://help.openai.com/en/articles/20001513-understanding-and-improving-event-quality">OpenAI ヘルプ「Understanding and improving event quality」</a></p>
+<p><strong>Q2. スコアが上がると広告のCPAは下がりますか？</strong></p>
+<p>品質は、受信した情報を計測に使ううえでの状態を示します。出稿後の単価や成果は、広告の配信と事業側の成果の条件も合わせて確認します。 <a href="https://help.openai.com/en/articles/20001513-understanding-and-improving-event-quality">OpenAI ヘルプ「Understanding and improving event quality」</a></p>
+<p><strong>Q3. 同じ行動をPixelとConversions APIで送る場合は何をそろえますか？</strong></p>
+<p>データソースのPixel ID、イベント名、同じ行動に割り当てるイベントIDを資料に沿ってそろえます。片方が送った時刻や形式も照合します。 <a href="https://help.openai.com/en/articles/20001513-understanding-and-improving-event-quality">OpenAI ヘルプ「Understanding and improving event quality」</a> <a href="https://developers.openai.com/ads/conversions-api">OpenAI Developers「Conversions API」</a></p>
+<p><strong>Q4. テストで受信したのに広告管理画面のCVがゼロです。なぜですか？</strong></p>
+<p>対象データソースへの受信、キャンペーンで選んだ成果、広告接触と帰属条件はそれぞれ確認します。受信の成功は広告成果の計上を保証しません。 <a href="https://help.openai.com/en/articles/20001409-conversion-measurement">OpenAI ヘルプ「Conversion Measurement」</a> <a href="https://help.openai.com/en/articles/20001604-troubleshooting-conversion-tracking-for-chatgpt-ads">OpenAI ヘルプ「Troubleshooting conversion tracking for ChatGPT Ads」</a></p>
+<p><strong>Q5. 警告が消えない時に用意する資料は何ですか？</strong></p>
+<p>対象データソース、警告、期間とイベント、どの行動を試したか、どの経路から受信できたかを用意します。許可されていない識別情報を相談資料に含めないようにしてください。 <a href="https://help.openai.com/en/articles/20001513-understanding-and-improving-event-quality">OpenAI ヘルプ「Understanding and improving event quality」</a></p>
+<h2 id="s11">まとめ</h2>
+<p>イベント品質の警告は、データソースと本来の成果を起点に確認します。修正当日の受信と7暦日の評価を分け、元の事業上の行動と設定の状態を記録します。</p>
+<p>警告の文言、計測の構成、調べたテスト結果を用意して、<a href="https://ads.ikigaiinc.com/#cta">ChatGPT広告の無料相談</a>をご利用ください。</p>
+<h2 id="s12">出典</h2>
+<ul>
+<li><a href="https://help.openai.com/en/articles/20001513-understanding-and-improving-event-quality">OpenAI ヘルプ「Understanding and improving event quality」</a></li>
+<li><a href="https://help.openai.com/en/articles/20001409-conversion-measurement">OpenAI ヘルプ「Conversion Measurement」</a></li>
+<li><a href="https://help.openai.com/en/articles/20001604-troubleshooting-conversion-tracking-for-chatgpt-ads">OpenAI ヘルプ「Troubleshooting conversion tracking for ChatGPT Ads」</a></li>
+<li><a href="https://developers.openai.com/ads/measurement-pixel">OpenAI Developers「Measurement Pixel」</a></li>
+<li><a href="https://developers.openai.com/ads/conversions-api">OpenAI Developers「Conversions API」</a></li>
+</ul>
+<p>いずれも2026年11月30日に本文を確認しました。</p>
+<h2 id="s13">変更履歴</h2>
+<ul>
+<li>2026年11月30日 初稿。出典と記入例を確認。</li>
+</ul>
+</article></div><section class="consult"><div><span class="eyebrow">NEXT STEP</span><h2>自社の商材なら、<br>何から試す？</h2></div><div><p>商材・主要な成果・検証予算から、準備することを整理します。<br>広告や計測のどこから手をつけるか、まずはご相談ください。</p><a href="/#cta" class="button">ChatGPT広告の出稿・運用を相談する <span aria-hidden="true">↗</span></a><p class="small-text">GPT広告専門店の20分無料相談</p></div></section><section class="related"><div class="section-top"><p class="eyebrow">RELATED ARTICLES</p><h2>次に読む記事</h2></div><div class="cards two"><a class="article-card" href="/articles/chatgpt-ads-tracking-troubleshooting/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/articles/assets/tracking-troubleshooting.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>ChatGPT広告の計測のトラブル対応｜イベントが届かない・成果が0・数字が合わないときの確認順</h3><p>ChatGPT広告の計測がおかしいときは、1件の行動を記録し、送信・受付・受信・計上のどこで止まったかを確かめます。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+<a class="article-card" href="/articles/chatgpt-ads-conversions-api/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/articles/assets/conversions-api.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>ChatGPT広告のConversions API｜Pixelとの併用・重複の防ぎ方・実装前の準備</h3><p>ChatGPT広告のConversions API（CAPI）は、注文の確定などをサーバーから送る計測の方法です。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+<a class="article-card" href="/articles/chatgpt-ads-measurement/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/articles/assets/measurement-roles.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>ChatGPT広告の効果測定｜Pixel・UTM・GA4で何を確認するか</h3><p>ChatGPT広告でつまずきやすいのは、配信そのものより計測です。クリックは取れているのに、その先が分からない。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+</div></section></div></main><footer class="site-footer"><div class="wrap"><a class="brand" href="/">GPT広告専門店<span>.</span></a><p>運営：株式会社Ikigai<br>本サービスはOpenAIの公式・公認・提携サービスではありません。</p><div class="footer-links"><a href="/articles/">記事一覧</a><a href="/">サービス・料金</a><a href="https://ikigaiinc.com/privacypolicy">プライバシーポリシー</a><a href="https://ikigaiinc.com">会社情報</a></div><small>© 2026 株式会社Ikigai. ChatGPT・OpenAIは各権利者の商標です。</small></div></footer></body></html>

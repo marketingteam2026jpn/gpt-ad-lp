@@ -1,0 +1,108 @@
+<!doctype html><html lang="ja"><head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W62G2NT3');</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChatGPT広告のPixelで計測同意を点検する｜許可・拒否・撤回のテスト｜GPT広告専門店</title><meta name="description" content="ChatGPT広告のMeasurement Pixelで、利用者が計測を許可・拒否・撤回したときの動作を確認する方法です。初期化前後の状態、テストセッションとCookieの確認、Conversions APIを併用する場合のサーバー検査を記入例とともに整理します。"><link rel="canonical" href="https://ads.ikigaiinc.com/articles/chatgpt-ads-pixel-measurement-consent/"><meta property="og:locale" content="ja_JP"><meta property="og:type" content="article"><meta property="og:site_name" content="GPT広告専門店"><meta property="og:title" content="ChatGPT広告のPixelで計測同意を点検する｜許可・拒否・撤回のテスト"><meta property="og:description" content="ChatGPT広告のMeasurement Pixelで、利用者が計測を許可・拒否・撤回したときの動作を確認する方法です。初期化前後の状態、テストセッションとCookieの確認、Conversions APIを併用する場合のサーバー検査を記入例とともに整理します。"><meta property="og:url" content="https://ads.ikigaiinc.com/articles/chatgpt-ads-pixel-measurement-consent/"><meta property="og:image" content="https://ads.ikigaiinc.com/articles/assets/chatgpt-ads-pixel-measurement-consent.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="760"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#10131A"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/articles/assets/style.css"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="manifest" href="/site.webmanifest">
+<style>.prose ul.checklist{list-style:none}.prose ul.checklist li{position:relative;padding-left:28px}.prose ul.checklist li::before{content:"";position:absolute;left:0;top:.6em;width:14px;height:14px;border:2px solid var(--ink);border-radius:3px}.prose pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.9;margin:24px 0}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "ChatGPT広告のPixelで計測同意を点検する｜許可・拒否・撤回のテスト", "description": "ChatGPT広告のMeasurement Pixelで、利用者が計測を許可・拒否・撤回したときの動作を確認する方法です。初期化前後の状態、テストセッションとCookieの確認、Conversions APIを併用する場合のサーバー検査を記入例とともに整理します。", "mainEntityOfPage": "https://ads.ikigaiinc.com/articles/chatgpt-ads-pixel-measurement-consent/", "url": "https://ads.ikigaiinc.com/articles/chatgpt-ads-pixel-measurement-consent/", "datePublished": "2026-12-01T00:00:00+09:00", "dateModified": "2026-12-01T00:00:00+09:00", "inLanguage": "ja", "author": {"@type": "Organization", "name": "GPT広告専門店", "url": "https://ads.ikigaiinc.com/"}, "publisher": {"@type": "Organization", "name": "株式会社Ikigai", "url": "https://ikigaiinc.com"}, "image": "https://ads.ikigaiinc.com/articles/assets/chatgpt-ads-pixel-measurement-consent.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ads.ikigaiinc.com/"}, {"@type": "ListItem", "position": 2, "name": "記事一覧", "item": "https://ads.ikigaiinc.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "ChatGPT広告のPixelで計測同意を点検する｜許可・拒否・撤回のテスト", "item": "https://ads.ikigaiinc.com/articles/chatgpt-ads-pixel-measurement-consent/"}]}]}</script></head><body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W62G2NT3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><a class="skip" href="#main">本文へ移動</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/">GPT広告専門店<span>.</span><small>by 株式会社Ikigai</small></a><nav aria-label="メインナビゲーション"><a href="/articles/">記事一覧</a><a class="button small" href="/#cta">相談する <span aria-hidden="true">↗</span></a></nav></div></header><main id="main"><div class="wrap"><nav class="breadcrumbs" aria-label="パンくず"><a href="/">ホーム</a><span>/</span><a href="/articles/">記事一覧</a><span>/</span><span>計測</span></nav><header class="article-heading"><p class="eyebrow">CHATGPT ADS GUIDE <span>計測</span></p><h1>ChatGPT広告のPixelで計測同意を点検する｜許可・拒否・撤回のテスト</h1><div class="byline"><span>企画・編集：GPT広告専門店（株式会社Ikigai）</span><time datetime="2026-12-01">公開：2026年12月1日／情報確認：2026年11月30日</time></div><p class="lead">ChatGPT広告のMeasurement Pixelで、利用者が計測を許可・拒否・撤回したときの動作を確認する方法です。</p></header><div class="reading-layout"><aside class="toc"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">この記事の結論</a></li><li><a href="#s2">初期化に渡す前に、サイトの同意状態を確かめる</a></li><li><a href="#s3">許可、拒否、撤回のテストで見る結果を決める</a></li><li><a href="#s4">Cookieの状態と、イベント送信を別々に確認する</a></li><li><a href="#s5">Ads Managerのテストで、同意設定を尊重した受信を確認する</a></li><li><a href="#s6">別のドメインへ移る購入フローは、ページごとに記録する</a></li><li><a href="#s7">サーバー送信は、同意の判定から個別に点検する</a></li><li><a href="#s8">検査結果は、いつ何を直すか判断できる形で提出する</a></li><li><a href="#s9">よくある質問</a></li><li><a href="#s10">まとめ</a></li><li><a href="#s11">出典</a></li><li><a href="#s12">変更履歴</a></li></ol></details><a class="toc-back" href="/articles/">← すべての記事を見る</a></aside><article class="prose" aria-label="記事本文"><h2 id="s1">この記事の結論</h2>
+<ol>
+<li><strong>ブラウザのPixelは、初回表示、拒否、許可後、撤回後を順に試します。</strong> 計測に同意が必要な設計では、OpenAIは初期化前にconsentをfalseにする例を案内しています。</li>
+<li><strong>Ads ManagerのPixelテストも、サイトで使っている同意設定のもとで動きます。</strong> テスト用に開いた画面でも、許可前に送信されるか、許可後に発生したイベントが受信されるかを確認します。</li>
+<li><strong>サーバーから送るConversions APIは別に点検します。</strong> ブラウザでPixelの送信が止まっても、サーバー側の送信や待機中の処理まで同じ結果になったかは、実装と記録で確かめます。 <a href="https://developers.openai.com/ads/measurement-pixel">OpenAI開発者向けガイド｜Measurement Pixel</a> <a href="https://developers.openai.com/ads/conversions-api">OpenAI開発者向けガイド｜Conversions API</a></li>
+</ol>
+<p>この記事は、会社で決めた計測条件がWebサイトの実装に反映されているかを確認する運用担当者向けです。2026年11月30日に確認したOpenAIの資料を参照し、確認表や時刻は説明のための提案・仮定です。必要な同意や情報提供の範囲は、各組織が対象地域とサイトに応じて判断します。 <a href="https://help.openai.com/en/articles/20001409-conversion-measurement">OpenAI公式ヘルプ｜Conversion Measurement</a></p>
+<h2 id="s2">初期化に渡す前に、サイトの同意状態を確かめる</h2>
+<p>OpenAIのMeasurement Pixelは、ブラウザから計測イベントを送信します。公式資料では、コンバージョン計測に同意が必要な場合、Pixelを初期化する前に、計測の同意状態をfalseにする例を示しています。初期化時には既定でtrueになりますが、事前にfalseを設定した場合や、Pixelが保存済みの拒否を検出した場合は扱いが異なります。サイト側で実際にどの順で状態を渡すかを確かめます。 <a href="https://developers.openai.com/ads/measurement-pixel">OpenAI開発者向けガイド｜Measurement Pixel</a></p>
+<p>ブラウザで例えば同意を管理する画面を開いたときに、利用者の選択が未定の状態と、一度拒否した状態、許可済みの状態をどう記録しているかを調べます。サイトによっては同意を管理するツールから、許可または拒否が確認できるタイミングが違います。テストする環境では、少なくともページを最初に開く時点、選択する操作、別ページに遷移した時点を確認します。</p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">テスト前に確かめる項目</th><th scope="col">用意する情報</th></tr>
+<tr><td>同意の範囲</td><td>計測に許可が必要と判断している環境と、許可・拒否・撤回を利用者が行う場所</td></tr>
+<tr><td>対象の<span style="white-space:nowrap">Pixel</span></td><td>Ads <span style="white-space:nowrap">Manager</span>のデータソースとサイトの<span style="white-space:nowrap">Pixel</span>の対応</td></tr>
+<tr><td>送信するイベント</td><td>注文完了、申込完了など、実際にそのイベントを記録する操作</td></tr>
+<tr><td>計測の経路</td><td>ブラウザの<span style="white-space:nowrap">Pixel</span>、サーバー側の<span style="white-space:nowrap">Conversions</span> API、その他の連携の有無</td></tr>
+<tr><td>検査の担当</td><td>サイトのタグ、サーバーの送信、Ads <span style="white-space:nowrap">Manager</span>での受信を確認できる人</td></tr>
+</table></div>
+<p>例えばタグの初期化と同意の画面が別の担当によって更新されているサイトでは、最初にタグが読み込まれた時点と、利用者が許可した時点をログで分けます。画面のボタンが正しく表示されたことと、イベントの送信条件が守られたことを、別の観測として読みます。</p>
+<figure><a aria-label="図を拡大する" href="/articles/assets/chatgpt-ads-pixel-measurement-consent.png"><img alt="計測同意の三つの状態をブラウザとサーバーで確認する流れ" height="760" loading="lazy" src="/articles/assets/chatgpt-ads-pixel-measurement-consent.svg" width="1200"></a><figcaption>計測同意の三つの状態をブラウザとサーバーで確認する流れ</figcaption></figure>
+<h2 id="s3">許可、拒否、撤回のテストで見る結果を決める</h2>
+<p>公式資料にあるPixelの動作では、consentがfalseの間は計測イベントを送信しません。trueへ変えると、それ以後のイベントを送信できる状態になり、止めていた過去のイベントを再送しません。falseにすると、対象のCookieも削除する案内があります。この変化を、実際に操作した時刻と送信記録から確認します。 <a href="https://developers.openai.com/ads/measurement-pixel">OpenAI開発者向けガイド｜Measurement Pixel</a></p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">テストする状態</th><th scope="col">実施する操作</th><th scope="col">期待する確認結果</th></tr>
+<tr><td>拒否または許可前</td><td>新規の検査用ブラウザで開き、拒否の状態で対象操作を行う</td><td>許可がない状態では、対象<span style="white-space:nowrap">Pixel</span>から計測イベントを送信しない</td></tr>
+<tr><td>許可</td><td>許可に変更したあと、対象操作を行う</td><td>許可した後のイベントを送れる状態。以前に止めたイベントを再送しない</td></tr>
+<tr><td>撤回</td><td>事前に許可した状態から、計測への同意を撤回して対象操作を行う</td><td>以後の計測イベントを送らず、対象<span style="white-space:nowrap">Cookie</span>の残り方も確認</td></tr>
+<tr><td>ページをまたいだ状態</td><td>別ページへの移動や再読み込みを行う</td><td>ページを開き直した時点で、サイトの選択と<span style="white-space:nowrap">Pixel</span>の状態が一致するか</td></tr>
+</table></div>
+<p>例えば時刻を分けて検査し、10時00分に許可前の申込操作、10時05分に許可後の操作、10時10分に撤回後の操作を試します。各行で、選択した同意状態、タグの初期化、操作、送信、Ads Managerで見えたイベントの時刻を記録します。確認のための操作に社外の個人情報を含めず、検査の結果を後から判別できるよう状態や時刻を控えます。</p>
+<p>許可後に見えたイベントが、許可前の操作によるものに見える場合は、発生時刻と受信時刻、どこから送られたかを調べます。ブラウザが以前の操作を再送していないかと、サーバーから別経路で送ったかでは、取る対応が違います。媒体側の処理で遅れて見えた過去のイベントを、撤回後の新しい送信と読み違えないようにします。</p>
+<h2 id="s4">Cookieの状態と、イベント送信を別々に確認する</h2>
+<p>OpenAIによると、計測の同意があるときにPixelは、自社サイト内で使うファーストパーティCookieとして__opprefと__obrefを利用します。__opprefは広告のクリックを示す参照値、__obrefはブラウザの参照値に関わります。公式の案内では、oaiqでconsentをfalseにすると両方のCookieを削除します。 <a href="https://developers.openai.com/ads/measurement-pixel">OpenAI開発者向けガイド｜Measurement Pixel</a></p>
+<p>検査では、許可した後にサイトで確認できたCookieの有無と、撤回後にどうなったかを比較します。商品ページから決済ページへ移るときに異なるサイトやサブドメインを使うなら、確認した出発点と到達先を分けて記録します。ある場所でCookieが見えなかった場合も、他の場所でイベントが送られていたかは別に確認します。</p>
+<p>Pixelの公式資料に記載されるCookieの有効期間は、ブラウザ側で要求する保存期間です。ブラウザの制限やユーザーによる削除で短くなる場合があります。Cookieを確認しても、広告成果の帰属期間や広告に送信済みのイベントが消えたか判断できません。撤回を試す際は、Cookieの削除、その後の送信の停止、既存の計測記録を分けて扱います。 <a href="https://developers.openai.com/ads/measurement-pixel">OpenAI開発者向けガイド｜Measurement Pixel</a></p>
+<p>実務ではブラウザのネットワークの記録とCookieを見て、対象のPixelのイベントが送られたかを調べます。計測イベントを止める設定が、スクリプトやページのあらゆる通信まで停止することを示すわけではありません。検査表には、対象の計測イベントを識別した根拠と、同意を変更した日時を残します。</p>
+<h2 id="s5">Ads Managerのテストで、同意設定を尊重した受信を確認する</h2>
+<p>OpenAIの公式手順では、Ads ManagerのConversionsからData Sourcesを開き、対象のWeb PixelのメニューでTestを選びます。PixelのあるページのURLを指定して開始し、開いたページで操作した後に、選んだPixelのEvent Streamを確認します。イベントにTestのラベルが付くと、ほかの通信と区別して確認しやすくなります。 <a href="https://developers.openai.com/ads/measurement-pixel">OpenAI開発者向けガイド｜Measurement Pixel</a></p>
+<p>テストは既存の同意設定に従い、テストによるイベントも通常の解析の集計に入ります。公式資料では、テストのラベルは最大30分で、指定したPixelと開いたタブの同じオリジンに適用されると説明しています。異なるドメイン・サブドメインには自動で適用されません。イベントの量によってEvent Streamで一部だけが示されることや、反映に時間がかかる場合もあります。 <a href="https://developers.openai.com/ads/measurement-pixel">OpenAI開発者向けガイド｜Measurement Pixel</a></p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">検査画面</th><th scope="col">読み合わせる点</th></tr>
+<tr><td>ページの動作</td><td>同意を選択した時間、操作したページ、その時点の状態</td></tr>
+<tr><td>ブラウザの記録</td><td>選んだ経路から対象イベントを送信したか</td></tr>
+<tr><td>Ads <span style="white-space:nowrap">Manager</span>の<span style="white-space:nowrap">Event</span> <span style="white-space:nowrap">Stream</span></td><td>テスト対象の<span style="white-space:nowrap">Pixel</span>、対象のオリジン、イベント名、表示時点</td></tr>
+<tr><td>検査結果の記入表</td><td>どの状態で、どこまで確認できたかと、再検査の条件</td></tr>
+</table></div>
+<p>拒否の状態でEvent Streamに記録が出ない場合は、その画面だけで、すべての計測を止められたと判断せず、ブラウザやサーバー側の記録も確認します。一方、許可後でも、購入完了ページが別のオリジンにあると、期待していたTestラベルが表示されない場合があります。開いたタブ、オリジン、イベント名、観測時点を一緒に確かめます。 <a href="https://developers.openai.com/ads/measurement-pixel">OpenAI開発者向けガイド｜Measurement Pixel</a></p>
+<h2 id="s6">別のドメインへ移る購入フローは、ページごとに記録する</h2>
+<p>例えば商品説明はストアのドメイン、支払いは決済サービスの別ドメインで行われる場合、ストアで開始したPixelのテストラベルは決済先に自動で付きません。決済完了がどのオリジンで起き、どのPixelかサーバーが送信を担当するかを確認します。公式ガイドでは、Ads ManagerでExit test viewを選んでも、Webサイトでのテストラベル付けはそこで終了しないと説明しています。次の検査を区別できるように、開始日時、タブ、ページ、対象の操作を記録します。 <a href="https://developers.openai.com/ads/measurement-pixel">OpenAI開発者向けガイド｜Measurement Pixel</a></p>
+<p>画面のラベルと実データを調べる人が違う場合も、先に同じ時刻の表を用意すると確認できます。例えば許可後に行った一件は、商品ページを開いた日時から購入が成立した日時までを記録し、イベントに付いたラベルは検査の目印として使います。サイトで計測できない経路がある場合は、どのオリジンや連携まで検査できたかを報告します。</p>
+<h2 id="s7">サーバー送信は、同意の判定から個別に点検する</h2>
+<p>Conversions APIは、ブラウザのPixelと異なり、店舗側のサーバーから計測イベントを送信する方法です。例えばバックエンドで決済が完了したときに送信する仕組みを併用している場合、ブラウザ側の同意変更が、いつ、どの情報としてサーバー側で確認できるかを調べます。 <a href="https://developers.openai.com/ads/conversions-api">OpenAI開発者向けガイド｜Conversions API</a></p>
+<p>OpenAIのConversions API資料は、ブラウザの参照値であるobrefを併用する場合に、収集・転送する前にサイトの計測同意の条件に従い、撤回されたら送信を止めるよう案内しています。また、コンバージョン計測の公式ヘルプは、利用者への明確な情報提供と、必要な場合の同意を求めています。サーバーで送るイベントや項目別に、自社が利用を許可している情報の範囲を確かめます。 <a href="https://developers.openai.com/ads/conversions-api">OpenAI開発者向けガイド｜Conversions API</a> <a href="https://help.openai.com/en/articles/20001409-conversion-measurement">OpenAI公式ヘルプ｜Conversion Measurement</a></p>
+<p>例えばWebサイトでは「許可済み」となった時刻が記録されたが、決済の処理は数時間後に実行される場合を考えます。送信に必要な状態をどの時点で参照し、撤回の時点でまだ送っていないイベントがある場合にどう扱うかを実装側に確認します。API呼び出し前の判断と、通信に失敗して再試行するときの判断が同じルールになっているかも確認します。</p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">送信経路</th><th scope="col">許可・拒否・撤回で確認する内容</th><th scope="col">記録の例</th></tr>
+<tr><td>ブラウザの<span style="white-space:nowrap">Pixel</span></td><td><span style="white-space:nowrap">Pixel</span>が受けた同意状態、<span style="white-space:nowrap">Cookie</span>と新しい計測イベント</td><td>状態を変更した時刻と、その後に送信したイベントの有無</td></tr>
+<tr><td>サーバーの送信</td><td>サイトの選択をどう受け取り、送信の可否を判定するか</td><td>送信の判定、用いた同意情報の時点、イベントの状態</td></tr>
+<tr><td>連携や再試行</td><td>許可が変わった後の待機イベントや、複数経路の扱い</td><td>どの経路を調べ、どの点を再検査するか</td></tr>
+</table></div>
+<p>同じコンバージョンをPixelとConversions APIの双方で送る構成では、重複排除のために同じイベントIDを使う公式案内もあります。同意の動作を点検する際は、どの経路が受け付けられたかと、広告側で重複をどう扱うかを区別します。サーバーが受け付けたイベントを保存せず形式だけ確認するvalidate_onlyという選択肢も、CAPIの開発者向け資料に記載があります。本番の送信条件や同意を点検するときは、形式だけの確認に加えて、許可された環境で送信条件を確かめます。 <a href="https://help.openai.com/en/articles/20001409-conversion-measurement">OpenAI公式ヘルプ｜Conversion Measurement</a> <a href="https://developers.openai.com/ads/conversions-api">OpenAI開発者向けガイド｜Conversions API</a></p>
+<h2 id="s8">検査結果は、いつ何を直すか判断できる形で提出する</h2>
+<p>同意していない状態でイベントが送信されたと分かった場合は、操作、時刻、コードやタグの担当、どの経路で送ったかを整理し、修正担当に共有します。利用者の選択を尊重してイベントを送る前提を確認し、広告管理画面の成果件数だけを改善目的にしません。OpenAIも、イベント品質の案内で、許可された情報を送り、同意やプライバシーを尊重するよう求めています。 <a href="https://help.openai.com/en/articles/20001513-understanding-and-improving-event-quality">OpenAI公式ヘルプ｜Understanding and improving event quality</a></p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">検査の記入欄</th><th scope="col">仮の記入例</th></tr>
+<tr><td>対象のシステム</td><td>自社の申込と完了ページ。対象<span style="white-space:nowrap">Pixel</span>とサーバー連携を確認</td></tr>
+<tr><td>変更した状態</td><td>許可、拒否、撤回。選択の時刻を分けて記載</td></tr>
+<tr><td>ブラウザの結果</td><td>撤回後に対象<span style="white-space:nowrap">Cookie</span>を比較し、該当イベントの送信を確認</td></tr>
+<tr><td>サーバーの結果</td><td>許可状況を取得した時点と、送信前に判断した条件を確認</td></tr>
+<tr><td>Ads <span style="white-space:nowrap">Manager</span>で見た範囲</td><td>Testランの対象、時刻、ページ、イベント名</td></tr>
+<tr><td>再検査日</td><td>修正した日、検査者、許可後・撤回後で同じ操作を試す予定</td></tr>
+</table></div>
+<p>イベント品質のスコアは、受け取った情報が計測に使える状態かを確認する指標です。公式には、過去7日間の完了した日を使う日次更新として案内されています。実装を修正しても、先にブラウザ側の送信、サーバーの判断、新しく届いたイベントを確かめ、スコアの変化が遅れて見えることを考慮します。 <a href="https://help.openai.com/en/articles/20001513-understanding-and-improving-event-quality">OpenAI公式ヘルプ｜Understanding and improving event quality</a></p>
+<h2 id="s9">よくある質問</h2>
+<p><strong>Q1. Pixelのテストを始めると同意の設定を飛ばせますか？</strong></p>
+<p>OpenAIのテスト機能は、サイトで使っている同意設定を引き継ぎます。実際の選択を変え、イベントが起きた時点とテスト対象を記録します。 <a href="https://developers.openai.com/ads/measurement-pixel">OpenAI開発者向けガイド｜Measurement Pixel</a></p>
+<p><strong>Q2. 許可すると、拒否中に起きたイベントも送られますか？</strong></p>
+<p>公式資料では、falseで止めた計測イベントは再送せず、trueにした後のイベントが送信できると案内しています。新しいイベントが起きた時間で区別します。 <a href="https://developers.openai.com/ads/measurement-pixel">OpenAI開発者向けガイド｜Measurement Pixel</a></p>
+<p><strong>Q3. 撤回してCookieが消えたら、以前の計測記録も消えますか？</strong></p>
+<p>Cookieの保存期間と、広告の成果の帰属期間や送信済みデータの記録は別です。検査では、Cookieの状態と撤回後の新規送信をそれぞれ確かめます。 <a href="https://developers.openai.com/ads/measurement-pixel">OpenAI開発者向けガイド｜Measurement Pixel</a></p>
+<p><strong>Q4. Pixelを止めると、Conversions APIも止まりますか？</strong></p>
+<p>APIは自社サーバーから送るため、サーバー側の送信条件と実績を別に点検します。例えばサーバーが送信前に参照する同意情報と、撤回後にobrefを送っていないかを確認します。 <a href="https://developers.openai.com/ads/conversions-api">OpenAI開発者向けガイド｜Conversions API</a></p>
+<p><strong>Q5. 受信の一覧に何も出ないのに、同意の検査に合格と書けますか？</strong></p>
+<p>Event Streamは反映が遅れたり、テスト条件によって対象のイベントを表示しなかったりする場合があります。ブラウザとサーバーの送信記録、テスト対象のPixelやオリジンを確認し、どこまで確かめたかを明記します。 <a href="https://developers.openai.com/ads/measurement-pixel">OpenAI開発者向けガイド｜Measurement Pixel</a></p>
+<h2 id="s10">まとめ</h2>
+<p>Pixelの計測同意は、拒否、許可、撤回の各状態で、いつイベントが送信されるかを確認します。Ads Managerのテストも同意設定を引き継ぐため、操作、送信、受信を記録します。Conversions APIを併用する場合は、サーバー側の判断も確認し、修正後に同じ状態をもう一度試しましょう。</p>
+<p>計測の状態を確認したい場合は、Pixelとサーバーの送信経路、および同意状態をテストした結果を用意してご相談ください。</p>
+<p><a href="https://ads.ikigaiinc.com/#cta">ChatGPT広告の出稿・運用を相談する</a></p>
+<h2 id="s11">出典</h2>
+<p>いずれも2026年11月30日に確認しました。</p>
+<ul>
+<li><a href="https://developers.openai.com/ads/measurement-pixel">OpenAI開発者向けガイド｜Measurement Pixel</a></li>
+<li><a href="https://developers.openai.com/ads/conversions-api">OpenAI開発者向けガイド｜Conversions API</a></li>
+<li><a href="https://help.openai.com/en/articles/20001409-conversion-measurement">OpenAI公式ヘルプ｜Conversion Measurement</a></li>
+<li><a href="https://help.openai.com/en/articles/20001513-understanding-and-improving-event-quality">OpenAI公式ヘルプ｜Understanding and improving event quality</a></li>
+</ul>
+<h2 id="s12">変更履歴</h2>
+<ul>
+<li>2026年11月30日 初版原稿を作成。</li>
+</ul>
+</article></div><section class="consult"><div><span class="eyebrow">NEXT STEP</span><h2>自社の商材なら、<br>何から試す？</h2></div><div><p>商材・主要な成果・検証予算から、準備することを整理します。<br>広告や計測のどこから手をつけるか、まずはご相談ください。</p><a href="/#cta" class="button">ChatGPT広告の出稿・運用を相談する <span aria-hidden="true">↗</span></a><p class="small-text">GPT広告専門店の20分無料相談</p></div></section><section class="related"><div class="section-top"><p class="eyebrow">RELATED ARTICLES</p><h2>次に読む記事</h2></div><div class="cards two"><a class="article-card" href="/articles/chatgpt-ads-pixel/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/articles/assets/pixel.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>ChatGPT広告のPixel設置方法｜GTM・直接設置・イベントの選び方と動作確認</h3><p>ChatGPT広告のPixelは、ページに入れるだけでは成果が計上されません。Pixel IDの作成、設置、成果の地点でのイベント送信、成果イベントの設定とキャンペーンへの紐づけの4つの手順と、GTMで設置する条件、イベントの選び方、動作確認の順番、同意・CSPの注意を公式資料をもとに整理します。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+<a class="article-card" href="/articles/chatgpt-ads-conversions-api/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/articles/assets/conversions-api.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>ChatGPT広告のConversions API｜Pixelとの併用・重複の防ぎ方・実装前の準備</h3><p>ChatGPT広告のConversions API（CAPI）は、注文の確定などをサーバーから送る計測の方法です。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+<a class="article-card" href="/articles/chatgpt-ads-audience-privacy/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/articles/assets/audience-privacy.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>ChatGPT広告は誰に表示される？表示対象のプランとプライバシー</h3><p>ChatGPT広告が表示されるのはFreeとGoのプランで、Plus・Pro・Business・Enterprise・Eduには表示されません。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+</div></section></div></main><footer class="site-footer"><div class="wrap"><a class="brand" href="/">GPT広告専門店<span>.</span></a><p>運営：株式会社Ikigai<br>本サービスはOpenAIの公式・公認・提携サービスではありません。</p><div class="footer-links"><a href="/articles/">記事一覧</a><a href="/">サービス・料金</a><a href="https://ikigaiinc.com/privacypolicy">プライバシーポリシー</a><a href="https://ikigaiinc.com">会社情報</a></div><small>© 2026 株式会社Ikigai. ChatGPT・OpenAIは各権利者の商標です。</small></div></footer></body></html>

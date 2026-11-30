@@ -1,0 +1,116 @@
+<!doctype html><html lang="ja"><head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W62G2NT3');</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>検索表示は増えたのにクリックが減ったとき｜クエリ構成とCTRを分けて調べる｜GPT広告専門店</title><meta name="description" content="Search Consoleで表示回数が増え、クリックが減った理由を、クエリの構成、同じ語でのCTR、国・端末、集計条件に分けて調べます。仮の6,000表示から8,300表示への変化を例に、クリックの減少を説明する集計表、比較期間の決め方、修正判断を解説します。"><link rel="canonical" href="https://ads.ikigaiinc.com/seo-llmo/articles/search-console-impressions-clicks-diverge/"><meta property="og:locale" content="ja_JP"><meta property="og:type" content="article"><meta property="og:site_name" content="GPT広告専門店"><meta property="og:title" content="検索表示は増えたのにクリックが減ったとき｜クエリ構成とCTRを分けて調べる"><meta property="og:description" content="Search Consoleで表示回数が増え、クリックが減った理由を、クエリの構成、同じ語でのCTR、国・端末、集計条件に分けて調べます。仮の6,000表示から8,300表示への変化を例に、クリックの減少を説明する集計表、比較期間の決め方、修正判断を解説します。"><meta property="og:url" content="https://ads.ikigaiinc.com/seo-llmo/articles/search-console-impressions-clicks-diverge/"><meta property="og:image" content="https://ads.ikigaiinc.com/seo-llmo/articles/assets/search-console-impressions-clicks-diverge.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="760"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#10131A"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/seo-llmo/articles/assets/style.css"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="manifest" href="/site.webmanifest">
+<style>.prose ul.checklist{list-style:none}.prose ul.checklist li{position:relative;padding-left:28px}.prose ul.checklist li::before{content:"";position:absolute;left:0;top:.6em;width:14px;height:14px;border:2px solid var(--ink);border-radius:3px}.prose pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.9;margin:24px 0}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "検索表示は増えたのにクリックが減ったとき｜クエリ構成とCTRを分けて調べる", "description": "Search Consoleで表示回数が増え、クリックが減った理由を、クエリの構成、同じ語でのCTR、国・端末、集計条件に分けて調べます。仮の6,000表示から8,300表示への変化を例に、クリックの減少を説明する集計表、比較期間の決め方、修正判断を解説します。", "mainEntityOfPage": "https://ads.ikigaiinc.com/seo-llmo/articles/search-console-impressions-clicks-diverge/", "url": "https://ads.ikigaiinc.com/seo-llmo/articles/search-console-impressions-clicks-diverge/", "datePublished": "2026-12-01T00:00:00+09:00", "dateModified": "2026-12-01T00:00:00+09:00", "inLanguage": "ja", "author": {"@type": "Organization", "name": "GPT広告専門店", "url": "https://ads.ikigaiinc.com/"}, "publisher": {"@type": "Organization", "name": "株式会社Ikigai", "url": "https://ikigaiinc.com"}, "image": "https://ads.ikigaiinc.com/seo-llmo/articles/assets/search-console-impressions-clicks-diverge.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ads.ikigaiinc.com/"}, {"@type": "ListItem", "position": 2, "name": "記事一覧", "item": "https://ads.ikigaiinc.com/seo-llmo/articles/"}, {"@type": "ListItem", "position": 3, "name": "検索表示は増えたのにクリックが減ったとき｜クエリ構成とCTRを分けて調べる", "item": "https://ads.ikigaiinc.com/seo-llmo/articles/search-console-impressions-clicks-diverge/"}]}]}</script></head><body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W62G2NT3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><a class="skip" href="#main">本文へ移動</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/seo-llmo/">GPT広告専門店<span>.</span><small>by 株式会社Ikigai</small></a><nav aria-label="メインナビゲーション"><a href="/seo-llmo/articles/">記事一覧</a><a class="button small" href="/seo-llmo/#cta">相談する <span aria-hidden="true">↗</span></a></nav></div></header><main id="main"><div class="wrap"><nav class="breadcrumbs" aria-label="パンくず"><a href="/seo-llmo/">ホーム</a><span>/</span><a href="/seo-llmo/articles/">記事一覧</a><span>/</span><span>SEO計測</span></nav><header class="article-heading"><p class="eyebrow">SEO / LLMO GUIDE <span>SEO計測</span></p><h1>検索表示は増えたのにクリックが減ったとき｜クエリ構成とCTRを分けて調べる</h1><div class="byline"><span>企画・編集：GPT広告専門店（株式会社Ikigai）</span><time datetime="2026-12-01">公開：2026年12月1日／情報確認：2026年11月30日</time></div><p class="lead">Search Consoleで表示回数が増え、クリックが減った理由を、クエリの構成、同じ語でのCTR、国・端末、集計条件に分けて調べます。</p><p class="case-note">指標の意味とレポートの対象はGoogle公式資料を参照しています。数値は説明用の仮定で、内訳の作り方と判断の順番は株式会社Ikigaiの提案です。</p></header><div class="reading-layout"><aside class="toc"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">この記事の結論</a></li><li><a href="#s2">最初に比較の条件と指標の単位を固定する</a></li><li><a href="#s3">表示6,000から8,300、クリック560から484の内訳</a></li><li><a href="#s4">同じ検索語の表示の差とCTRの差を分ける</a></li><li><a href="#s5">国や端末が入れ替わると同じ語でも数字が変わる</a></li><li><a href="#s6">AI機能の表示と集計上の異常を確認する</a></li><li><a href="#s7">原因を説明できる範囲で修正を選ぶ</a></li><li><a href="#s8">集計表の記入例と持ち帰るチェック項目</a></li><li><a href="#s9">よくある質問</a></li><li><a href="#s10">まとめ</a></li><li><a href="#s11">出典</a></li></ol></details><a class="toc-back" href="/seo-llmo/articles/">← すべての記事を見る</a></aside><article class="prose" aria-label="記事本文"><h2 id="s1">この記事の結論</h2>
+<ol>
+<li><strong>クリックの減少は検索語のグループに分けて確認します。</strong> 新しい検索語で表示が増えても、既存の語で失ったクリックを補えなければ、全体のクリックは減ります。</li>
+<li><strong>同じ検索語の表示とCTRを分けて読みます。</strong> CTRがほぼ同じで表示が減ったグループと、表示に対するクリックの割合が下がったグループでは、次に調べるところが違います。</li>
+<li><strong>比較期間、検索タイプ、国、端末、取得時刻を統一します。</strong> Googleの生成AI機能での表示回数は別の資料です。全体のクリック減少の原因をその数字だけで特定することはできません。</li>
+</ol>
+<p>検索の月次報告を見て「表示は増えたのに、なぜ訪問につながっていないのか」と聞かれたWeb担当者向けです。仮のデータを使い、どのページや検索語から調べるかを整理します。</p>
+<h2 id="s2">最初に比較の条件と指標の単位を固定する</h2>
+<p>検索パフォーマンス レポートを開いたら、先に対象プロパティ、検索タイプ、期間、既存のフィルタを確認します。フィルタを変更したデータや未確定の直近日が混じると、施策による変化と集計条件の変更が区別しにくくなります。</p>
+<p>Search Consoleのクリック数はGoogleの検索結果からサイトがクリックされた回数です。表示回数はサイトが検索結果に現れた回数を表し、CTRはクリック数を表示回数で割った割合です。平均掲載順位は上位の結果の順位を平均した値で、グラフ全体と表のURL行では対象の単位が異なります。全体の表示回数から検索した人数を求めることはできません。 <a href="https://support.google.com/webmasters/answer/7576553?hl=en">Search Console ヘルプ｜検索パフォーマンス レポート</a></p>
+<p>月初に前月までを報告するなら、まず同じ長さの期間を選び、平日と土日の数が近いかを見ます。週末の受注が増えるサイトで、直近の連休を含む7日と通常の5営業日を比べると、差を説明しづらくなります。キャンペーンや季節が関係する場合は、前年の同じ時期や、条件が近い別の期間も確認します。</p>
+<p>次に、最新部分がグラフの点線で表示されていないかを見ます。公式ヘルプは最新の値が暫定になり得るとし、まだ収集中の場合に値が変わることを説明しています。前月を再確認した値と今週の速報を並べるなら、対象日と取得時刻を別に書き、締めの時点で比較し直します。 <a href="https://support.google.com/webmasters/answer/7576553?hl=en">Search Console ヘルプ｜検索パフォーマンス レポート</a></p>
+<figure><a aria-label="図を拡大する" href="/seo-llmo/articles/assets/search-console-impressions-clicks-diverge.png"><img alt="比較対象の期間をそろえ、検索語の構成、表示、CTRを見て次の確認先を決める流れ" height="760" loading="lazy" src="/seo-llmo/articles/assets/search-console-impressions-clicks-diverge.svg" width="1200"></a><figcaption>比較対象の期間をそろえ、検索語の構成、表示、CTRを見て次の確認先を決める流れ</figcaption></figure>
+<h2 id="s3">表示6,000から8,300、クリック560から484の内訳</h2>
+<p>仮に、検索結果が表示される機会が多くなった一方、クリックの合計が減ったとします。自社名で探す指名語、従来から表示される比較・導入の語、新しい疑問を調べる語の三つを固定し、前後の表示とクリックを並べます。</p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">仮のクエリ群</th><th scope="col">以前の表示</th><th scope="col">以前のクリック</th><th scope="col">以前のCTR</th><th scope="col">今回の表示</th><th scope="col">今回のクリック</th><th scope="col">今回のCTR</th><th scope="col">クリック差</th></tr>
+<tr><td>指名語</td><td>2,000</td><td>400</td><td>20.0%</td><td>1,700</td><td>340</td><td>20.0%</td><td>−60</td></tr>
+<tr><td>比較・導入の語</td><td>3,000</td><td>150</td><td>5.0%</td><td>2,600</td><td>104</td><td>4.0%</td><td>−46</td></tr>
+<tr><td>情報収集の語</td><td>1,000</td><td>10</td><td>1.0%</td><td>4,000</td><td>40</td><td>1.0%</td><td>＋30</td></tr>
+<tr><td>合計</td><td>6,000</td><td>560</td><td>約9.3%</td><td>8,300</td><td>484</td><td>約5.8%</td><td>−76</td></tr>
+</table></div>
+<p>この例は表示が2,300回増え、クリックが76回減っています。増えた表示の中心は情報収集の語です。指名語と比較・導入の語で106クリック減ったところに、情報収集の語で30クリック増え、差し引き76クリック減りました。全体のCTRは560÷6,000と484÷8,300で計算し、各グループの率を単純に平均しません。</p>
+<p>表示の構成にも注目します。以前は情報収集の語が1,000÷6,000で約16.7%だったものが、今回は4,000÷8,300で約48.2%です。もともとCTRが低い語の表示構成が増えたため、同じ語でのクリック率の低下だけで全体の率の変化を説明することはできません。この例でいきなり全記事のタイトルを直すと、指名語で表示が減った問題には手が回りません。</p>
+<p>実データでは、出力したクエリの合計と、そのプロパティの全体グラフが同じとは限りません。Googleは、テーブルとグラフの集計単位の違いを説明しています。分析で集計できた語と全体の値はそれぞれ控え、「確認できたクエリ群の内訳」として報告します。たとえば確認対象の行だけを分類した場合、残った件数を任意のグループへ補いません。 <a href="https://support.google.com/webmasters/answer/7576553?hl=en">Search Console ヘルプ｜検索パフォーマンス レポート</a></p>
+<p>表を作るときは、グラフの合計、クエリ表の内訳、原因を調べるためのページ表を別々に保存します。例えばサイト全体のクリック減が100なのに、分類できた語では76減なら、報告には「減少100のうち、この表で説明できた差は76」と書きます。残りは別の問題が起きた証拠とみなさず、分類の範囲を広げる必要があるか確認します。これは表とグラフの整合を説明するための仮の例です。</p>
+<h2 id="s4">同じ検索語の表示の差とCTRの差を分ける</h2>
+<p>減ったクリックの多いグループを見つけたら、以前と今回の集計に同じクエリが入っているかを調べます。そのうえで、同じ検索語における表示回数とCTRの動きを分けると、作業の順番を判断できます。</p>
+<p>仮の指名語の表では、CTRが20%のまま、表示が2,000から1,700へ300回減りました。表示の差に同じCTRを適用すると、クリック差は60回です。この状況では、まず対象ページが表示された範囲と平均掲載順位、国や端末、別のページへの変化を確認します。表示が減ったことだけで、社名を検索した人が同じ割合で減ったとは判断できません。</p>
+<p>比較・導入の語は、表示が3,000から2,600に減り、CTRも5%から4%に下がりました。今回の2,600表示に以前のCTR5%が続いたと仮定すると、130クリックに相当します。150から130への20クリックが表示回数の差に対応し、130から104への26クリックがCTRの差に対応します。合計は46クリック減です。</p>
+<p>この分解は「先に表示回数を変え、次にCTRを変えたらどうなるか」という算術で、施策の原因を特定した計算ではありません。比較・導入のグループの中でも、以前からある語と別の語が入れ替わっているなら、それぞれのクエリ・ページの組み合わせで再確認します。以前の表示がゼロでCTRを計算できない語は、新規の表示として別枠で扱います。</p>
+<h2 id="s5">国や端末が入れ替わると同じ語でも数字が変わる</h2>
+<p>表示やクリックを検索語で分けた後は、変化の大きいグループについて国や端末の内訳を見ます。検索結果の見え方や、どのページが選ばれるかは、検索する人の条件により異なることがあります。</p>
+<p>例えば「点検記録 クラウド 比較」という語で、モバイルの表示が大きく増え、デスクトップでのクリックが減っていたとします。このとき、モバイルの表示増加とデスクトップの減少を一括して「記事が選ばれなくなった」と扱うと、直す箇所を誤りやすくなります。モバイルで増えた画面の内訳、デスクトップで減ったページを別々に調べます。</p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">確認する切り口</th><th scope="col">比較するときの見方</th><th scope="col">次に調べること</th></tr>
+<tr><td>クエリ</td><td>同じ語で表示と率がどう変わったか</td><td>変化が大きいクエリの対象ページと検索結果</td></tr>
+<tr><td>ページ</td><td>同じ語に出るページが入れ替わったか</td><td>ページの目的、タイトル、内容</td></tr>
+<tr><td>国</td><td>対象言語や販売地域の表示が増えたか</td><td>報告対象国の設定と、その国からのクリック</td></tr>
+<tr><td>端末</td><td>モバイル・パソコン・タブレットの構成が変わったか</td><td>同じクエリを各端末で観測したときの表示要素</td></tr>
+<tr><td>日付</td><td>特定の日に集中した変化か</td><td>新規公開、改稿、告知、障害や異常の履歴</td></tr>
+</table></div>
+<p>Search Consoleのヘルプでは、検索結果は検索時の時刻、場所、端末、最近の履歴で異なるため、表に出た語を自分で調べ直してもサイトが見えないことがあると説明しています。代表的な語を手動で見る際は、確認した日、場所、端末とともに、見つかったタイトルやリンクを記録します。一度の画面観測を全期間の結果と見なしません。 <a href="https://support.google.com/webmasters/answer/7576553?hl=en">Search Console ヘルプ｜検索パフォーマンス レポート</a></p>
+<p>サイト全体で表示が増えた場合も、主要な商圏での表示とクリックを見ると、目標との関係が分かります。日本の法人を対象にする広告や営業ページなら、日本の行を見たうえで、同じクエリが国外でも表示される可能性を調べます。複数国での取り組みをまとめる場合は、現地の製品や言語、申込先の違いも記録します。</p>
+<p>例えば、日本のモバイルではクリックが減り、日本のパソコンでは前月と同程度だった場合を考えます。調査票には「日本・モバイルで、落ちた語のどのページが変動したか」と絞って書きます。両端末で同じURLが表示されているなら、モバイルの検索結果画面と、表示時のタイトルや要約に調査を進めます。別のURLが出ているなら、それぞれのページが検索した人の疑問に答えられるかを比べます。</p>
+<h2 id="s6">AI機能の表示と集計上の異常を確認する</h2>
+<p>検索結果を開いてAIによる概要が見えたとしても、その状況がクリックを失った全件に当てはまるかは別の検証です。通常の検索パフォーマンスと生成AI専用レポートは、どんな表示やクリックを含むかを明確に区別して使います。</p>
+<p>Googleは、AIによる概要やAIモードが関係するデータも通常のパフォーマンス レポートのウェブ検索タイプに含めると説明しています。一方、生成AIパフォーマンス レポート（検索）が示すのは、対象機能のリンクの表示です。専用レポートに出る表示の数を、通常のクリック合計から引いてAIの影響を求める計算はできません。 <a href="https://developers.google.com/search/docs/appearance/ai-features">Google 検索セントラル｜AI 機能とウェブサイト</a> <a href="https://support.google.com/webmasters/answer/16984139?hl=en">Search Console ヘルプ｜生成AIパフォーマンス レポート（検索）</a></p>
+<p>たとえば通常のレポートでクリックが下がった週に、専用レポートであるページの表示が増えていたとします。報告では「通常のクリック減少」「対象のAI機能で表示増加」「時期が重なった」の三つを分けます。同じ週にクエリの構成、端末、タイトル、掲載されるページが変わっていれば、その記録も置きます。どの変更とクリック減少が重なったかを保存すると、次に確認する範囲を狭められます。</p>
+<p>特定の日に表示の落ち込みがあれば、Googleのデータ異常履歴も検索します。例えば2026年11月9〜11日には、検索の生成AIパフォーマンス レポートで、記録の問題による表示回数の減少が告知されています。影響はロギングに限られるとの案内です。該当日を含む場合は、対象レポートと時期を示し、常に通常のレポートや実際の検索表示も同じように減ったと結論づけないようにします。 <a href="https://support.google.com/webmasters/answer/6211453">Search Console ヘルプ｜Data anomalies in Search Console</a></p>
+<h2 id="s7">原因を説明できる範囲で修正を選ぶ</h2>
+<p>数字が落ちたページをすべて同じ方法で直す必要はありません。最初に信頼できる内訳を決め、減ったクリックを多く説明できるクエリの条件を見てから、変更する箇所と様子を見る箇所を選びます。</p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">仮の観測内容</th><th scope="col">優先する確認</th><th scope="col">作業の例</th></tr>
+<tr><td>指名語で表示が減り、同じ語・同じ端末でCTRは同程度</td><td>どのページと国で表示が減ったか</td><td>入口の変更、対象範囲、インデックスの状況を確認</td></tr>
+<tr><td>比較の語で同じページのCTRが下がった</td><td>類似の順位範囲でクリック率が落ちたか</td><td>実際に見たタイトルと本文で得られる情報が合うか調べる</td></tr>
+<tr><td>情報収集の語で表示とクリックが増えた</td><td>新しい入口の読者は次に何を調べるか</td><td>比較・導入のページに進める案内を確認</td></tr>
+<tr><td>直近数日だけ数字が揺れる</td><td>点線、データ異常、取得時刻</td><td>暫定値を明記し、再取得日を決める</td></tr>
+</table></div>
+<p>仮の例で優先するなら、指名語の60クリック減をどのページで説明できるかを先に見ます。その後、比較・導入の語でCTRが下がった範囲を確認します。タイトルを編集する場合は、変更前の対象URLと検索語、表示とクリックを保存します。本文に必要な比較条件が欠けていた場合は、タイトルに強い言葉を足す前に、内容の不足を補う理由を記録します。</p>
+<p>公開後は、同じ対象ページと検索語、国や端末の条件で再確認します。直した日から数日だけの結果は、事前に決めた期間を満たしたかを確かめます。大きなキャンペーンや季節の変化と重なった場合は、比較する期間を調整するか、その条件を含む観測だと分かるようにします。</p>
+<p>修正候補が複数ある場合は、対象URLと着手の理由を別の行に残すと、後からどの観測を受けて変えたかを確認できます。</p>
+<h2 id="s8">集計表の記入例と持ち帰るチェック項目</h2>
+<p>週次会議に提出する表には、クリック差と、その差を調べるための対象URL、期限を残します。変更を決める前に、同じ方法で確認をやり直せる資料にします。</p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">項目</th><th scope="col">記入例</th></tr>
+<tr><td>集計範囲</td><td>同一プロパティ、日本、ウェブ検索、同じ曜日数を含む2期間</td></tr>
+<tr><td>全体の表示・クリック</td><td>6,000表示・560クリックから、8,300表示・484クリック</td></tr>
+<tr><td>クリックを失ったクエリ群</td><td>指名語が60、比較・導入の語が46減少</td></tr>
+<tr><td>表示が広がった範囲</td><td>情報収集のクエリで表示3,000増、クリック30増</td></tr>
+<tr><td>最初の調査</td><td>指名語をページ・国・端末で絞り、変動する入口を確認</td></tr>
+<tr><td>結論を保留する点</td><td>AI機能の表示とクリック減が同時でも、影響の大きさは未確定</td></tr>
+<tr><td>次回の記録</td><td>取得日時、対象期間、変えた箇所、同じ条件で再取得する日</td></tr>
+</table></div>
+<ul class="checklist">
+<li>同じプロパティ、検索タイプ、日数、曜日の範囲を選んだ。</li>
+<li>クリック差をクエリ群ごとに並べ、表示回数と率を別に記録した。</li>
+<li>グラフ全体とページ・クエリの表の集計単位を確認した。</li>
+<li>対象国と端末、暫定値、公式のデータ異常を確認した。</li>
+<li>修正前に比較する検索語とページを保存し、再確認日を決めた。</li>
+</ul>
+<h2 id="s9">よくある質問</h2>
+<p>月次の全体値を見たときに、対象の切り方や変更の判断で迷いやすい場面を整理します。</p>
+<p><strong>Q1. CTRが下がったら、まず検索結果のタイトルを直すべきですか？</strong></p>
+<p>同じ語とページで、表示回数に対するクリックだけが減ったかを確認します。低い率だった検索語で表示の割合が増えた場合や、サイトが表示されるページが替わった場合は、調べることが異なります。</p>
+<p><strong>Q2. クリックの少ない新規の検索語を一覧から外してよいですか？</strong></p>
+<p>従来と同じ語の変化を見る表と、新しく表示が増えた語の表を作れます。全体の要因を報告するときは、新規の表示も含めた範囲で説明し、どの表に何を入れたか明記します。</p>
+<p><strong>Q3. 週次のCTRをそのまま平均して、月次資料に使えますか？</strong></p>
+<p>表示回数が違う週を単純に平均すると、表示が少ない週の率にも同じ重みがかかります。月次のCTRは同じ集計範囲のクリック合計を表示合計で割ります。その週の特徴を把握するため、週別の実数も残します。</p>
+<p><strong>Q4. 平均掲載順位が上がったのにクリックが減った場合は？</strong></p>
+<p>表示されたクエリや国、端末の構成が変わると順位の平均も動きます。まず、クリックを失った語やページで、同じ条件の順位と表示がどう動いたかを確かめます。</p>
+<p><strong>Q5. AIの表示が増えたページを、クリック減少の原因として扱えますか？</strong></p>
+<p>同時期に変化したことを観測できます。どの検索語や端末でクリックを失い、そのとき何が表示されていたかを調べます。専用レポートで確認する表示回数と、通常の検索のクリックは別々に報告します。</p>
+<h2 id="s10">まとめ</h2>
+<p>検索表示が増え、クリックが減ったら、全体の値をクエリ群に分け、表示回数の変化とCTRの変化を読みます。先に調べるのは減少の大きい検索語とページです。地域、端末、時期、AI機能の表示など、同じ期間に動いた条件も資料で確認します。</p>
+<p>比較した期間、クリックを失った語、対象URLを揃えると、改稿や技術調査のどちらから進めるかを整理できます。<a href="https://ads.ikigaiinc.com/seo-llmo/#cta">SEO・LLMOの相談</a>をご利用ください。</p>
+<h2 id="s11">出典</h2>
+<ul>
+<li><a href="https://support.google.com/webmasters/answer/7576553?hl=en">Search Console ヘルプ｜検索パフォーマンス レポート</a></li>
+<li><a href="https://support.google.com/webmasters/answer/6211453">Search Console ヘルプ｜Data anomalies in Search Console</a></li>
+<li><a href="https://developers.google.com/search/docs/appearance/ai-features">Google 検索セントラル｜AI 機能とウェブサイト</a></li>
+<li><a href="https://support.google.com/webmasters/answer/16984139?hl=en">Search Console ヘルプ｜生成AIパフォーマンス レポート（検索）</a></li>
+</ul>
+<p>いずれも2026年11月30日に本文を確認しています。</p>
+<h3 id="s12">変更履歴</h3>
+<ul>
+<li>2026年11月30日 初版作成。Googleの指標・データ異常、クリック減少の仮の内訳を確認。</li>
+</ul>
+</article></div><section class="consult"><div><span class="eyebrow">NEXT STEP</span><h2>SEO・LLMOの運用を相談する</h2></div><div><p>記事制作、運用、計測のうち、見直したい範囲をお聞かせください。</p><a href="/seo-llmo/#cta" class="button">SEO・LLMOの運用を相談する <span aria-hidden="true">↗</span></a><p class="small-text">相談フォーム</p></div></section><section class="related"><div class="section-top"><p class="eyebrow">RELATED ARTICLES</p><h2>次に読む記事</h2></div><div class="cards two"><a class="article-card" href="/seo-llmo/articles/aio-ai-overviews/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/seo-llmo/articles/assets/aio.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>AIO対策とは｜AIによる概要・AIモードで引用されるために、Googleが示す条件</h3><p>AIO対策は「AI Overviews対策」と「AI最適化の総称」の両方の意味で使われます。GoogleのAIによる概要・AIモードのための特別な最適化は不要で、索引登録とスニペット表示、Search Consoleの生成AIの設定が条件です。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+<a class="article-card" href="/seo-llmo/articles/measure-ai-citations/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/seo-llmo/articles/assets/ai-citations.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>AI回答での自社表示の測り方｜言及・引用・流入の計測</h3><p>AI回答での自社の見え方は、言及・引用・流入に分けて測ります。GoogleはSearch Consoleで生成AI機能の表示回数を、MicrosoftはBing Webmaster Toolsで引用の回数を、GA4は2026年5月からAIアシスタントのチャネルで流入を示します。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+</div></section></div></main><footer class="site-footer"><div class="wrap"><a class="brand" href="/seo-llmo/">GPT広告専門店<span>.</span></a><p>運営：株式会社Ikigai<br>本サービスはOpenAIの公式・公認・提携サービスではありません。</p><div class="footer-links"><a href="/seo-llmo/articles/">記事一覧</a><a href="/seo-llmo/">サービス・料金</a><a href="https://ikigaiinc.com/privacypolicy">プライバシーポリシー</a><a href="https://ikigaiinc.com">会社情報</a></div><small>© 2026 株式会社Ikigai. ChatGPT・OpenAIは各権利者の商標です。</small></div></footer></body></html>
