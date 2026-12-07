@@ -1,0 +1,128 @@
+<!doctype html><html lang="ja"><head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W62G2NT3');</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChatGPT広告のレポートをAPIで日次取得する｜集計範囲と再取得の設計｜GPT広告専門店</title><meta name="description" content="ChatGPT広告のAPIで表示、クリック、費用、コンバージョンを日次取得するときの実務ガイドです。閲覧に必要な権限と取得先を確かめ、広告アカウントのタイムゾーンや帰属条件、ページ送りを記録します。後日反映される成果を重複なく保存する例と、Ads ManagerのCSVとの照合表を紹介します。"><link rel="canonical" href="https://ads.ikigaiinc.com/articles/chatgpt-ads-api-daily-reporting/"><meta property="og:locale" content="ja_JP"><meta property="og:type" content="article"><meta property="og:site_name" content="GPT広告専門店"><meta property="og:title" content="ChatGPT広告のレポートをAPIで日次取得する｜集計範囲と再取得の設計"><meta property="og:description" content="ChatGPT広告のAPIで表示、クリック、費用、コンバージョンを日次取得するときの実務ガイドです。閲覧に必要な権限と取得先を確かめ、広告アカウントのタイムゾーンや帰属条件、ページ送りを記録します。後日反映される成果を重複なく保存する例と、Ads ManagerのCSVとの照合表を紹介します。"><meta property="og:url" content="https://ads.ikigaiinc.com/articles/chatgpt-ads-api-daily-reporting/"><meta property="og:image" content="https://ads.ikigaiinc.com/articles/assets/chatgpt-ads-api-daily-reporting.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="760"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#10131A"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/articles/assets/style.css"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="manifest" href="/site.webmanifest">
+<style>.prose td code,.prose th code{white-space:nowrap}.prose ul.checklist{list-style:none}.prose ul.checklist li{position:relative;padding-left:28px}.prose ul.checklist li::before{content:"";position:absolute;left:0;top:.6em;width:14px;height:14px;border:2px solid var(--ink);border-radius:3px}.prose pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.9;margin:24px 0}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "ChatGPT広告のレポートをAPIで日次取得する｜集計範囲と再取得の設計", "description": "ChatGPT広告のAPIで表示、クリック、費用、コンバージョンを日次取得するときの実務ガイドです。閲覧に必要な権限と取得先を確かめ、広告アカウントのタイムゾーンや帰属条件、ページ送りを記録します。後日反映される成果を重複なく保存する例と、Ads ManagerのCSVとの照合表を紹介します。", "mainEntityOfPage": "https://ads.ikigaiinc.com/articles/chatgpt-ads-api-daily-reporting/", "url": "https://ads.ikigaiinc.com/articles/chatgpt-ads-api-daily-reporting/", "datePublished": "2026-12-07T00:00:00+09:00", "dateModified": "2026-12-07T00:00:00+09:00", "inLanguage": "ja", "author": {"@type": "Organization", "name": "GPT広告専門店", "url": "https://ads.ikigaiinc.com/"}, "publisher": {"@type": "Organization", "name": "株式会社Ikigai", "url": "https://ikigaiinc.com"}, "image": "https://ads.ikigaiinc.com/articles/assets/chatgpt-ads-api-daily-reporting.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ads.ikigaiinc.com/"}, {"@type": "ListItem", "position": 2, "name": "記事一覧", "item": "https://ads.ikigaiinc.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "ChatGPT広告のレポートをAPIで日次取得する｜集計範囲と再取得の設計", "item": "https://ads.ikigaiinc.com/articles/chatgpt-ads-api-daily-reporting/"}]}]}</script></head><body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W62G2NT3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><a class="skip" href="#main">本文へ移動</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/">GPT広告専門店<span>.</span><small>by 株式会社Ikigai</small></a><nav aria-label="メインナビゲーション"><a href="/articles/">記事一覧</a><a class="button small" href="/#cta">相談する <span aria-hidden="true">↗</span></a></nav></div></header><main id="main"><div class="wrap"><nav class="breadcrumbs" aria-label="パンくず"><a href="/">ホーム</a><span>/</span><a href="/articles/">記事一覧</a><span>/</span><span>データ取得</span></nav><header class="article-heading"><p class="eyebrow">CHATGPT ADS GUIDE <span>データ取得</span></p><h1>ChatGPT広告のレポートをAPIで日次取得する｜集計範囲と再取得の設計</h1><div class="byline"><span>企画・編集：GPT広告専門店（株式会社Ikigai）</span><time datetime="2026-12-07">公開：2026年12月7日／情報確認：2026年12月7日</time></div><p class="lead">ChatGPT広告のAPIで表示、クリック、費用、コンバージョンを日次取得するときの実務ガイドです。</p><p class="case-note">機能とフィールド名はOpenAIの公式資料に基づきます。公開データには出典を添え、再取得とCSV照合に使う記入例は仮定で示します。保存・検算手順は株式会社Ikigaiの提案です。</p></header><div class="reading-layout"><aside class="toc"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">この記事の結論</a></li><li><a href="#s2">レポート取得の権限と、広告アカウントを確認する</a></li><li><a href="#s3">配信と成果の取得先を選ぶ</a></li><li><a href="#s4">公開データで、APIとサイト分析の集計単位を比べる</a></li><li><a href="#s6">日次取得の条件をリクエストに明記する</a></li><li><a href="#s7">ページの取り切りと重複しない保存を設計する</a></li><li><a href="#s9">直近の再取得と、確定前の扱いを決める</a></li><li><a href="#s10">Ads ManagerのCSVと日次APIの値を検算する</a></li><li><a href="#s12">よくある質問</a></li><li><a href="#s13">まとめ</a></li><li><a href="#s14">出典</a></li><li><a href="#s15">変更履歴</a></li></ol></details><a class="toc-back" href="/articles/">← すべての記事を見る</a></aside><article class="prose" aria-label="記事本文"><h2 id="s1">この記事の結論</h2>
+<ol>
+<li>配信・費用は一般のInsights、クリック経由・表示経由の成果やイベント別の詳細はConversion insightsから取得できます。まず広告アカウントの閲覧範囲、通貨、タイムゾーンを確認します。</li>
+<li>取得条件と行を識別する項目を先に定義します。再取得したら、同じ条件の日次行を置き換えます。途中でページを取り損ねた結果は、完全な集計として書き込みません。</li>
+<li>費用と成果は表示・クリックと異なるタイミングで反映されます。前日分を一度取るだけで締めず、帰属期間に応じて過去日を再取得し、同じ条件のAds ManagerのCSVと照合します。</li>
+</ol>
+<p>毎朝の手作業を減らし、レポートに使う同じ項目を継続して集めたい広告担当者と実装担当者向けです。キャンペーン別の日次表から始め、取得に失敗した日や成果が後から増えた日の扱いまで決めます。</p>
+<h2 id="s2">レポート取得の権限と、広告アカウントを確認する</h2>
+<p>日次取得のジョブを用意するときは、まず対象アカウントが読み取れるかを確認します。Ads APIは対象の広告アカウントにひもづくAds APIキーを使い、Bearer認証で接続します。アカウントの取得で対象を確認し、通貨とタイムゾーンを保存してから配信の数字を取得します。 <a href="https://developers.openai.com/ads/reference/overview">OpenAI Developers「Ads API overview」</a></p>
+<p>CSV照合をする人のAds Manager上の権限と、APIの認証情報は別々に確認します。OpenAIのヘルプでは、広告アカウントのViewerは広告リソースを閲覧できる役割です。ChatGPTワークスペースやAPI Platformの組織ロールだけで、広告の権限が付与されるわけではありません。APIで読める範囲は対象キーと対象ルートで確かめます。 <a href="https://help.openai.com/en/articles/20001273-managing-identity-and-access-for-ads-manager">OpenAI「Managing identity and access for Ads Manager」</a> <a href="https://developers.openai.com/ads/reference/overview">OpenAI Developers「Ads API overview」</a></p>
+<p>日次集計の処理は読み取りに使うルートだけに絞り、実行環境と広告アカウントを対応づけます。契約先ごとのキーをサーバーで保管し、公開ファイル、ログ、レポートには出力しません。キーの権限不足が出た場合は、担当者が認可された範囲を確かめます。空のレポートとして保存すると、取得できなかったことと配信がなかったことを区別できなくなります。 <a href="https://developers.openai.com/ads/reference/overview">OpenAI Developers「Ads API overview」</a></p>
+<h2 id="s3">配信と成果の取得先を選ぶ</h2>
+<p>表示回数、クリック、費用を日次で取るには、一般のInsightsで対象アカウントやキャンペーンを選びます。広告アカウントの取得先を使っても、集計レベルをcampaignにすれば、日ごとのキャンペーン行に分けられます。取得先が対象範囲を決め、集計レベルが各行の単位を決めます。 <a href="https://developers.openai.com/ads/reporting">OpenAI Developers「Reporting」</a> <a href="https://developers.openai.com/ads/api-reference/insights">OpenAI Developers「Insights queries」</a></p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">欲しいレポート</th><th scope="col">取得先の例</th><th scope="col">保存する行</th></tr>
+<tr><td>アカウント内の全キャンペーンの日次配信</td><td>GET /v1/ad_<span style="white-space:nowrap">account</span>/<span style="white-space:nowrap">insights</span></td><td>日付×キャンペーンIDの表示・クリック・費用</td></tr>
+<tr><td>指定キャンペーン内の配信</td><td>GET /v1/<span style="white-space:nowrap">campaigns</span>/{<span style="white-space:nowrap">campaign</span>_id}/<span style="white-space:nowrap">insights</span></td><td>キャンペーンの行、または指定した配下の集計行</td></tr>
+<tr><td>配信と目標成果を並べる</td><td>一般の<span style="white-space:nowrap">Insights</span>で<span style="white-space:nowrap">conversions</span>を指定</td><td>同じ行のクリック・費用と目標成果の合計</td></tr>
+<tr><td>目標成果のクリック経由・表示経由やイベント別の詳細</td><td>POST /v1/<span style="white-space:nowrap">conversions</span>/<span style="white-space:nowrap">insights</span></td><td>日付×対象IDの目標成果と、必要に応じたイベント明細</td></tr>
+</table></div>
+<p>POSTのConversion insightsは成果のレポートを問い合わせる先です。目標成果の内訳やイベント明細を追加で取得したい場合に使います。イベント明細にはキャンペーンの最適化目標に設定されていない帰属イベントも含められます。たとえば一つの広告で購入と会員登録が観測されても、両方を目標成果の合計としてまとめる前に、外側のconversionsと個別イベント件数の意味を確かめます。 <a href="https://developers.openai.com/ads/api-reference/insights">OpenAI Developers「Insights queries」</a></p>
+<p>一般のInsightsと専用のConversion insightsから同じ目標成果を取得した場合、加算すると同じ成果を重ねて集計する可能性があります。日次集計で採用する列を決め、もう一方の取得値は内訳または照合に使います。Reportingの例で使うspendは、米ドルなら12.50のように通貨の主要単位で返ります。取得するフィールド名と単位を保存して、予算などに使われるmicros単位の値と区別します。 <a href="https://developers.openai.com/ads/reporting">OpenAI Developers「Reporting」</a></p>
+<h2 id="s4">公開データで、APIとサイト分析の集計単位を比べる</h2>
+<p>広告運用ツール会社AEは、2026年6月2日〜10日に配信した5市場・23広告グループのデータを6月11日にAds APIで取得し、キャンペーン別の日次Insightsと照合したと公表しています。市場別の5行を合計すると、全体欄の129,663表示、448クリック、4,428.84米ドルと一致します。日次の元データはこの表には掲載されていません。自社の日次データから市場別の合計を作るときも、集計に使った明細と集計結果は、表の粒度を明示して管理します。 <a href="https://synterai.com/blog/chatgpt-ads-real-data">広告運用ツール会社AE「配信とAPI集計の公開報告」</a></p>
+<p>これに対して、2026年10月のKaiser、Schulzeによるワーキングペーパーは、サイト来訪データをウェブサイト、訪問者の国、デバイス、流入チャネル、週で集計しています。2025年6月29日〜2026年8月22日の60週間で、広告経由と識別されたChatGPTの来訪は387サイトの合計で446,405セッションです。取引・売上を分析したサンプルはそのうち102サイトです。最後にサイトへ来た経路を観測しており、クリックされなかった広告の表示や、当該広告のAds Managerでの帰属件数は見えません。 <a href="https://ecommerceresearch.org/chatgpt-ads/Kaiser-Schulze-2026-Can-Advertising-Fund-Free-AI.pdf">Kaiser・Schulze「ChatGPT広告の国際展開に関する分析」</a></p>
+<p>市場別のクリックと、サイトの国・週・セッションは、いずれも国が列に出ます。前者は広告を出した市場、後者は訪問の観測単位です。二つの調査は対象と期間も違うため、公開値の差を抽出ミスや広告の成果として解釈できません。自社でも広告費の正式値を収める日次表、サイトで観測した訪問表、媒体内で同じ条件を比較するCSVの三つに、集計元と日付の基準を付けます。</p>
+<h3 id="s5">公式資料で返却列を比較して、保存先の表を設計する</h3>
+<p>2026年12月7日に取得した二つの公式APIリファレンスで、公開されている返却列を照合しました。配信実績の数値は広告主の公開報告を参照し、APIの仕様にはリファレンスを使います。実装担当にはテスト前に、どの項目がどの行にあるか、返らない場合に何を確認するかを渡します。 <a href="https://developers.openai.com/ads/reference/resources/ad_account/methods/get_ad_account_insights">OpenAI Developers「Get Ad Account Insights」</a> <a href="https://developers.openai.com/ads/reference/resources/conversions/methods/post_conversion_insights">OpenAI Developers「Post Conversion Insights」</a></p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">資料で確認した項目</th><th scope="col">アカウントのGET <span style="white-space:nowrap">Insights</span></th><th scope="col">POST <span style="white-space:nowrap">Conversion</span> <span style="white-space:nowrap">insights</span></th></tr>
+<tr><td>行の識別</td><td>条件に応じた<span style="white-space:nowrap">campaign</span>_idや<span style="white-space:nowrap">readable</span>_time。配信表で日付と対象IDを保管</td><td><span style="white-space:nowrap">entity</span>_idと日次のdate。展開した明細には<span style="white-space:nowrap">event</span>_nameもある</td></tr>
+<tr><td>ページ・件数</td><td>has_moreがtrueならlast_idを次の取得の<span style="white-space:nowrap">after</span>に渡す</td><td><span style="white-space:nowrap">count</span>は集計行の数。成果件数や次ページの位置とは別</td></tr>
+<tr><td>使う項目の例</td><td><span style="white-space:nowrap">impressions</span>、<span style="white-space:nowrap">clicks</span>、<span style="white-space:nowrap">spend</span>を配信表に使う</td><td>集計行の<span style="white-space:nowrap">conversions</span>は目標成果。<span style="white-space:nowrap">attributed</span>_<span style="white-space:nowrap">events</span>の展開ではイベント別の件数と、利用可能な金額を確認</td></tr>
+<tr><td>欠落を確認する欄</td><td>ページの取り切り、必要列、取得範囲</td><td>明細の展開条件、選択したイベント名、nullの金額、対象日</td></tr>
+</table></div>
+<p>たとえば成果表で「日付・キャンペーン別の行があるのに、購入明細は空」と表示されたら、集計行のcountを注文数として埋めず、明細を展開する指定とイベント名を確認します。配信表で途中までしかページを取れていない場合には、同じ日付のCSVが多く見えても、先に次ページの取得を確認します。公開事例と同じように日次値から市場や週の合計を作るなら、元の行と集約後の行を別の範囲で保存します。</p>
+<h2 id="s6">日次取得の条件をリクエストに明記する</h2>
+<p>取得条件は、照合したいAds Managerの表を見て決めます。たとえばキャンペーン単位、日時はアカウントのタイムゾーン、国・デバイスの内訳なし、2026年11月16日から18日までとします。アカウントのタイムゾーンがAsia/Tokyoの例なら、同じ日本の日付で全日を指定したかを確認します。</p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">設定する項目</th><th scope="col">記入例</th><th scope="col">確認する点</th></tr>
+<tr><td>集計レベル・粒度</td><td><span style="white-space:nowrap">aggregation</span>_<span style="white-space:nowrap">level</span>は<span style="white-space:nowrap">campaign</span>、time_<span style="white-space:nowrap">granularity</span>は<span style="white-space:nowrap">daily</span></td><td>行がキャンペーン×日付になるか</td></tr>
+<tr><td>対象日と時間帯</td><td>time_<span style="white-space:nowrap">ranges</span>にdate_<span style="white-space:nowrap">range</span>として<span style="white-space:nowrap">since</span>は2026-11-16、<span style="white-space:nowrap">until</span>は2026-11-18、<span style="white-space:nowrap">timezone</span>はAsia/<span style="white-space:nowrap">Tokyo</span>を指定</td><td>日付範囲の<span style="white-space:nowrap">until</span>は18日を含む。配信の日次集計もアカウントの時刻でそろえる</td></tr>
+<tr><td>配信・費用の列</td><td><span style="white-space:nowrap">Reporting</span>の選択例は<span style="white-space:nowrap">campaign</span>_id、<span style="white-space:nowrap">readable</span>_time、<span style="white-space:nowrap">impressions</span>、<span style="white-space:nowrap">clicks</span>、<span style="white-space:nowrap">spend</span></td><td>日付・IDを取得してから表へ取り込む</td></tr>
+<tr><td>クリック・表示の帰属期間</td><td><span style="white-space:nowrap">attribution</span>_<span style="white-space:nowrap">window</span>_daysは30、view_<span style="white-space:nowrap">through</span>_<span style="white-space:nowrap">attribution</span>_<span style="white-space:nowrap">window</span>_daysは1</td><td>Ads <span style="white-space:nowrap">Manager</span>の列と合わせる。表示経由を含めない比較では0</td></tr>
+<tr><td>成果の集計日</td><td><span style="white-space:nowrap">attribution</span>_time_<span style="white-space:nowrap">basis</span>はad_<span style="white-space:nowrap">event</span>_time</td><td>成果を発生日で見る場合は<span style="white-space:nowrap">conversion</span>_timeを別の表で扱う</td></tr>
+</table></div>
+<p>日付形式をUNIX時刻の範囲にする場合、endは含まれません。11月16日から18日までを取る例では、アカウント時間の11月16日0時を開始、11月19日0時を終了にします。成果や売上を含めた問い合わせはアカウント時間帯で一日を丸ごと指定します。対象日を分割するときは、終了日または終了時刻の境界を使って、同じ日を二度取得の対象として足し込まないようにします。 <a href="https://developers.openai.com/ads/reporting">OpenAI Developers「Reporting」</a> <a href="https://developers.openai.com/ads/reference/resources/ad_account/methods/get_ad_account_insights">OpenAI Developers「Get Ad Account Insights」</a></p>
+<p>Reportingガイドは、未指定時の説明としてクリック30日・表示1日・広告接触日を案内しています。一方、Get Ad Account Insightsの生成リファレンスには、帰属条件をすべて省略すると広告アカウントの既定ポリシーを使うという記載があります。集計側では3項目を明示し、保存したCSVの設定と合わせます。Ads ManagerのConversions列はMeasure Resultsに従い、表示経由の期間が1 Dayなら対象の表示経由を含め、0 Dayならクリック経由のみと読みます。 <a href="https://developers.openai.com/ads/reporting">OpenAI Developers「Reporting」</a> <a href="https://developers.openai.com/ads/reference/resources/ad_account/methods/get_ad_account_insights">OpenAI Developers「Get Ad Account Insights」</a> <a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI「Measure Results」</a></p>
+<p>広告接触日の表では、どの日の配信に成果が帰属したかを追えます。成果発生日の表は、ECやCRMで注文や受付が何日に起きたかを調べる入り口になります。成果発生日指定では非目標イベントの対象範囲が限られ、専用ルートの広告単位のレポートでは目標の購入件数が出ても、その帰属売上はnullと説明されています。売上と件数を同じ日の表に載せる場合は、日付基準と対象レベルが必要な列を返すか確認します。 <a href="https://developers.openai.com/ads/reporting">OpenAI Developers「Reporting」</a></p>
+<figure><a aria-label="図を拡大する" href="/articles/assets/chatgpt-ads-api-daily-reporting.png"><img alt="日次取得からCSV照合までの流れ。OpenAIの資料を参照し、株式会社Ikigaiで整理。" height="760" loading="lazy" src="/articles/assets/chatgpt-ads-api-daily-reporting.svg" width="1200"></a><figcaption>日次取得からCSV照合までの流れ。OpenAIの資料を参照し、株式会社Ikigaiで整理。</figcaption></figure>
+<h2 id="s7">ページの取り切りと重複しない保存を設計する</h2>
+<p>一般のInsightsはページ分割されます。アカウントInsightsでは、has_moreがtrueならlast_idを次のリクエストのafterに渡し、同じ集計条件で続きを取得します。取得を始めた時の対象日、対象ID、フィルター、並び順を控え、次ページに進む途中で条件を変えないようにします。 <a href="https://developers.openai.com/ads/reference/resources/ad_account/methods/get_ad_account_insights">OpenAI Developers「Get Ad Account Insights」</a> <a href="https://developers.openai.com/ads/api-reference/insights">OpenAI Developers「Insights queries」</a></p>
+<p>Conversion insightsにはページ送りのカーソルがありません。集計行と展開したイベント行はそれぞれ全体で2,000行まで、目標設定別の内訳はイベントごとに2,000件までで、超えるとHTTP 413が返ります。対象IDや日付範囲を重複しない部分に分ける、イベント名を絞るなどして再実行します。分割した結果の全てが揃ってから、元の取得範囲を取得済みとして扱います。 <a href="https://developers.openai.com/ads/api-reference/insights">OpenAI Developers「Insights queries」</a></p>
+<p>保存時は、キャンペーン名が変更されても行を特定できるようにIDを使います。たとえば「アカウントID、レポートの種類とフィルター、タイムゾーン、日付、集計レベル、キャンペーンID、セグメント、帰属条件と日付基準」で一行を識別します。イベント別の詳細表にはイベント名も含めます。毎日の取得ごとに新しい行として追加すると、過去日の再取得で配信費用や成果が二重になります。</p>
+<h3 id="s8">同じ日を2回取得した例</h3>
+<p>次の表は、広告接触日で同じ11月16日を取得した架空の結果です。1回目と2回目で取得条件は同じで、帰属した成果が後から反映されたと仮定します。</p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">取得時点</th><th scope="col">対象行</th><th scope="col">費用</th><th scope="col">目標成果</th><th scope="col">保存の扱い</th></tr>
+<tr><td>初回</td><td>11月16日／キャンペーンA</td><td>12,000円</td><td>2件</td><td>直近値として保存</td></tr>
+<tr><td>再取得</td><td>11月16日／キャンペーンA</td><td>12,000円</td><td>4件</td><td>同じ行を4件に置き換える</td></tr>
+<tr><td>日次レポートの表示</td><td>11月16日／キャンペーンA</td><td>12,000円</td><td>4件</td><td>初回の2件は取得履歴でのみ参照</td></tr>
+</table></div>
+<p>初回と再取得を積み上げると、費用は24,000円、成果は6件になり、同じ日の報告を二重に数えます。日次集計には最新の取得完了時点の値を載せます。差分の調査が必要なら、取得ごとの原データや取得日時は日次表とは別に持ちます。</p>
+<p>集計を置き換える前に、対象期間の全ページの取り切り、必要列、ID・日付の重複、前回から欠けた行を確認します。欠けた理由を確かめ、同じ条件で正しく取得し直せた範囲は、その範囲全体を更新します。途中失敗の場合は前回の完全な集計を表示したまま、取得失敗として日時と状況を記録します。後から開始した処理と古い再試行が重なる場合は、取得範囲ごとに処理を一つずつ進めるか、新しい取得結果を古い処理が上書きしない条件を設けます。</p>
+<h2 id="s9">直近の再取得と、確定前の扱いを決める</h2>
+<p>広告費の反映と、クリックやコンバージョンの反映は同時ではありません。Ads Managerのガイドでは、表示・クリックなどは約15分、Spendは約7〜8時間の遅れ、成果は24〜48時間を目安に案内しています。APIのReportingも、費用や成果は表示・クリックより遅く、最新の数値は後から変わることがあると説明しています。 <a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI「Measure Results」</a> <a href="https://developers.openai.com/ads/reporting">OpenAI Developers「Reporting」</a></p>
+<p>運用例として、前日は毎朝取得し、続けて直近3日も更新します。接触日基準でクリック30日を使うなら、月次の締めや週次更新では、30日の帰属範囲と処理遅延を考慮した日まで戻る運用を定めます。たとえば11月16日にクリックして12月上旬に購入した場合、直近3日分だけでは11月16日の成果行を更新できません。週次や締め後の取得で結果を入れ直せるようにします。</p>
+<p>月次資料に使った数は、集計の取得時点を付けて保存します。翌週確認した値が増えても、発表済みのレポートを書き換えるか、翌月に差分を伝えるかは社内で決めます。再取得する期間の長さ、未反映として扱う日、配信後しばらくして見直す日を最初に決めると、毎朝の数字を同じ意味で扱えます。</p>
+<h2 id="s10">Ads ManagerのCSVと日次APIの値を検算する</h2>
+<p>Ads ManagerのExport daily valuesで比較用のCSVを取得できる場合、同じアカウントと日付、集計レベル、表示範囲、クリック・表示の帰属期間を記録します。成果の日付基準や個別イベントの列も確認し、CSVの列名とAPIの項目を対応づけます。画面の累積値をそのまま日次行の比較に使うと、原因を発見しにくくなります。 <a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI「Measure Results」</a> <a href="https://help.openai.com/en/articles/20001632-why-conversion-totals-differ-between-platforms">OpenAI「Why conversion totals differ between platforms」</a></p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">比較する項目</th><th scope="col">APIの日次行</th><th scope="col">CSVの日次行</th><th scope="col">差が出た場合の確認先</th></tr>
+<tr><td>日付・キャンペーン</td><td>11月16日／A</td><td>11月16日／A</td><td>タイムゾーン、ID、選択行</td></tr>
+<tr><td>クリック</td><td>300</td><td>300</td><td>行の粒度、セグメント、取り切り</td></tr>
+<tr><td>広告費</td><td>12,000円</td><td>12,000円</td><td>アカウント通貨、単位、費用の反映時刻</td></tr>
+<tr><td>目標成果</td><td>4件</td><td>3件</td><td>取得時刻、帰属期間、日付基準</td></tr>
+</table></div>
+<p>数値は仮定です。費用とクリックが一致して成果だけ違う例では、最初に成果の反映時点と列の意味を確かめます。帰属対象のイベント、クリック・表示の区別、日付基準も揃っているなら、次の取得で比較します。照合した日と再取得の予定を残せば、後から確認が必要な差を追えます。</p>
+<h3 id="s11">引き継ぎ用のチェックリスト</h3>
+<ul class="checklist">
+<li>対象アカウントと閲覧方法を記録した。記入例「広告アカウントA／円／Asia/Tokyo／照合担当は閲覧権限を確認」。</li>
+<li>配信と成果で使う列を決めた。記入例「広告費とクリックは一般のInsights、成果の内訳は別表で取得」。</li>
+<li>帰属と日付条件を記録した。記入例「30日クリック、1日表示、広告接触日、日次」。</li>
+<li>取得が止まった日を判別できる。記入例「ページの取得が途中の場合はラベルを付けて、前回データを維持」。</li>
+<li>再取得の実行日と範囲を決めた。記入例「日次は直近3日、週次・月締めは帰属期間を踏まえて確認」。</li>
+<li>CSVの前提を確認した。記入例「同じキャンペーン、期間、通貨、列、帰属、取得時刻を記録して比較」。</li>
+</ul>
+<h2 id="s12">よくある質問</h2>
+<p><strong>Q1. キャンペーン名を変えると別の行として保存されますか？</strong></p>
+<p>保存処理ではキャンペーン名を表示用に扱い、同じID・対象日の行に新しい名前を記録する設計ができます。当時の名称も必要なら、取得した原データや名称変更の履歴に残します。</p>
+<p><strong>Q2. HTTP 200で行が返らなければ、成果0件にしてよいですか？</strong></p>
+<p>HTTPの成功は、要求された条件で応答したことを示します。行がない場合や金額がnullの場合は、取得範囲、反映状況、ゼロ行を含める設定を確認します。行欠落、取得失敗、0件を別の状態で保持します。 <a href="https://developers.openai.com/ads/reporting">OpenAI Developers「Reporting」</a></p>
+<p><strong>Q3. 広告の国別表とキャンペーン全体の表を足してよいですか？</strong></p>
+<p>同じ配信を国別に分けた行と全体行は、一緒に足すと重なります。国別と全体の比較は別のレポートとして扱い、日付・期間・条件を同じにします。</p>
+<p><strong>Q4. APIとCSVでCPCだけが少し違います。欠落がありますか？</strong></p>
+<p>費用とクリックが揃っているか、表示の丸めと更新時点を確認します。APIの表示・クリックと確定費用は反映時点が異なる場合があるため、最新の未確定費用をクリックで割った値は、返却されたCPCとずれ得ます。 <a href="https://developers.openai.com/ads/reporting">OpenAI Developers「Reporting」</a></p>
+<p><strong>Q5. 1年以上前の配信を後から日次で取得できますか？</strong></p>
+<p>Reportingガイドでは商品レポートを除く非時間別の配信レポートは直近365日、時間別と商品レポートは約30日が目安です。必要な期間より取得可能期間が短い場合は、社内の保持ルールに沿って定期的に保存します。 <a href="https://developers.openai.com/ads/reporting">OpenAI Developers「Reporting」</a></p>
+<h2 id="s13">まとめ</h2>
+<p>ChatGPT広告のAPI日次集計では、対象アカウント、集計日時、帰属条件と行の識別方法を揃えます。完全に取得できた範囲を同じ日次行へ反映し、直近の日付を見直すことで、処理途中の値や後日反映された成果を追えます。Ads ManagerのCSVとは日付、列、取得条件を記録したうえで比べます。</p>
+<p>いま使っているCSVと、定期取得に置き換えたい列や集計期間を整理する際は、<a href="https://ads.ikigaiinc.com/#cta">ChatGPT広告の相談</a>をご利用ください。</p>
+<h2 id="s14">出典</h2>
+<ul>
+<li><a href="https://developers.openai.com/ads/reference/overview">OpenAI Developers「Ads API overview」</a></li>
+<li><a href="https://developers.openai.com/ads/api-reference/insights">OpenAI Developers「Insights queries」</a></li>
+<li><a href="https://developers.openai.com/ads/reporting">OpenAI Developers「Reporting」</a></li>
+<li><a href="https://developers.openai.com/ads/reference/resources/ad_account/methods/get_ad_account_insights">OpenAI Developers「Get Ad Account Insights」</a></li>
+<li><a href="https://developers.openai.com/ads/reference/resources/conversions/methods/post_conversion_insights">OpenAI Developers「Post Conversion Insights」</a></li>
+<li><a href="https://synterai.com/blog/chatgpt-ads-real-data">Synter「ChatGPT Ads: Real Data From 130,000 Impressions in 9 Days」</a></li>
+<li><a href="https://ecommerceresearch.org/chatgpt-ads/Kaiser-Schulze-2026-Can-Advertising-Fund-Free-AI.pdf">Kaiser・Schulze「Can Advertising Fund Free AI? Evidence from ChatGPT’s International Advertising Rollout」</a></li>
+<li><a href="https://help.openai.com/en/articles/20001273-managing-identity-and-access-for-ads-manager">OpenAI「Managing identity and access for Ads Manager」</a></li>
+<li><a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI「Measure Results」</a></li>
+<li><a href="https://help.openai.com/en/articles/20001632-why-conversion-totals-differ-between-platforms">OpenAI「Why conversion totals differ between platforms」</a></li>
+</ul>
+<p>いずれも2026年12月7日に本文を確認しました。</p>
+<h2 id="s15">変更履歴</h2>
+<ul>
+<li>2026年12月7日 初稿。InsightsとConversion insights、日付境界と帰属、再取得、CSV照合を記載。</li>
+<li>2026年12月7日 広告主の公開実績、来訪計測の実データと公式APIの返却列を追加。</li>
+</ul>
+</article></div><section class="consult"><div><span class="eyebrow">NEXT STEP</span><h2>自社の商材なら、<br>何から試す？</h2></div><div><p>商材・主要な成果・検証予算から、準備することを整理します。<br>広告や計測のどこから手をつけるか、まずはご相談ください。</p><a href="/#cta" class="button">ChatGPT広告の出稿・運用を相談する <span aria-hidden="true">↗</span></a><p class="small-text">GPT広告専門店の20分無料相談</p></div></section><section class="related"><div class="section-top"><p class="eyebrow">RELATED ARTICLES</p><h2>次に読む記事</h2></div><div class="cards two"><a class="article-card" href="/articles/chatgpt-ads-bulk-api/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/articles/assets/bulk-edit-flow.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>ChatGPT広告の一括入稿とAPI｜使い分けと、重複・上書きを防ぐ手順</h3><p>ChatGPT広告は管理画面のほか、CSVの一括入稿・一括編集やAdvertiser APIでも作成・編集できます（ChatGPTからの操作は順次提供中）。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+<a class="article-card" href="/articles/chatgpt-ads-reporting/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/articles/assets/reporting.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>ChatGPT広告のレポートの見方｜指標の意味・成果の列・内訳と、読み違えやすい点</h3><p>ChatGPT広告のレポートは、指標ごとに反映の速さが違い、成果の列は帰属期間・日付の基準・成果イベントの設定で数が変わります。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+<a class="article-card" href="/articles/chatgpt-ads-ga4-conversion-reconciliation/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/articles/assets/chatgpt-ads-ga4-conversion-reconciliation.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>ChatGPT広告とGA4でCV数が違うとき｜発生日・接触日を突合する</h3><p>ChatGPT広告とGA4でコンバージョン数が違うときに、数えている行動、発生日と広告への接触日、クリック・表示の帰属範囲、取得時刻を順に照合します。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+</div></section></div></main><footer class="site-footer"><div class="wrap"><a class="brand" href="/">GPT広告専門店<span>.</span></a><p>運営：株式会社Ikigai<br>本サービスはOpenAIの公式・公認・提携サービスではありません。</p><div class="footer-links"><a href="/articles/">記事一覧</a><a href="/">サービス・料金</a><a href="https://ikigaiinc.com/privacypolicy">プライバシーポリシー</a><a href="https://ikigaiinc.com">会社情報</a></div><small>© 2026 株式会社Ikigai. ChatGPT・OpenAIは各権利者の商標です。</small></div></footer></body></html>
