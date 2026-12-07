@@ -1,0 +1,125 @@
+<!doctype html><html lang="ja"><head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W62G2NT3');</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEO記事の問い合わせをGA4で測る｜送信完了と重複を確認する｜GPT広告専門店</title><meta name="description" content="SEO記事からの問い合わせをGA4で測るために、フォームの送信操作、実際の受付成功、キーイベントを分けます。generate_leadを送る条件、入力エラーや再読み込みによる重複の点検、DebugViewと記事別レポートで確認する項目を、架空のフォームの記入例で解説します。"><link rel="canonical" href="https://ads.ikigaiinc.com/seo-llmo/articles/seo-ga4-lead-measurement/"><meta property="og:locale" content="ja_JP"><meta property="og:type" content="article"><meta property="og:site_name" content="GPT広告専門店"><meta property="og:title" content="SEO記事の問い合わせをGA4で測る｜送信完了と重複を確認する"><meta property="og:description" content="SEO記事からの問い合わせをGA4で測るために、フォームの送信操作、実際の受付成功、キーイベントを分けます。generate_leadを送る条件、入力エラーや再読み込みによる重複の点検、DebugViewと記事別レポートで確認する項目を、架空のフォームの記入例で解説します。"><meta property="og:url" content="https://ads.ikigaiinc.com/seo-llmo/articles/seo-ga4-lead-measurement/"><meta property="og:image" content="https://ads.ikigaiinc.com/seo-llmo/articles/assets/seo-ga4-lead-measurement.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="760"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#10131A"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/seo-llmo/articles/assets/style.css"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="manifest" href="/site.webmanifest">
+<style>.prose td code,.prose th code{white-space:nowrap}.prose ul.checklist{list-style:none}.prose ul.checklist li{position:relative;padding-left:28px}.prose ul.checklist li::before{content:"";position:absolute;left:0;top:.6em;width:14px;height:14px;border:2px solid var(--ink);border-radius:3px}.prose pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.9;margin:24px 0}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "SEO記事の問い合わせをGA4で測る｜送信完了と重複を確認する", "description": "SEO記事からの問い合わせをGA4で測るために、フォームの送信操作、実際の受付成功、キーイベントを分けます。generate_leadを送る条件、入力エラーや再読み込みによる重複の点検、DebugViewと記事別レポートで確認する項目を、架空のフォームの記入例で解説します。", "mainEntityOfPage": "https://ads.ikigaiinc.com/seo-llmo/articles/seo-ga4-lead-measurement/", "url": "https://ads.ikigaiinc.com/seo-llmo/articles/seo-ga4-lead-measurement/", "datePublished": "2026-12-07T00:00:00+09:00", "dateModified": "2026-12-07T00:00:00+09:00", "inLanguage": "ja", "author": {"@type": "Organization", "name": "GPT広告専門店", "url": "https://ads.ikigaiinc.com/"}, "publisher": {"@type": "Organization", "name": "株式会社Ikigai", "url": "https://ikigaiinc.com"}, "image": "https://ads.ikigaiinc.com/seo-llmo/articles/assets/seo-ga4-lead-measurement.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ads.ikigaiinc.com/"}, {"@type": "ListItem", "position": 2, "name": "記事一覧", "item": "https://ads.ikigaiinc.com/seo-llmo/articles/"}, {"@type": "ListItem", "position": 3, "name": "SEO記事の問い合わせをGA4で測る｜送信完了と重複を確認する", "item": "https://ads.ikigaiinc.com/seo-llmo/articles/seo-ga4-lead-measurement/"}]}]}</script></head><body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W62G2NT3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><a class="skip" href="#main">本文へ移動</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/seo-llmo/">GPT広告専門店<span>.</span><small>by 株式会社Ikigai</small></a><nav aria-label="メインナビゲーション"><a href="/seo-llmo/articles/">記事一覧</a><a class="button small" href="/seo-llmo/#cta">相談する <span aria-hidden="true">↗</span></a></nav></div></header><main id="main"><div class="wrap"><nav class="breadcrumbs" aria-label="パンくず"><a href="/seo-llmo/">ホーム</a><span>/</span><a href="/seo-llmo/articles/">記事一覧</a><span>/</span><span>成果計測</span></nav><header class="article-heading"><p class="eyebrow">SEO / LLMO GUIDE <span>成果計測</span></p><h1>SEO記事の問い合わせをGA4で測る｜送信完了と重複を確認する</h1><div class="byline"><span>企画・編集：GPT広告専門店（株式会社Ikigai）</span><time datetime="2026-12-07">公開：2026年12月7日／情報確認：2026年12月7日</time></div><p class="lead">SEO記事からの問い合わせをGA4で測るために、フォームの送信操作、実際の受付成功、キーイベントを分けます。</p><p class="case-note">GA4のイベントとレポートの説明はGoogleの公式資料に基づきます。受付成功を測る設計、テストの判断、架空の記入例は株式会社Ikigaiの提案です。</p></header><div class="reading-layout"><aside class="toc"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">この記事の結論</a></li><li><a href="#s2">受け付けた問い合わせの条件を先に決める</a></li><li><a href="#s3">自動収集のフォーム操作と成果のイベントを対応づける</a></li><li><a href="#s4">キーイベントにする前に、一件の受付を追う</a></li><li><a href="#s5">成功、失敗、二度押しを同じ条件で試す</a></li><li><a href="#s7">入口の記事と、受付をしたページをレポートで見分ける</a></li><li><a href="#s8">同じ期間の業務件数と見比べる</a></li><li><a href="#s9">公開データで見る、同じフォームのGA4完了率と送信件数</a></li><li><a href="#s10">よくある質問</a></li><li><a href="#s11">まとめ</a></li><li><a href="#s12">出典</a></li><li><a href="#s14">変更履歴</a></li></ol></details><a class="toc-back" href="/seo-llmo/articles/">← すべての記事を見る</a></aside><article class="prose" aria-label="記事本文"><h2 id="s1">この記事の結論</h2>
+<ol>
+<li>SEO記事の問い合わせとして計上する条件を、フォームの送信操作と受付成功に分けて決めます。受付記録ができたときなど、事業側が成功と確認できる地点で成果イベントを送る設計にします。</li>
+<li>入力エラー、二度押し、完了画面の再読み込みでも試し、一件の受付で同じ成果イベントが重複しないことを確認します。</li>
+<li>DebugViewで試験端末のイベントを確認し、通常のレポートでは対象のキーイベントと記事への流入条件を合わせます。受信した問い合わせの件数とGA4で観測した件数も切り分けます。</li>
+</ol>
+<p>記事から問い合わせフォームへ送客できても、「送信ボタンが押された」「受付が成立した」「GA4に成果が記録された」は別の出来事です。外注先や開発担当と計測を整理したいWeb担当者向けに、受付条件と失敗時の挙動を言葉にして渡せる確認表を用意します。</p>
+<h2 id="s2">受け付けた問い合わせの条件を先に決める</h2>
+<p>計測を始める前に、担当部署に届く問い合わせと、受け付ける前の操作を一つずつ挙げます。記事の相談ボタンはフォームへ進んだこと、送信ボタンは提出を試みたこと、受付記録は事業側が相談を受け付けたことを示します。目標が「相談の受付件数」なら、実装を担当する人にどの段階で成果を送るかを伝えます。</p>
+<p>たとえば送信後に画面へ「ありがとうございます」と出ても、受付が確定する前の案内である場合があります。運用するフォームの成功条件を、受付記録を持つシステム、担当部署、正常な操作の順に確かめます。登録できた問い合わせの後から担当者が「対象外」と判断する場合は、受付の数と有効な商談の数に違いがあることも説明できるようにします。</p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">利用者の動作や状態</th><th scope="col">何を見たか</th><th scope="col">記入例</th></tr>
+<tr><td>記事の相談ボタンを押す</td><td>記事から相談への移動</td><td>ボタンのクリックは導線の利用として記録</td></tr>
+<tr><td>フォームを操作する</td><td>操作を開始、送信を試行</td><td>必須項目エラーで受付件数は増えない</td></tr>
+<tr><td>事業側で受付が成功する</td><td>問い合わせの新規受付</td><td>受付記録が初めて作成されたとき成果イベントを送信</td></tr>
+<tr><td>営業担当が内容を確認する</td><td>有効な相談、重複・対象外など</td><td>業務システムで別の定義と件数を記録</td></tr>
+</table></div>
+<p>受付成功をメールの到着だけで定義する場合は、自動通知が遅れても受付の記録が残る仕組みかを確認します。Webフォームが登録されても通知だけが遅れる運用なら、計測は受付記録の成立に合わせ、通知は営業フローで点検します。電話やメールで受け付けた問い合わせも合算したい場合は、フォーム計測の範囲を業務件数と別に記します。</p>
+<figure><a aria-label="図を拡大する" href="/seo-llmo/articles/assets/seo-ga4-lead-measurement.png"><img alt="フォーム操作から受付済みの問い合わせを計測し、重複を確かめる流れ。GA4の公式資料を参照し、設計と試験の順を編集部で整理。" height="760" loading="lazy" src="/seo-llmo/articles/assets/seo-ga4-lead-measurement.svg" width="1200"></a><figcaption>フォーム操作から受付済みの問い合わせを計測し、重複を確かめる流れ。GA4の公式資料を参照し、設計と試験の順を編集部で整理。</figcaption></figure>
+<h2 id="s3">自動収集のフォーム操作と成果のイベントを対応づける</h2>
+<p>GA4の拡張計測の仕様では、form_startはセッションで初めてフォームを操作したとき、form_submitはフォームを送信したときのイベントです。これらは事業側の受付記録を読み取って成功したか判定するものではないため、自社のフォームで、GA4のイベントと受付の成否がどう対応するかを試します。 <a href="https://support.google.com/analytics/answer/9216061?hl=en">Google Analytics ヘルプ「拡張計測機能イベント」</a></p>
+<p>Googleがウェブやアプリなどの計測で推奨するイベントの一つに、フォームや情報提供のリクエストを送ったことを測るgenerate_leadがあります。受付済みを成果にする場合は、フォーム側で成功と確認したタイミングから送る設計にします。推奨イベントの名前を採用したことだけで、失敗時のイベントが除外されるわけではありません。 <a href="https://support.google.com/analytics/answer/9267735?hl=en">Google Analytics ヘルプ「推奨イベント」</a></p>
+<p>実装を依頼するときには、「例として /contact/ の法人相談フォームで受付記録が確定したときのみgenerate_leadを送る。入力の途中、バリデーションエラー、同一受付の再表示では送信しない」と書けます。資料請求と商談予約が同じフォーム機能で動いていても、集計で何を区別したいかを決めてから、公開して差し支えないフォームの種類や識別用ラベルを揃えます。</p>
+<p>同じページのヘッダー、本文、末尾に相談ボタンがある場合は、どの導線を集計するかと、問い合わせの受付を数えることを分けます。ボタンのクリックを追いたい担当には配置名など、受付の計測を担当する人には成功条件と確認先を渡します。自社内で使う受付番号や問い合わせ本文をイベントに含める必要はありません。</p>
+<h2 id="s4">キーイベントにする前に、一件の受付を追う</h2>
+<p>GA4のキーイベントは、事業にとって重要な行動を示すイベントです。収集できたイベントに対して指定でき、レポートで回数を確認できます。どのイベントをキーイベントに指定するかを決める前に、そのイベントが意図した行動で発生することを確認します。 <a href="https://support.google.com/analytics/answer/9267568?hl=en">Google Analytics ヘルプ「キーイベントについて」</a></p>
+<p>たとえば問い合わせの受付数の指標としてgenerate_leadを選ぶなら、フォームを送ったユーザー全員から同じイベントを送る条件と、成功時だけに送る条件がサイト内に混在していないかを調べます。フォームの更新や計測タグの移管直後には、古いタグと新しいタグが同じ受け付けを別々に報告していないかを見ます。</p>
+<p>仮に旧フォームはform_submitを、改修後のフォームはgenerate_leadを成果として使っているとします。キーイベントの「すべて」を合計すると、フォームごとに異なる段階を足し合わせる場合があります。記事別に報告するときは対象イベント名と対象フォームを明記し、異なる定義の期間を比較する場合は、いつから何を変更したかを記録します。</p>
+<p>キーイベントのカウント方法も記録します。Googleは、発生するたびに数える「イベントごとに1回」と、同じセッション中は一度だけ数える「セッションごとに1回」を案内しています。たとえば同じ訪問で新しい相談を2件受け付け、正しく成果イベントも2回届けば、前者では2回、後者では1回です。重複送信で同じ受付のイベントが2回届いた場合も後者の表示は1回になり得るので、試験では受け付けた件数と送信したイベントの両方を確認します。 <a href="https://support.google.com/analytics/answer/13366706?hl=en">Google Analytics ヘルプ「キーイベントのカウント方法を変更する」</a></p>
+<p>設定前に、どのフォームに適用するか、成功した受付一件をどう識別するか、誰が確認するかを書きます。カウント方法の変更は変更後のキーイベントに適用され、過去のデータに遡って反映されません。フォームや計測条件を差し替えた日は、前月と比較する担当に伝わるように記録します。 <a href="https://support.google.com/analytics/answer/13366706?hl=en">Google Analytics ヘルプ「キーイベントのカウント方法を変更する」</a></p>
+<h2 id="s5">成功、失敗、二度押しを同じ条件で試す</h2>
+<p>試験では、GA4のDebugViewに発生したイベントと自社側の受付記録を並べます。公式によると、DebugViewはデバッグモードを有効にしたうえで特定端末のイベントを確認する機能です。端末を選び、操作日時とイベント名を記録します。クライアント側のプライバシー設定や同意条件によって、デバッグ画面に表示されない場合もあります。 <a href="https://support.google.com/analytics/answer/7201382?hl=en">Google Analytics ヘルプ「DebugView でイベントをモニタリングする」</a></p>
+<p>Web担当は、実際の受付を再現するために必要な試験経路と、メールを送らずに済むテスト環境の有無を開発担当者に確かめます。公開フォームで試験する際は、受付側が自社の試験だと識別できるようにし、過去の本番計測と混ざっていないかを確認します。Googleはデバッグ中のトラフィックを通常レポートへ含めないための開発者トラフィックの除外を案内しています。 <a href="https://support.google.com/analytics/answer/7201382?hl=en">Google Analytics ヘルプ「DebugView でイベントをモニタリングする」</a></p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">テスト操作</th><th scope="col">受け付けた状態の想定</th><th scope="col"><span style="white-space:nowrap">generate</span>_leadの期待値</th></tr>
+<tr><td>フォームを開き、最初の入力欄に触れる</td><td>受付は未成立</td><td>0回</td></tr>
+<tr><td>必須項目を空にして送信を試す</td><td>エラー。受付なし</td><td>0回</td></tr>
+<tr><td>必要項目を埋め、一度送信する</td><td>成功。新しい受付1件</td><td>1回</td></tr>
+<tr><td>成功画面を再読込・ブックマークから開く</td><td>同じ受付の表示。追加の受付なし</td><td>追加0回</td></tr>
+<tr><td>応答を待つ間にボタンを二度押す</td><td>受付は1件にする設計</td><td>合計1回</td></tr>
+<tr><td>同じセッションで別の相談を送る</td><td>成功。別の受付1件</td><td>新たに1回</td></tr>
+<tr><td>テスト端末で計測に同意しない</td><td>通常の方針に沿って受け付ける</td><td>同意設定・実装に基づき確認</td></tr>
+</table></div>
+<p>表の回数は、成功時のみイベントを送る架空の設計の送信回数です。同意がない場合の試験を除き、計測に同意している端末で試します。試験ページ、端末、時刻、フォームの版、受付数、DebugView上の結果、担当者を残します。入力途中で閉じる操作や完了画面を直接開いた場合も、同じ試験表に加えられます。</p>
+<p>画面遷移がなく同じURL内で「受け付けました」と表示するフォームでは、入力画面のURLや画面を開いた回数を使うと成功を見分けられません。担当者に、受付成功の応答後に何が実行されるかを確認します。逆にフォームの途中で別URLに進む構成では、確認画面に進んだだけの状態も試します。受付の成立を待つ設計なら、正常な操作の後にブラウザを閉じるまでにイベントが記録されるかを、通常の手順で見ます。</p>
+<h3 id="s6">結果が期待と違ったときに戻る地点</h3>
+<p>受付が一件なのにgenerate_leadが二回出たとします。完了画面の表示でタグが発火していた場合は、最初の成功と画面の再読み込みで何が起きたかを確かめます。フォーム成功でも画面表示でもタグを動かしていた場合は、イベントを送る元を一覧にし、どちらが事業側の成功を判定しているかを確認します。</p>
+<p>一度の操作で受付記録が二件作られた場合は、業務側の二重登録を先に調べます。GA4で一つに見えても、担当者の対応が二重になる可能性があります。受付を一件にしたあとに、新規の受付を観測して成果イベントも一回になるかを再試験します。逆に別件が同じセッションで成立した場合に、二件として扱いたい要件を一緒に残します。</p>
+<p>受付側に記録があるのにDebugViewで見えない場合は、最初にテスト端末、計測ID、デバッグモードと同意状態、対象フォームが動いたドメインを確認します。別ドメインの予約フォームを使う場合は、どの事業者の完了時点をどの環境で確認できるかを把握してから、Web担当へ画面と経路を渡します。DebugViewの表示を直すために、実利用者の同意条件を変える必要はありません。 <a href="https://support.google.com/analytics/answer/7201382?hl=en">Google Analytics ヘルプ「DebugView でイベントをモニタリングする」</a></p>
+<h2 id="s7">入口の記事と、受付をしたページをレポートで見分ける</h2>
+<p>記事別の相談を見たい場合は、分析の単位を先に決めます。「検索から最初に開いた記事別」を知りたいなら、セッションの開始ページと流入の条件を使います。「利用者が相談ボタンを押した記事別」を知りたいなら、対象のボタンイベントとページを見ます。受付完了ページは複数の記事からたどり着けるため、完了ページの表示回数だけでは入口の記事は分かりません。</p>
+<p>Googleのランディング ページ レポートは、セッションの最初に開いたページを扱います。入口ページで確認する場合は、対象のキーイベントを選び、利用できるディメンションで自然検索に関するセッション条件をそろえます。DebugViewの帰属情報は速報用に限定されるため、流入元などの確認には通常の集客レポートも使います。 <a href="https://support.google.com/analytics/answer/12931766?hl=en">Google Analytics ヘルプ「ランディング ページ レポート」</a> <a href="https://support.google.com/analytics/answer/7201382?hl=en">Google Analytics ヘルプ「DebugView でイベントをモニタリングする」</a></p>
+<p>架空の例で「比較記事からサービスページを経由して問い合わせを送った」場合、比較記事は開始ページで、サービスページは相談に移るリンクのあるページです。記事改稿会議で「入口として効果がありそう」と「どのリンクが使われたか」を分けて示すと、どのページを直すべきか議論できます。</p>
+<p>社内会議に出す数値には、イベント名、期間、フォームの範囲、流入の条件を添えます。SEO経由の入口ページ別に計上したイベントが増えても、フォームの案内や営業対応、広告や他の流入を同時に変えていれば、記事の変更がどの程度寄与したかをこの数字だけで判断できません。</p>
+<h2 id="s8">同じ期間の業務件数と見比べる</h2>
+<p>仮に、ある期間の対象フォームで送信操作に対応するイベントが12回、業務の受付が9件、GA4に記録されたgenerate_leadのイベント数が10回だとします。まず、期間の開始・終了とタイムゾーン、フォームの種類、流入の絞り込み、イベント名をそろえます。キーイベント列の値を使う場合は、カウント方法も控えます。業務側で流入元を識別できなければ、自然検索セッションに絞ったGA4の値を全経路の受付と直接比べず、比較できる集計範囲を記録します。</p>
+<p>件数の差は、計測できたことと業務上の受付の違いから発生します。たとえば同意やブラウザの条件でGA4に送られなくても、事業側の受付は残り得ます。一方、二重のタグや完了画面の再読み込みで同じ受付を計測した場合は、GA4のほうが多くなる可能性があります。差の全件を結び付けることを前提にせず、同意した試験端末で再現できる原因を一つずつ解消します。</p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">確認票の欄</th><th scope="col">記入例</th></tr>
+<tr><td>成果の定義</td><td>法人相談フォームで新規の受付記録が成立</td></tr>
+<tr><td>発生の条件</td><td>受付成功の処理から<span style="white-space:nowrap">generate</span>_leadを一回。完了画面の再読込は追加0回</td></tr>
+<tr><td>比較の範囲</td><td>法人相談フォームの全経路。双方の期間とタイムゾーンを揃えて確認</td></tr>
+<tr><td>観測した差</td><td>受付9件、イベント数10回。画面再読み込みの試験で二重を確認</td></tr>
+<tr><td>修正後に見ること</td><td>新しい受付1件で1回、入力エラー0回、二度押しと再読み込みは追加0回</td></tr>
+</table></div>
+<p>試験で見つけた一件の問題が全期間の差を説明できるかは、記録がある範囲で判断します。レポートには「完了画面の再表示で追加イベントが出る条件を確認し、実装を変更した」と書けます。過去の計測全てを受付件数に修正できたかのような表現を避け、修正後に見た実装と数値を別の日付で残します。</p>
+<h2 id="s9">公開データで見る、同じフォームのGA4完了率と送信件数</h2>
+<p>英国政府のInvestment Support Directoryは、同じ問い合わせフォームについて二つの集計を公開しています。完了率は、問い合わせフォームを開始したセッションのうち、成功画面を表示したセッションの割合で、GA4が情報源です。取引件数は業務システムで数えた問い合わせフォームの送信件数です。サービスの指標定義に「何を数えたか」と「どこで数えたか」が別々に記載されています。 <a href="https://www.gov.uk/government/publications/bist-digital-service-performance-indicators/definitions-bist-digital-service-performance-indicators">英国政府「デジタルサービス指標の定義」</a></p>
+<p>二つの公開CSVから、2026年5月〜9月の5か月についてサービス名とポートフォリオが一致する行を報告月ごとに取り出しました。たとえば2026年7月の完了率は7÷18×100で約38.9%です。この月の業務システムの送信件数は6です。集計の単位がセッションと送信で異なるため、この差から特定の受付の重複を特定することはできません。 <a href="https://www.data.gov.uk/dataset/f3b93438-00c5-4ec2-834c-8543b22c42ae/bist-digital-service-performance-indicators">英国政府データカタログ「BIST Digital Service Performance Indicators」</a> <a href="https://data.api.trade.gov.uk/v1/datasets/digital-services-completion-rate/versions/v1.0.0/tables/digital-services--completion-rate-pdg/data?format=csv">英国政府「Completion rates by service」CSV</a> <a href="https://data.api.trade.gov.uk/v1/datasets/digital-services-transactions/versions/v1.0.0/tables/digital-services--transactions-pdg/data?format=csv">英国政府「Transactions by service」CSV</a></p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">報告月</th><th scope="col">GA4の開始セッション</th><th scope="col">GA4の完了セッション</th><th scope="col">GA4の完了率</th><th scope="col">業務システムの送信件数</th></tr>
+<tr><td>2026年5月</td><td>18</td><td>3</td><td>16.7%</td><td>7</td></tr>
+<tr><td>2026年6月</td><td>13</td><td>2</td><td>15.4%</td><td>24</td></tr>
+<tr><td>2026年7月</td><td>18</td><td>7</td><td>38.9%</td><td>6</td></tr>
+<tr><td>2026年8月</td><td>11</td><td>6</td><td>54.5%</td><td>26</td></tr>
+<tr><td>2026年9月</td><td>1</td><td>0</td><td>#NAと掲載</td><td>0</td></tr>
+</table></div>
+<p>8月はGA4側では6÷11×100で約54.5%です。7月より完了率は高い一方、観測された完了セッションは7から6へ減り、業務システムの送信は6から26へ増えています。率が上がったことから業務側の送信増は説明できません。9月は完了率が数値で掲載されていないため、CSVの表記「#NA」を残しました。この月の率を掲載していない理由やイベントの実装は、公開資料からは確認できません。 <a href="https://data.api.trade.gov.uk/v1/datasets/digital-services-completion-rate/versions/v1.0.0/tables/digital-services--completion-rate-pdg/data?format=csv">英国政府「Completion rates by service」CSV</a> <a href="https://data.api.trade.gov.uk/v1/datasets/digital-services-transactions/versions/v1.0.0/tables/digital-services--transactions-pdg/data?format=csv">英国政府「Transactions by service」CSV</a></p>
+<p>集計方法の説明では、同意、閲覧環境、計測の実装、別セッションや端末の利用がGA4の完了率に影響し得ること、開始が少ないと率が一件で動きやすいことが示されています。公開資料からは特定月の差の原因、自然検索から来た件数、使われたGA4のイベント名やキーイベントの指定までは分かりません。成功画面を表示したセッションと、受付が実際に成立した一件を自社で対応づける場合には、受付成功、再表示、別件の送信を試験する必要があります。 <a href="https://www.gov.uk/government/publications/bist-digital-service-performance-indicators/methodology-and-quality-statement-bist-digital-service-performance-indicators">英国政府「デジタルサービス指標の集計方法」</a></p>
+<p>自社の月次表に応用する場合は、GA4の欄に「入口がSEO記事だったセッション」「対象の受付イベント」、業務側の欄に「受付を確定したフォーム」「どの流入も含むか」を書きます。同じフォームでも流入が限定されていれば、業務側に広告や紹介からの受付が含まれ得ます。不一致を見つけたときは、最初から個々の利用者を突合しようとせず、フォーム、期間、重複を判定する条件が同じかを確認してから、許可されたテストで一件ずつ追います。</p>
+<h2 id="s10">よくある質問</h2>
+<p><strong>Q1. 送信完了ページをキーイベントの条件にできますか？</strong></p>
+<p>成功後のページが一回だけ開き、再表示や直接アクセスと区別できるかを先に調べます。完了ページの閲覧だけで一件と扱う場合は、再読み込み、戻る操作、別のフォームが同じページへ進む場合も試します。</p>
+<p><strong>Q2. フォーム以外に電話の問い合わせも分析できますか？</strong></p>
+<p>電話ボタンを押したことと、発信がつながって相談を受け付けたことを区別します。電話の受付件数を知りたい場合は、担当部署や利用するシステムに記録が取れるかを確認し、フォームとは別の定義で扱います。</p>
+<p><strong>Q3. テストでイベントが見えたのに集客レポートで見つからないのはなぜですか？</strong></p>
+<p>対象のプロパティ、イベント名、期間、デバッグトラフィックの扱い、流入の条件を確認します。DebugViewで見えることと、通常レポートで誰の流入に成果を集計するかには異なる条件があります。 <a href="https://support.google.com/analytics/answer/7201382?hl=en">Google Analytics ヘルプ「DebugView でイベントをモニタリングする」</a></p>
+<p><strong>Q4. キーイベントを二種類設定すると同じ相談は重なりますか？</strong></p>
+<p>その二種類がどちらも一件の受付で発生し、レポートがすべてのキーイベントを合計する場合があります。各列の定義を記し、問い合わせの受付数を報告するときは対象のイベントを選びます。 <a href="https://support.google.com/analytics/answer/9267568?hl=en">Google Analytics ヘルプ「キーイベントについて」</a></p>
+<p><strong>Q5. 計測を引き継ぐときにどの画面を残しますか？</strong></p>
+<p>フォームの対象ページと成功時の表示、受付が入る場所、イベントが確認できた日時、DebugViewのイベント名、通常レポートの条件を保存します。入力値や顧客の連絡先を写さず、次の担当者が再試験に必要な範囲にします。</p>
+<h2 id="s11">まとめ</h2>
+<p>SEO記事の問い合わせをGA4で測るときは、受け付けが成立した瞬間を定義し、入力エラーや再読み込みのときに同じ成果を送らないことを試します。記事への流入と問い合わせの受付を対応づけるレポートでは、対象のイベントとフォームの範囲を明確にしましょう。</p>
+<p>記事側の相談導線とフォームの計測を一緒に見直す場合は、対象記事、フォーム、いまの成果の定義を用意して<a href="https://ads.ikigaiinc.com/seo-llmo/#cta">SEO・LLMOの無料相談</a>をご利用ください。</p>
+<h2 id="s12">出典</h2>
+<ul>
+<li><a href="https://support.google.com/analytics/answer/9216061?hl=en">Google Analytics ヘルプ「拡張計測機能イベント」</a></li>
+<li><a href="https://support.google.com/analytics/answer/9267735?hl=en">Google Analytics ヘルプ「推奨イベント」</a></li>
+<li><a href="https://support.google.com/analytics/answer/9267568?hl=en">Google Analytics ヘルプ「キーイベントについて」</a></li>
+<li><a href="https://support.google.com/analytics/answer/13366706?hl=en">Google Analytics ヘルプ「キーイベントのカウント方法を変更する」</a></li>
+<li><a href="https://support.google.com/analytics/answer/7201382?hl=en">Google Analytics ヘルプ「DebugView でイベントをモニタリングする」</a></li>
+<li><a href="https://support.google.com/analytics/answer/12931766?hl=en">Google Analytics ヘルプ「ランディング ページ レポート」</a></li>
+</ul>
+<p>いずれも2026年12月7日に本文を確認しました。</p>
+<h3 id="s13">公開データの原典</h3>
+<ul>
+<li><a href="https://www.gov.uk/government/publications/bist-digital-service-performance-indicators/definitions-bist-digital-service-performance-indicators">英国政府「デジタルサービス指標の定義」</a></li>
+<li><a href="https://www.gov.uk/government/publications/bist-digital-service-performance-indicators/methodology-and-quality-statement-bist-digital-service-performance-indicators">英国政府「デジタルサービス指標の集計方法」</a></li>
+<li><a href="https://www.data.gov.uk/dataset/f3b93438-00c5-4ec2-834c-8543b22c42ae/bist-digital-service-performance-indicators">英国政府データカタログ「BIST Digital Service Performance Indicators」</a></li>
+<li><a href="https://data.api.trade.gov.uk/v1/datasets/digital-services-completion-rate/versions/v1.0.0/tables/digital-services--completion-rate-pdg/data?format=csv">英国政府「Completion rates by service」CSV</a></li>
+<li><a href="https://data.api.trade.gov.uk/v1/datasets/digital-services-transactions/versions/v1.0.0/tables/digital-services--transactions-pdg/data?format=csv">英国政府「Transactions by service」CSV</a></li>
+</ul>
+<h2 id="s14">変更履歴</h2>
+<ul>
+<li>2026年12月7日 初稿。成果の定義、テスト条件、受付と計測の差を確認する表を作成。</li>
+</ul>
+</article></div><section class="consult"><div><span class="eyebrow">NEXT STEP</span><h2>SEO・LLMOの運用を相談する</h2></div><div><p>記事制作、運用、計測のうち、見直したい範囲をお聞かせください。</p><a href="/seo-llmo/#cta" class="button">SEO・LLMOの運用を相談する <span aria-hidden="true">↗</span></a><p class="small-text">相談フォーム</p></div></section><section class="related"><div class="section-top"><p class="eyebrow">RELATED ARTICLES</p><h2>次に読む記事</h2></div><div class="cards two"><a class="article-card" href="/seo-llmo/articles/seo-article-lead-path/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/seo-llmo/articles/assets/seo-article-lead-path.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>SEO記事から問い合わせが増えないとき｜比較・事例・相談への案内を直す</h3><p>SEO記事が検索で読まれていても相談につながらないとき、記事の説明、次に読むページ、相談フォームを順に確かめます。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+<a class="article-card" href="/seo-llmo/articles/ga4-ai-assistant-landing-pages/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/seo-llmo/articles/assets/ga4-ai-assistant-landing-pages.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>GA4でAIアシスタントの入口ページを分析する｜訪問後の行動まで見る</h3><p>GA4でAIアシスタントから訪れたセッションを絞り、参照元・ランディングページ・セッションのキーイベント率を読む手順を解説します。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+<a class="article-card" href="/seo-llmo/articles/llmo-kpi-planning/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/seo-llmo/articles/assets/llmo-kpi-planning.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>LLMOのKPIを決める｜言及・引用・訪問を月次の判断につなぐ</h3><p>LLMOのKPIを、商品情報の正確さ、重点ページの引用、サイトへの訪問という目的別に設計します。Search Console、Bing Webmaster Tools、GA4と定点観測で取れる範囲を確認し、期間と分母を揃えた月次判断表の記入例を紹介。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+</div></section></div></main><footer class="site-footer"><div class="wrap"><a class="brand" href="/seo-llmo/">GPT広告専門店<span>.</span></a><p>運営：株式会社Ikigai<br>本サービスはOpenAIの公式・公認・提携サービスではありません。</p><div class="footer-links"><a href="/seo-llmo/articles/">記事一覧</a><a href="/seo-llmo/">サービス・料金</a><a href="https://ikigaiinc.com/privacypolicy">プライバシーポリシー</a><a href="https://ikigaiinc.com">会社情報</a></div><small>© 2026 株式会社Ikigai. ChatGPT・OpenAIは各権利者の商標です。</small></div></footer></body></html>

@@ -1,0 +1,123 @@
+<!doctype html><html lang="ja"><head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W62G2NT3');</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChatGPT広告のROASを検算する｜注文金額・通貨・返品の照合｜GPT広告専門店</title><meta name="description" content="ChatGPT広告のOrder Created ROASを広告費と注文売上から検算し、EC側の返品反映後売上と照合する手順を紹介します。注文全体の金額と商品単価の違い、通貨と金額単位、接触日と注文日のそろえ方、同じ注文の重複を確認し、返品を含む社内集計まで記入例で追います。"><link rel="canonical" href="https://ads.ikigaiinc.com/articles/chatgpt-ads-roas-reconciliation/"><meta property="og:locale" content="ja_JP"><meta property="og:type" content="article"><meta property="og:site_name" content="GPT広告専門店"><meta property="og:title" content="ChatGPT広告のROASを検算する｜注文金額・通貨・返品の照合"><meta property="og:description" content="ChatGPT広告のOrder Created ROASを広告費と注文売上から検算し、EC側の返品反映後売上と照合する手順を紹介します。注文全体の金額と商品単価の違い、通貨と金額単位、接触日と注文日のそろえ方、同じ注文の重複を確認し、返品を含む社内集計まで記入例で追います。"><meta property="og:url" content="https://ads.ikigaiinc.com/articles/chatgpt-ads-roas-reconciliation/"><meta property="og:image" content="https://ads.ikigaiinc.com/articles/assets/chatgpt-ads-roas-reconciliation.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="760"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#10131A"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/articles/assets/style.css"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="manifest" href="/site.webmanifest">
+<style>.prose td code,.prose th code{white-space:nowrap}.prose ul.checklist{list-style:none}.prose ul.checklist li{position:relative;padding-left:28px}.prose ul.checklist li::before{content:"";position:absolute;left:0;top:.6em;width:14px;height:14px;border:2px solid var(--ink);border-radius:3px}.prose pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.9;margin:24px 0}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "ChatGPT広告のROASを検算する｜注文金額・通貨・返品の照合", "description": "ChatGPT広告のOrder Created ROASを広告費と注文売上から検算し、EC側の返品反映後売上と照合する手順を紹介します。注文全体の金額と商品単価の違い、通貨と金額単位、接触日と注文日のそろえ方、同じ注文の重複を確認し、返品を含む社内集計まで記入例で追います。", "mainEntityOfPage": "https://ads.ikigaiinc.com/articles/chatgpt-ads-roas-reconciliation/", "url": "https://ads.ikigaiinc.com/articles/chatgpt-ads-roas-reconciliation/", "datePublished": "2026-12-07T00:00:00+09:00", "dateModified": "2026-12-07T00:00:00+09:00", "inLanguage": "ja", "author": {"@type": "Organization", "name": "GPT広告専門店", "url": "https://ads.ikigaiinc.com/"}, "publisher": {"@type": "Organization", "name": "株式会社Ikigai", "url": "https://ikigaiinc.com"}, "image": "https://ads.ikigaiinc.com/articles/assets/chatgpt-ads-roas-reconciliation.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ads.ikigaiinc.com/"}, {"@type": "ListItem", "position": 2, "name": "記事一覧", "item": "https://ads.ikigaiinc.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "ChatGPT広告のROASを検算する｜注文金額・通貨・返品の照合", "item": "https://ads.ikigaiinc.com/articles/chatgpt-ads-roas-reconciliation/"}]}]}</script></head><body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W62G2NT3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><a class="skip" href="#main">本文へ移動</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/">GPT広告専門店<span>.</span><small>by 株式会社Ikigai</small></a><nav aria-label="メインナビゲーション"><a href="/articles/">記事一覧</a><a class="button small" href="/#cta">相談する <span aria-hidden="true">↗</span></a></nav></div></header><main id="main"><div class="wrap"><nav class="breadcrumbs" aria-label="パンくず"><a href="/">ホーム</a><span>/</span><a href="/articles/">記事一覧</a><span>/</span><span>売上計測</span></nav><header class="article-heading"><p class="eyebrow">CHATGPT ADS GUIDE <span>売上計測</span></p><h1>ChatGPT広告のROASを検算する｜注文金額・通貨・返品の照合</h1><div class="byline"><span>企画・編集：GPT広告専門店（株式会社Ikigai）</span><time datetime="2026-12-07">公開：2026年12月7日／情報確認：2026年12月7日</time></div><p class="lead">ChatGPT広告のOrder Created ROASを広告費と注文売上から検算し、EC側の返品反映後売上と照合する手順を紹介します。</p><p class="case-note">計測仕様はOpenAIの公式資料を参照しています。公開事例の数値には出典を付け、検算に使う注文・費用は仮定で示します。社内集計、照合票、判断の順番は株式会社Ikigaiの提案です。</p></header><div class="reading-layout"><aside class="toc"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">この記事の結論</a></li><li><a href="#s2">まず広告のROASが数える注文の範囲を確認する</a></li><li><a href="#s3">公開事例で、ROASの分子や帰属の条件を読み取る</a></li><li><a href="#s4">注文金額は「いくらを送るか」と「いくらが残るか」を分ける</a></li><li><a href="#s5">通貨・金額単位・送信回数を一件ずつ点検する</a></li><li><a href="#s6">広告への帰属と、注文や返品が起きた日付を照合する</a></li><li><a href="#s7">照合表で返品後の売上を計算する</a></li><li><a href="#s9">月次の検算で担当者に渡す記入欄</a></li><li><a href="#s10">よくある質問</a></li><li><a href="#s11">まとめ</a></li><li><a href="#s12">出典</a></li><li><a href="#s13">変更履歴</a></li></ol></details><a class="toc-back" href="/articles/">← すべての記事を見る</a></aside><article class="prose" aria-label="記事本文"><h2 id="s1">この記事の結論</h2>
+<ol>
+<li>Ads ManagerのOrder Created SalesとOrder Created ROASは、広告に帰属した注文作成イベント（order_created）を対象にします。広告費に対する売上の倍率であるROASを検算するときは、集計範囲と通貨をそろえます。</li>
+<li>ECの注文金額との差は、注文作成時に送った金額、通貨と金額単位、ブラウザーとサーバーの二重送信、日付・帰属条件の順に確認します。</li>
+<li>返品・取消後の売上は、対象の注文を確かめられる範囲でEC側から集計します。媒体のROASと、返品反映後売上を同じ広告費で割った社内指標を別々に報告します。</li>
+</ol>
+<p>ChatGPT広告で購入を計測するEC担当者や、月次レポートを経理・事業側と照合する広告担当者向けです。金額や通貨を一件ずつ点検し、集計差の理由を表に残せるようにします。</p>
+<h2 id="s2">まず広告のROASが数える注文の範囲を確認する</h2>
+<p>Ads ManagerのOrder Created Salesは広告に帰属したorder_createdの売上を集計します。Order Created ROASもこのイベントを使い、ほかの標準イベントやカスタムイベントはこの二つの列に入りません。注文作成の金額を広告費で割って検算するときは、同じキャンペーン、同じ期間、同じ通貨の数値を使います。広告費が0の場合には割り算によるROASを求められません。 <a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI「Measure Results」</a> <a href="https://developers.openai.com/ads/reporting">OpenAI Developers「Reporting」</a></p>
+<p>たとえば、購入1件30,000円と資料請求2件が同じレポートに出ていても、資料請求の目安額をOrder Created Salesへ上乗せしません。また、CPAを求める場合の分母は対象の成果件数で、ROASの分子は注文売上です。注文売上がいくら増えても、どの程度利益が残るかは、原価、手数料や返品などを含めて事業側で確かめます。</p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">何を確かめるか</th><th scope="col">使う値</th><th scope="col">その値で答えられること</th></tr>
+<tr><td>媒体ROAS</td><td><span style="white-space:nowrap">Order</span> <span style="white-space:nowrap">Created</span> <span style="white-space:nowrap">Sales</span>÷同一範囲の<span style="white-space:nowrap">Spend</span></td><td>帰属した注文売上が広告費の何倍か</td></tr>
+<tr><td>事業側の返品反映後売上比</td><td>比較対象とした注文の返品反映後売上÷同じ<span style="white-space:nowrap">Spend</span></td><td>対象注文から返品や取消を引いた後の売上が広告費の何倍か</td></tr>
+<tr><td>購入1件あたりの費用</td><td><span style="white-space:nowrap">Spend</span>÷同じ条件の購入帰属件数</td><td>注文1件の獲得に使った費用の平均</td></tr>
+<tr><td>継続購入後に残る金額</td><td>同じ顧客集団の期間内売上と変動費</td><td>初回購入後も追ったとき、継続でどの程度回収できるか</td></tr>
+</table></div>
+<p>複数キャンペーンをまとめるときは、同じ通貨・同じ期間で売上と費用をそれぞれ合計してから割ります。費用の違うキャンペーンのROASを単純平均すると、全体に使った費用を反映しません。</p>
+<h2 id="s3">公開事例で、ROASの分子や帰属の条件を読み取る</h2>
+<p>倍率が公表されていても、売上と広告費を実額で確認できるとは限りません。事例を比較するときは、対象キャンペーン、期間、購入イベント、クリックや表示の帰属、あとから金額を変更する返品の扱いを確認します。倍率が示されていて条件の一部が開示されていない例と、イベントや帰属が脚注で示された例を読み比べます。</p>
+<p>PCパーツ・家電EC事業者Mでは、OpenAIが、28日間のキャンペーン横断で3倍、自社セールに合わせた2週間の専用キャンペーンで7倍のROASを公表しています。通常期に使う商品フィード広告と、セールに向けた標準CPCキャンペーンを組み合わせた運用です。3倍は指定期間の複数キャンペーン、7倍はセール専用キャンペーンの値として記録します。公表ページでは、分子の売上実額、広告費、クリック・表示の帰属条件、税・送料・返品をどう扱ったかは確認できません。 <a href="https://openai.com/ads/customers/newegg/">OpenAI「PCパーツ・家電EC事業者Mの公開事例」</a></p>
+<p>耳栓ブランドAVでは、5件の商品フィードキャンペーンのROASが5.1倍、同じ5件のクリック後コンバージョン率が3.7%、EUのコンサート・音楽向けの非フィードキャンペーンのROASが1.8倍と公表されています。脚注によると、2026年8月18日〜9月8日のAds Managerデータで、売上評価の対象となるイベントはorder_created、帰属はクリック後で表示経由を除きます。商品フィードの各キャンペーンは8月26日〜9月8日の間に開始し、非フィードのキャンペーンは8月27日開始です。同じ資料にある値でも、配信日数や対象市場が同一の対照試験とは読み取れません。 <a href="https://openai.com/ads/customers/loop/">OpenAI「耳栓ブランドAVの公開事例」</a></p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">検算に必要な欄</th><th scope="col">PCパーツ・家電EC事業者M</th><th scope="col">耳栓ブランドAV</th></tr>
+<tr><td>対象の範囲</td><td>28日間の複数キャンペーンと、2週間のセール専用</td><td>商品フィード5件と、EUの特定用途の非フィード1件</td></tr>
+<tr><td>分子で分かること</td><td>ROASの倍率を公表。元の売上額と注文イベントの条件は未開示</td><td><span style="white-space:nowrap">order</span>_<span style="white-space:nowrap">created</span>のクリック後帰属。売上額の内訳は未開示</td></tr>
+<tr><td>帰属の条件</td><td>クリック・表示の区別と日数は未開示</td><td>表示経由を除く。クリック後何日かは脚注で確認できない</td></tr>
+<tr><td>事業側の照合に足す欄</td><td>キャンペーン範囲ごとの<span style="white-space:nowrap">Spend</span>と送信売上、注文日</td><td>税・送料・値引き・返品の反映と、キャンペーン別開始日</td></tr>
+</table></div>
+<p>28日間の集計からセール専用キャンペーンを除いた倍率を求めるには、まずセール分が全体に含まれるかを確かめます。含まれる場合は、全体とセール分の売上・広告費の実額を使い、残りの売上を残りの広告費で割ります。自社のセールを検算するときは「全期間」「セール専用のキャンペーン」「それ以外」の範囲を先に決め、重複しない条件で集計します。</p>
+<p>耳栓ブランドAVのように「イベント名」と「表示経由を含むか」が分かれば、自社で比較する集計条件のうち、二つを確認できます。比較のためにAds Managerで表示経由を除いた集計を使う場合は、その設定と対象列を控えます。それとは別に、元の注文金額と返品後の残高を確認します。掲載された5.1倍を、返品反映後の売上や新規顧客の継続採算として扱うための情報は公開されていません。 <a href="https://openai.com/ads/customers/loop/">OpenAI「耳栓ブランドAVの公開事例」</a> <a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI「Measure Results」</a></p>
+<p>社内の照合票には、倍率を入れる欄の横に「広告費」「帰属した注文売上」「帰属の期間」「税・送料と返品の扱い」を置きます。公開事例を引く場合は、元の金額がない欄に「原典に記載なし」と書きます。自社の実績で差を説明するには、この後の注文単位の確認が必要です。</p>
+<h2 id="s4">注文金額は「いくらを送るか」と「いくらが残るか」を分ける</h2>
+<p>まず、事業側が照合に使う売上の定義を決めます。税込か税抜か、送料・決済手数料を含むか、値引きをどこで引くかを書きます。OpenAIも金額差を調べる際に、税、送料、値引き、手数料と、ブラウザー・サーバーが送る値の一致を確認するよう案内しています。 <a href="https://help.openai.com/en/articles/20001604-troubleshooting-conversion-tracking-for-chatgpt-ads">OpenAI「Troubleshooting conversion tracking for ChatGPT Ads」</a></p>
+<p>次の仮例では、注文の報告対象を「値引き後の商品代金、税・送料を除く」と決めたとします。商品単価6,000円を2点、注文値引き1,000円、送料500円なら、対象とする注文金額は6,000円×2−1,000円＝11,000円です。送料を売上に含む事業レポートの金額は、税を除いた場合でも11,500円になります。差の500円は計測漏れを示す差ではなく、この定義の違いによって生じます。</p>
+<p>送った後で一部の返品が決まる場合、EC側の売上は締め日時点で更新されます。注文作成時点のペイロード、受注金額、返品・取消額、金額確定日をそれぞれ記録すると、配信期間中の注文の比較と、後から金額が動いた理由の説明ができます。払い戻しや取消の金額の扱いは、自社の注文台帳の売上定義と揃えます。</p>
+<h2 id="s5">通貨・金額単位・送信回数を一件ずつ点検する</h2>
+<p>Conversions APIではイベントのamountは通貨の標準的な最小単位による整数です。amountを送るときはcurrencyにISO 4217の通貨コードが必要です。公式の例では42.00米ドルをamount 4200、currency USDとして扱います。全通貨に同じ倍率を掛ける処理を前提にせず、通貨別の単位を実装側で確認します。 <a href="https://developers.openai.com/ads/conversions-api">OpenAI Developers「Conversions API」</a></p>
+<p>イベント全体のamountは注文全体の値、contents[].amountは商品1点の単価です。点数はcontents[].quantityに分けます。商品明細に単価と数量がある場合も、注文全体の値を確認します。点数が多い注文や注文全体の値引きがある注文を一件選ぶと、商品単価の誤送信や税・値引きの計算順を切り分けやすくなります。 <a href="https://developers.openai.com/ads/conversions-api">OpenAI Developers「Conversions API」</a></p>
+<p>ブラウザーのPixelとサーバーのConversions APIから同じ注文を送る場合は、同じPixel ID、イベント名、イベント識別子を使います。識別子の項目名はPixelではevent_id、CAPIではidです。OpenAIは、重複排除キーが同じとき最初に受信したイベントを使用すると説明しています。誤った金額を後から同じIDで再送して差し替えられるとは考えず、設定や訂正の扱いを確認します。 <a href="https://help.openai.com/en/articles/20001604-troubleshooting-conversion-tracking-for-chatgpt-ads">OpenAI「Troubleshooting conversion tracking for ChatGPT Ads」</a> <a href="https://developers.openai.com/ads/conversions-api">OpenAI Developers「Conversions API」</a></p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">差の現れ方</th><th scope="col">最初に開く記録</th><th scope="col">確認する内容</th></tr>
+<tr><td>注文件数は近いが、売上が大きな倍率でずれる</td><td>元の注文と送信時点の<span style="white-space:nowrap">amount</span>・<span style="white-space:nowrap">currency</span></td><td>通貨の最小単位、桁、通貨コードが合っているか</td></tr>
+<tr><td>複数点や値引きのある注文だけずれる</td><td>商品明細、イベント全体の金額、数量</td><td>1点の金額を注文全体の値として送っていないか</td></tr>
+<tr><td>同じ注文の受信が複数ある</td><td><span style="white-space:nowrap">Pixel</span>、CAPI、連携アプリの各記録</td><td>同じ識別子で送ったか、別のタグからも送っていないか</td></tr>
+<tr><td>特定の注文だけ金額が欠ける</td><td>該当イベントと受信時刻</td><td>金額の有無、通貨の有無、反映途中かどうか</td></tr>
+<tr><td>返品のある注文だけ締め後にずれる</td><td>EC側の受注・返品・取消の記録</td><td>金額確定日、値引きと返金の反映方法</td></tr>
+</table></div>
+<p>注文金額の通貨と、レポートに表示された売上・広告費の通貨はそれぞれ控えます。一般のInsightsで返る帰属売上と広告費は広告アカウントの通貨で表されます。APIで照合する場合は、出力の売上通貨やアカウントの通貨も一緒に保存します。社内の注文が異なる通貨の場合は換算元、換算先、適用したレートと日付を記録できる方法を決め、まずそれぞれの通貨の値を確認します。 <a href="https://developers.openai.com/ads/api-reference/insights">OpenAI Developers「Insights queries」</a> <a href="https://developers.openai.com/ads/reporting">OpenAI Developers「Reporting」</a></p>
+<figure><a aria-label="図を拡大する" href="/articles/assets/chatgpt-ads-roas-reconciliation.png"><img alt="広告で報告する注文売上と、返品反映後の売上を照合する順番。OpenAIの資料を参照し、株式会社Ikigaiで整理。" height="760" loading="lazy" src="/articles/assets/chatgpt-ads-roas-reconciliation.svg" width="1200"></a><figcaption>広告で報告する注文売上と、返品反映後の売上を照合する順番。OpenAIの資料を参照し、株式会社Ikigaiで整理。</figcaption></figure>
+<h2 id="s6">広告への帰属と、注文や返品が起きた日付を照合する</h2>
+<p>月曜に広告をクリックし、水曜に注文、翌週に一部返品があった場合、三つの日付が存在します。Ads ManagerのConversions列は初期状態で広告への接触時点を基準とし、Conversions (by conv. time)は成果の発生時点を基準にします。注文売上を比べるときは、表示列・データ取得方法の集計条件を控え、日付基準の分からない列に件数の別列の基準を流用しないようにします。 <a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI「Measure Results」</a> <a href="https://help.openai.com/en/articles/20001632-why-conversion-totals-differ-between-platforms">OpenAI「Why conversion totals differ between platforms」</a></p>
+<p>Ads ManagerのMeasure Resultsによると、Conversions列は表示経由の報告期間が1 Dayなら、クリック経由と条件を満たした表示経由を含み、0 Dayならクリック経由のみです。Measurement PixelとConversions APIの開発者向け資料には、この列をクリック経由のみとする説明が残っています。本稿のAds Managerの列の読み方はMeasure Resultsを適用します。注文売上についても、使った列、期間、帰属条件を控えたうえで、売上の定義を揃えます。 <a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI「Measure Results」</a> <a href="https://developers.openai.com/ads/measurement-pixel">OpenAI Developers「Measurement Pixel」</a> <a href="https://developers.openai.com/ads/conversions-api">OpenAI Developers「Conversions API」</a></p>
+<p>レポートの日付の境界やタイムゾーンが違うと、水曜の注文が別日に計上されることがあります。OpenAIは、帰属した成果の反映に24〜48時間の余裕を見込むよう案内しています。接触日を使う集計では、帰属期間内に後から成果が発生すると、過去の日付に集計され得ます。照合票には、対象の集計期間、返品を反映する締め日時、広告データの取得日時を分けて記録します。 <a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI「Measure Results」</a> <a href="https://help.openai.com/en/articles/20001632-why-conversion-totals-differ-between-platforms">OpenAI「Why conversion totals differ between platforms」</a></p>
+<p>EC側の全注文には、ほかの経路と、経路を確認できない注文も混じります。広告の集計値とEC注文を照合する際、金額と日付が同じだけで同一の注文と判定すると、同価格で売れた別注文が混ざります。社内で同じ注文だと確認できる記録がある範囲を比較し、注文との対応が取れない広告集計は集計単位で差の内容を整理します。</p>
+<h2 id="s7">照合表で返品後の売上を計算する</h2>
+<p>次は架空のECで、比較する期間の広告費が12,000円、広告レポートのOrder Created Salesが42,000円の例です。金額は円で、比較には事前に定義した値引き後の商品代金を使います。この例では、ECと自社の計測記録から3件を比較対象にできたと仮定します。広告レポートは集計値として扱い、注文単位の確認は自社の記録で行います。</p>
+<div aria-label="表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col">EC注文</th><th scope="col">注文作成時の対象額</th><th scope="col">締め日時点の返品・取消額</th><th scope="col">返品反映後</th><th scope="col">広告との比較</th></tr>
+<tr><td>注文A</td><td>18,000円</td><td>3,000円</td><td>15,000円</td><td>比較対象。一部返品を確認</td></tr>
+<tr><td>注文B</td><td>14,000円</td><td>0円</td><td>14,000円</td><td>比較対象。返品なし</td></tr>
+<tr><td>注文C</td><td>10,000円</td><td>10,000円</td><td>0円</td><td>比較対象。全額取消を確認</td></tr>
+<tr><td>注文D</td><td>8,000円</td><td>0円</td><td>8,000円</td><td>経路が未確認</td></tr>
+<tr><td>比較対象の合計</td><td>42,000円</td><td>13,000円</td><td>29,000円</td><td>A・B・Cのみ</td></tr>
+<tr><td>EC全体の合計</td><td>50,000円</td><td>13,000円</td><td>37,000円</td><td>A〜D。経路未確認を含む</td></tr>
+</table></div>
+<p>広告側の検算は42,000円÷12,000円＝3.50倍です。ECの比較対象については、返品反映後に29,000円が残り、同じ広告費で割ると約2.42倍です。売上の差13,000円は、この例では一部返品3,000円と全額取消10,000円で説明できます。配信結果の評価には、両方の倍率、対象注文の範囲、締め日を残します。</p>
+<p>経路未確認の注文DはEC全体の売上に含め、広告の比較に使った3件には足しません。実データで対象注文の特定ができないときは、広告管理画面の倍率とEC全体の返品後売上を並べ、広告別の返品反映後売上比は算出保留にします。</p>
+<h3 id="s8">返品日で集計する表がある場合</h3>
+<p>同じ週に注文した顧客の売上を見る場合は、その週に作られた対象注文について、定めた締め日までの返金を集計します。たとえば翌週に確定した注文Cの取消も、締め日までに確認できれば、その注文の売上へ反映します。</p>
+<p>会計や資金繰りで返金が動いた週を確認する場合は、返品・取消を処理した日を軸にすることがあります。広告効果の比較に持ち込むと、前の週の注文に対する返金が混ざるため、施策の検算では元の注文に戻って比較します。返金日と元の注文日を別欄にすると、両方の目的で同じ記録を使えます。</p>
+<h2 id="s9">月次の検算で担当者に渡す記入欄</h2>
+<p>毎月同じ条件で作る照合票を用意し、広告費と売上の範囲、差の判明状況を一つずつ埋めます。原因がまだ分からない差は、処理費用や注文件数で埋めず、確認先を付けて残します。</p>
+<ul class="checklist">
+<li>対象の期間、タイムゾーン、アカウント、キャンペーン、取得日時を書く。記入例「週次抽出。接触日の基準と注文日の基準をそれぞれ記録」。</li>
+<li>広告側の列名、通貨、帰属設定を書く。記入例「Order Created Sales 42,000円／Spend 12,000円／両方とも円／当日の広告設定を保存」。</li>
+<li>EC側の売上の構成を書く。記入例「値引き後の税抜商品代金、送料を除く。注文作成時のイベント金額と比較」。</li>
+<li>返品・取消の締めをそろえる。記入例「元の注文A・Cに確定した13,000円を締め日時点で反映」。</li>
+<li>対応づけられる範囲と未確認の件数を書く。記入例「比較対象3件、経路未確認1件。EC全体の金額も別欄」。</li>
+<li>倍率を再計算し、差の理由と担当を記録する。記入例「広告3.50倍、社内2.42倍。広告担当が集計条件、EC担当が返品額を確認」。</li>
+</ul>
+<p>結果を送る前に、注文全体と商品単価の取り違え、返品・取消の二重控除、分母のない倍率を見直します。自社側の売上定義を変更した場合は、次の比較期間の表にも変更日を記載します。</p>
+<h2 id="s10">よくある質問</h2>
+<p><strong>Q1. order_createdの件数があるのにROASが空欄なら、計測は壊れていますか？</strong></p>
+<p>金額・通貨の受信、同じ期間のSpend、集計の反映状況を確認します。APIのReportingでは、注文金額が欠けているときや広告費が0のときにROASが取得できない場合を説明しています。空欄を0倍に変換すると原因の違いが見えなくなります。 <a href="https://developers.openai.com/ads/reporting">OpenAI Developers「Reporting」</a></p>
+<p><strong>Q2. 注文の一部を返したとき、返品率を一律に掛けてもよいですか？</strong></p>
+<p>仮の利益計画で使う場合は推定と明記できます。実績照合では、金額が違う注文を同じ割合で扱うと、返品後売上が実績とずれます。元の注文に対応する実額を確認します。</p>
+<p><strong>Q3. 金額を誤って送ったので、同じIDで正しい金額を送り直せば更新されますか？</strong></p>
+<p>OpenAIの重複排除は同じキーで最初に受信したイベントを使います。社内に訂正前後の金額を記録し、誤送信を起こした処理を見直します。媒体側の補正が必要な場合は、イベントの識別子と発生日時など調査に必要な情報を整理し、公式の案内で対応を確かめます。 <a href="https://developers.openai.com/ads/conversions-api">OpenAI Developers「Conversions API」</a></p>
+<p><strong>Q4. 広告レポートの売上と同じ金額の注文をEC側で見つけました。照合済みにできますか？</strong></p>
+<p>同価格の商品が複数売れるため、金額の一致は調査の手掛かりです。照合済みとする条件は、注文とイベントを確認できる自社の記録、対象期間、集計条件が揃っていることです。</p>
+<p><strong>Q5. 注文値が不明なとき、商品明細から足し戻して報告してもよいですか？</strong></p>
+<p>明細合計は内部調査に使えます。広告側の注文額として扱う前に、注文全体に掛かった値引きや送料・税、実際のペイロードを確認します。再現できない場合は、事業側の見積と広告の観測値を別欄に残します。</p>
+<h2 id="s11">まとめ</h2>
+<p>ChatGPT広告のROASを検算する出発点は、広告に帰属したorder_createdの金額と、同じ集計条件の広告費です。EC側では、通貨と注文金額の定義を確認し、対応を取れた注文の返品・取消を反映します。媒体の倍率、返品後の倍率、差を確認できなかった範囲を並べると、売上の差を具体的に説明できます。</p>
+<p>運用レポートの列、送信している注文金額の定義、返品台帳の項目を整理する際は、<a href="https://ads.ikigaiinc.com/#cta">ChatGPT広告の相談</a>をご利用ください。</p>
+<h2 id="s12">出典</h2>
+<ul>
+<li><a href="https://help.openai.com/en/articles/20001604-troubleshooting-conversion-tracking-for-chatgpt-ads">OpenAI「Troubleshooting conversion tracking for ChatGPT Ads」</a></li>
+<li><a href="https://help.openai.com/en/articles/20001214-measure-results">OpenAI「Measure Results」</a></li>
+<li><a href="https://help.openai.com/en/articles/20001632-why-conversion-totals-differ-between-platforms">OpenAI「Why conversion totals differ between platforms」</a></li>
+<li><a href="https://developers.openai.com/ads/conversions-api">OpenAI Developers「Conversions API」</a></li>
+<li><a href="https://developers.openai.com/ads/measurement-pixel">OpenAI Developers「Measurement Pixel」</a></li>
+<li><a href="https://developers.openai.com/ads/api-reference/insights">OpenAI Developers「Insights queries」</a></li>
+<li><a href="https://developers.openai.com/ads/reporting">OpenAI Developers「Reporting」</a></li>
+<li><a href="https://openai.com/ads/customers/newegg/">OpenAI「Newegg reaches PC builders with product feed ads」</a></li>
+<li><a href="https://openai.com/ads/customers/loop/">OpenAI「Loop Earplugs builds on early success with product-feed ads」</a></li>
+</ul>
+<p>いずれも2026年12月7日に本文を確認しました。</p>
+<h2 id="s13">変更履歴</h2>
+<ul>
+<li>2026年12月7日 初稿。注文売上列、通貨、重複排除、帰属条件と返品後売上の照合を記載。</li>
+<li>2026年12月7日 公開事例を追加し、集計期間・イベント・帰属の開示範囲を比較。</li>
+</ul>
+</article></div><section class="consult"><div><span class="eyebrow">NEXT STEP</span><h2>自社の商材なら、<br>何から試す？</h2></div><div><p>商材・主要な成果・検証予算から、準備することを整理します。<br>広告や計測のどこから手をつけるか、まずはご相談ください。</p><a href="/#cta" class="button">ChatGPT広告の出稿・運用を相談する <span aria-hidden="true">↗</span></a><p class="small-text">GPT広告専門店の20分無料相談</p></div></section><section class="related"><div class="section-top"><p class="eyebrow">RELATED ARTICLES</p><h2>次に読む記事</h2></div><div class="cards two"><a class="article-card" href="/articles/chatgpt-ads-ga4-conversion-reconciliation/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/articles/assets/chatgpt-ads-ga4-conversion-reconciliation.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>ChatGPT広告とGA4でCV数が違うとき｜発生日・接触日を突合する</h3><p>ChatGPT広告とGA4でコンバージョン数が違うときに、数えている行動、発生日と広告への接触日、クリック・表示の帰属範囲、取得時刻を順に照合します。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+<a class="article-card" href="/articles/chatgpt-ads-ec-case/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/articles/assets/ec-structure.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>ChatGPT広告のEC事例｜商品フィードとセール施策から学ぶ設計</h3><p>ChatGPT広告で公開されているEC事例のなかで、売上に対する成果まで公表されている数少ない例が、海外のPCパーツ・家電EC事業者のものです。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+<a class="article-card" href="/articles/chatgpt-ads-subscription-ecommerce/"><div class="card-visual"><img src="https://ads.ikigaiinc.com/articles/assets/chatgpt-ads-subscription-ecommerce.png" width="1200" height="760" loading="lazy" alt=""></div><div class="card-content"><span class="card-label"></span><h3>ChatGPT広告で定期購入を獲得する｜初回購入と継続後の採算</h3><p>定期購入のECでChatGPT広告を試すとき、初回購入の獲得単価と、継続注文を含めた採算を分けて判断する方法です。</p><span class="card-bottom"> <span>記事を読む ↗</span></span></div></a>
+</div></section></div></main><footer class="site-footer"><div class="wrap"><a class="brand" href="/">GPT広告専門店<span>.</span></a><p>運営：株式会社Ikigai<br>本サービスはOpenAIの公式・公認・提携サービスではありません。</p><div class="footer-links"><a href="/articles/">記事一覧</a><a href="/">サービス・料金</a><a href="https://ikigaiinc.com/privacypolicy">プライバシーポリシー</a><a href="https://ikigaiinc.com">会社情報</a></div><small>© 2026 株式会社Ikigai. ChatGPT・OpenAIは各権利者の商標です。</small></div></footer></body></html>
