@@ -364,6 +364,7 @@ ul{margin:0;padding:0;list-style:none;}
 .base-list li{position:relative;padding-left:28px;font-size:16px;color:var(--tx-sub);line-height:1.75;margin-bottom:4px;}
 .base-list li::before{content:"✓";position:absolute;left:2px;top:0;color:var(--ok);font-weight:800;}
 .base-amt{text-align:right;}
+.base-amt .pc-amt{justify-content:flex-end;margin-top:0;}
 .base-amt .pc-num{font-size:40px;}
 .base-amt small{display:block;margin-top:10px;font-size:14.5px;color:var(--tx-sub);line-height:1.7;}
 .base-to{margin:30px 0 0;text-align:center;font-size:17px;font-weight:700;}
@@ -552,6 +553,7 @@ ul{margin:0;padding:0;list-style:none;}
   .cond-grid,.incl-grid,.opt-list{grid-template-columns:1fr;}
   .base{grid-template-columns:1fr;padding:28px 22px;}
   .base-amt{text-align:left;}
+  .base-amt .pc-amt{justify-content:flex-start;}
   .ft-top{grid-template-columns:1fr;gap:32px;}
   .prof-body li{grid-template-columns:1fr;gap:4px;}
   .card,.pc,.incl,.cond,.fit-box{padding:26px 22px;}
@@ -928,7 +930,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </ul>
       </div>
       <div class="base-amt">
-        <div class="pc-amt" style="justify-content:flex-end;margin-top:0;"><span class="pc-unit">月額&nbsp;</span><span class="pc-num">250,000</span><span class="pc-unit">円</span></div>
+        <div class="pc-amt"><span class="pc-unit">月額&nbsp;</span><span class="pc-num">250,000</span><span class="pc-unit">円</span></div>
         <small>基本価格（税別）・別に広告費（実費）</small>
       </div>
     </div>
@@ -954,7 +956,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="pc">
         <div class="pc-name">30日トライアル</div>
-        <p class="pc-desc">1商材・1キャンペーンを30日間検証する標準プランです。事例化の条件はありません。</p>
+        <p class="pc-desc">1商材・1キャンペーンを30日間検証するプランです。事例化の条件はありません。</p>
         <div class="pc-amt">
           <span class="pc-num">150,000</span><span class="pc-unit">円</span>
         </div>
