@@ -358,6 +358,16 @@ ul{margin:0;padding:0;list-style:none;}
 .opt-list li{display:flex;justify-content:space-between;gap:16px;font-size:15.5px;padding:9px 0;border-bottom:1px dashed var(--line);color:var(--tx-sub);}
 .opt-list li b{font-weight:700;color:var(--tx);white-space:nowrap;}
 
+.base{margin-top:48px;display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:center;background:var(--bg-alt);border:1px solid var(--line);border-radius:var(--r-lg);padding:34px 36px;}
+.base-tag{display:inline-block;font-size:13px;font-weight:800;color:var(--tx-sub);background:#fff;border:1px solid var(--line);border-radius:7px;padding:5px 12px;margin-bottom:12px;}
+.base-name{font-size:19px;font-weight:800;margin-bottom:12px;}
+.base-list li{position:relative;padding-left:28px;font-size:16px;color:var(--tx-sub);line-height:1.75;margin-bottom:4px;}
+.base-list li::before{content:"✓";position:absolute;left:2px;top:0;color:var(--ok);font-weight:800;}
+.base-amt{text-align:right;}
+.base-amt .pc-num{font-size:40px;}
+.base-amt small{display:block;margin-top:10px;font-size:14.5px;color:var(--tx-sub);line-height:1.7;}
+.base-to{margin:30px 0 0;text-align:center;font-size:17px;font-weight:700;}
+.base-to b{color:var(--acc);}
 .guard{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .guard-i{background:var(--acc-soft);border-radius:14px;padding:22px 24px;}
 .guard-i b{display:block;font-size:16.5px;margin-bottom:7px;letter-spacing:-.01em;}
@@ -540,6 +550,8 @@ ul{margin:0;padding:0;list-style:none;}
   .strip-i:nth-child(2n){border-right:none;}
   .grid-2,.grid-3,.pain-grid,.price,.deliv,.guard,.tl{grid-template-columns:1fr;}
   .cond-grid,.incl-grid,.opt-list{grid-template-columns:1fr;}
+  .base{grid-template-columns:1fr;padding:28px 22px;}
+  .base-amt{text-align:left;}
   .ft-top{grid-template-columns:1fr;gap:32px;}
   .prof-body li{grid-template-columns:1fr;gap:4px;}
   .card,.pc,.incl,.cond,.fit-box{padding:26px 22px;}
@@ -905,7 +917,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="lead">表示価格は税別です。広告費はお客様の負担となります。</p>
     </div>
 
-    <div class="price rv" style="margin-top:56px;">
+    <div class="base rv">
+      <div>
+        <span class="base-tag">通常の支援費用</span>
+        <div class="base-name">基本プラン（継続運用）</div>
+        <ul class="base-list">
+          <li>最大5キャンペーンまで運用</li>
+          <li>競合の広告・訴求のリサーチ</li>
+          <li>数値の分析と改善の提案</li>
+        </ul>
+      </div>
+      <div class="base-amt">
+        <div class="pc-amt" style="justify-content:flex-end;margin-top:0;"><span class="pc-unit">月額&nbsp;</span><span class="pc-num">250,000</span><span class="pc-unit">円</span></div>
+        <small>基本価格（税別）・別に広告費（実費）</small>
+      </div>
+    </div>
+    <p class="base-to rv">初めての方は、範囲を1商材・1キャンペーンに絞った<b>30日トライアル（15万円）</b>から始められます。</p>
+
+    <div class="price rv" style="margin-top:44px;">
       <div class="pc hi">
         <span class="pc-rib">初期3社限定</span>
         <div class="pc-name">共同検証パートナー</div>
@@ -924,15 +953,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <div class="pc">
-        <div class="pc-name">30日トライアル（通常）</div>
+        <div class="pc-name">30日トライアル</div>
         <p class="pc-desc">1商材・1キャンペーンを30日間検証する標準プランです。事例化の条件はありません。</p>
         <div class="pc-amt">
           <span class="pc-num">150,000</span><span class="pc-unit">円</span>
         </div>
         <div class="pc-plus">＋ 広告費 <b>100,000円〜</b>（実費・お客様負担）</div>
         <div class="pc-meta">
+          <span class="chip">初回1か月限定</span>
           <span class="chip">初期費用なし</span>
-          <span class="chip">30日で終了</span>
           <span class="chip">自動更新なし</span>
         </div>
         <a href="#cta" class="btn btn-ghost">内容を相談する</a>
@@ -970,7 +999,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="guard rv">
       <div class="guard-i">
         <b>長期契約を押しつけません</b>
-        <span>30日で自動終了します。継続する場合のみ、別途あらためて合意します。</span>
+        <span>30日で自動終了します。継続する場合のみ、基本プラン（月額25万円）を別途あらためて合意します。</span>
       </div>
       <div class="guard-i">
         <b>効果が弱くても資産は残ります</b>
@@ -1116,7 +1145,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </details>
       <details>
         <summary>ChatGPT広告を代理店に頼むと、費用はいくらですか。</summary>
-        <div class="faq-a">当社の30日トライアルは、支援費150,000円（税別）です。初期3社限定の共同検証パートナー枠は120,000円です。別に広告費10万円〜（実費・お客様負担）がかかります。初期費用はなく、30日で終了し、自動更新はしません。</div>
+        <div class="faq-a">当社の30日トライアルは、支援費150,000円（税別）です。初期3社限定の共同検証パートナー枠は120,000円です。別に広告費10万円〜（実費・お客様負担）がかかります。初期費用はなく、30日で終了し、自動更新はしません。トライアル後に継続する場合の通常の支援費用は、基本価格で月額250,000円（税別）です。最大5キャンペーンの運用、競合リサーチ、分析と改善の提案までを含みます。</div>
       </details>
       <details>
         <summary>自社の業種でも出稿できますか。</summary>
