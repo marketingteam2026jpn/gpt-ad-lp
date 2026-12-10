@@ -120,7 +120,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </table></div>
 <p><a href="https://help.openai.com/en/articles/20001214-measure-results">出典：Measure Results</a></p>
 <p>ビュースルーを1日にすると、Conversions合計にクリックスルーとビュースルーが合算されます。0日にするとクリックスルーのみです。<strong>同じ配信でも設定によって合計値が変わる</strong>ため、社内で数字を共有する前に窓を揃えておきます。</p>
-<p>開発者向けのAdvertiser APIも、2026年9月30日の変更で、成果の合計がクリックスルーとビュースルーの合計になり、窓を選べるようになりました。APIで窓を指定しない場合の既定は、クリックスルー30日・ビュースルー1日です。Ads Managerの画面と、APIを使う外部ツールの数字を比べるときは、窓と集計の時刻の基準（広告に接触した日か、成果が発生した日か）をそろえます。<a href="https://developers.openai.com/ads/api-overview">出典：Advertiser API Overview（変更履歴）</a></p>
+<p>開発者向けのAdvertiser APIも、2026年9月30日の変更で、成果の合計がクリックスルーとビュースルーの合計になり、窓を選べるようになりました。Reportingガイドはクリック30日・ビュー1日を既定と説明します。Account Insightsの参照仕様では、帰属条件をすべて省略した場合はアカウントの既定ポリシーに従います。Ads Managerの画面と、APIを使う外部ツールの数字を比べるときは、窓と集計の時刻の基準（広告に接触した日か、成果が発生した日か）をそろえます。<a href="https://developers.openai.com/ads/api-overview">出典：Advertiser API Overview（変更履歴）</a></p>
 <p>また公式FAQに、広告のクリック数とGoogle Analyticsのセッション数が合わない理由が列挙されています。ページ読み込み、リダイレクト、同意設定、ブラウザのブロック、UTMの扱い、計測窓、タイムゾーンの違いです。<strong>媒体の数字とGA4の数字は一致しない</strong>という前提は、既存媒体と同じです。</p>
 <h2 id="s7"><strong>5. 運用で手を入れられる範囲が狭い</strong></h2>
 <p>作成後に変更できない項目があります。</p>
@@ -166,7 +166,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </td></tr>
 <tr><td><p>商品単位の販売</p>
 </td><td><p>ショッピング広告</p>
-</td><td><p>商品フィードあり。ただし地域指定は国単位</p>
+</td><td><p>商品フィードあり。地域指定の範囲は対象国の作成画面で確認</p>
 </td></tr>
 </table></div>
 <p><strong>併用を前提にする理由</strong>は、現時点でChatGPT広告に業種別の相場が無く、社内で「既存媒体と比べて良い・悪い」を判定できる材料が乏しいためです。既存媒体を動かさずに追加すれば、比較の基準が保たれます。</p>
@@ -196,7 +196,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <li><a href="https://help.openai.com/en/articles/20001215-edit-campaigns">Edit Campaigns</a>（予算タイプの変更）</li>
 <li><a href="https://help.openai.com/en/articles/20001521-write-context-hints-for-chatgpt-ads">Write Context Hints for ChatGPT Ads</a>（ヒントで除外を強制できないこと）</li>
 <li><a href="https://help.openai.com/en/articles/20001214-measure-results">Measure Results</a></li>
-<li><a href="https://help.openai.com/en/articles/20001524-sponsored-agents-in-chatgpt-ads">Sponsored Agents in ChatGPT Ads</a>（限定アルファ）</li>
+<li><a href="https://help.openai.com/en/articles/20001524-sponsored-agents-in-chatgpt-ads">Sponsored Agents in ChatGPT Ads</a>（対象アカウントでの提供）</li>
 <li>Advertiser API（OpenAI開発者向けドキュメント）：<a href="https://developers.openai.com/ads/api-overview">Overview</a>（2026年9月30日の変更履歴）</li>
 <li><a href="https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/">A milestone in expanding access to AI</a>（2026年8月31日）</li>
 <li><a href="https://openai.com/index/reimagining-advertising-with-ai/">Reimagining advertising with AI</a>（2026年9月16日）</li>
@@ -220,7 +220,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </td><td><p>11月版に更新。マルチ画像広告のオープンベータと広告枠の説明、画像の生成中の広告のテスト、クリエイティブ強化の既定の有効化と対象の区分、除外フレーズの基本ガイドへの記載、10月21日の技術ブログ（広告の候補の探し方）を追記・修正。表示対象のプラン、帰属期間、作成後に変更できない項目は変更なしを確認</p>
 </td></tr>
 <tr data-edition="2026-12"><td><p>2026年12月11日</p>
-</td><td><p>12月版に更新。商品フィードで指定できる地域についての資料間の違い、新規アカウントで国外配信が使える条件、Sponsored Agentsの対象と利用資格の確認方法を反映。</p>
+</td><td><p>12月版に更新。商品フィードで指定できる地域についての資料間の違い、新規アカウントで国外配信が使える条件、Sponsored Agentsの対象と利用資格の確認方法を反映。API集計時の帰属条件の資料差も追記。</p>
 </td></tr>
 </table></div>
 <p><strong>次回確認予定：2027年1月上旬。</strong> 除外フレーズの提供状況と手順の公開、画像の生成中の広告のテストの広がり、クリエイティブ強化の対象の区分、成果最適化の表示課金の提供状況を確認します。公式ヘルプは随時更新されるため、月1回の定点確認で見直します。</p>

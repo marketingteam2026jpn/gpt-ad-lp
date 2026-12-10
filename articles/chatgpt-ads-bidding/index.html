@@ -43,7 +43,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </table></div>
 <p>方法の名前はヘルプの英語表記をもとにしています。2026年9月19日時点の当社の画面では、入札戦略の欄に「成果を最大化（自動）」と表示されていました。</p>
 <p>Bid Capは「成果1件の請求額」でも「達成できる獲得単価の保証」でもありません。クリック課金なら有効なクリックに、表示課金なら表示に課金され、実際の単価はオークションで決まります。</p>
-<figure><a aria-label="図を拡大する" href="/articles/assets/bidding.png"><img alt="図1：「成果を最大化」と手動の上限入札・Bid Capの違い。OpenAIの公式ヘルプと開発者向けドキュメント（Bidding &amp; Budgets）をもとに当社作成。" height="760" loading="lazy" src="/articles/assets/bidding.svg" width="1200"/></a><figcaption>図1：「成果を最大化」と手動の上限入札・Bid Capの違い。OpenAIの公式ヘルプと開発者向けドキュメント（Bidding &amp; Budgets）をもとに当社作成。</figcaption></figure>
+<figure><a aria-label="図を拡大する" href="/articles/assets/bidding.png"><img alt="図1：自動入札と目標CPC・目標CPAの違い。OpenAIの公式ヘルプと開発者向けドキュメント（Bidding &amp; Budgets）をもとに当社作成。" height="760" loading="lazy" src="/articles/assets/bidding.svg" width="1200"/></a><figcaption>図1：自動入札と目標CPC・目標CPAの違い。OpenAIの公式ヘルプと開発者向けドキュメント（Bidding &amp; Budgets）をもとに当社作成。</figcaption></figure>
 <h2 id="s3"><strong>目的・予算の種類との組み合わせ</strong></h2>
 <p>入札方法は、キャンペーンの目的と予算の種類によって使えるものが決まります。開発者向けドキュメント（Bidding &amp; Budgets）の組み合わせは次のとおりです。</p>
 <div aria-label="比較表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col"><p><strong>目的（課金）</strong></p>
@@ -56,7 +56,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </td></tr>
 <tr><td><p><span style="white-space:nowrap">Clicks</span>（クリック課金）</p>
 </td><td><p>自動入札／目標CPC。既存の旧方式は上限CPC</p>
-</td><td><p>成果を最大化は日予算だけ。手動は日予算・総額予算</p>
+</td><td><p>自動入札は日予算。目標CPCは原則日予算で、総額予算は対応アカウントのみ</p>
 </td></tr>
 <tr><td><p>成果最適化（クリック課金）</p>
 </td><td><p>自動入札／目標CPA。既存の旧方式はBid Cap</p>
@@ -85,21 +85,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </td><td><p>目的：<span style="white-space:nowrap">Clicks</span>、入札：成果を最大化、日予算</p>
 </td><td><p>入札額を決める材料がない段階。消化は日予算で管理する。単価の目標は保証されない</p>
 </td></tr>
-<tr><td><p>1クリックに払える上限を社内で決めている</p>
+<tr><td><p>平均クリック単価の目標を決めている</p>
 </td><td><p>目的はClicks、平均クリック単価を指定するなら目標CPC<span style="white-space:nowrap"></span></p>
 </td><td><p>目標CPCは個々のクリックに対する上限ではなく、平均額の目標。低すぎると配信が絞られるため、警告を確かめる</p>
 </td></tr>
 <tr><td><p>検証の総額を予算の設定で厳しく守りたい</p>
 </td><td><p>総額予算を選ぶ場合は、対応する入札戦略を確認する。<span style="white-space:nowrap"></span><span style="white-space:nowrap"></span></p>
-</td><td><p>総額予算を選ぶ場合は、対応する入札戦略を確認する。日予算に変えると戻せない</p>
+</td><td><p>目標入札との併用は対応アカウントのみ。日予算に変えると戻せない</p>
 </td></tr>
 <tr><td><p>成果イベントが十分な頻度で届いている</p>
 </td><td><p>目的：成果最適化、入札：成果を最大化</p>
 </td><td><p>件数を優先する。獲得単価は保証されない。まれなイベントは評価が難しいと公式も書いている</p>
 </td></tr>
-<tr><td><p>獲得単価の上限を意識して運用したい</p>
+<tr><td><p>平均獲得単価を指定して運用したい</p>
 </td><td><p>目的は成果最適化、入札は目標CPA</p>
-</td><td><p>成果1件に払ってよい額として入れる。実際の獲得単価の保証ではない</p>
+</td><td><p>目指す平均獲得単価を入れる。実際の獲得単価の保証ではない</p>
 </td></tr>
 <tr><td><p>既存顧客など特定の層に強く入札したい</p>
 </td><td><p>手動の入札＋オーディエンスの入札調整</p>
@@ -130,9 +130,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </ul>
 <p>そこで、入札を触る前に、停止・審査・予算・期間・アカウントの上限の妨げがないかを先に確かめます。公開直後に表示がなくても、明らかな妨げがなければ、配信ゼロとしてサポートに報告する前に少なくとも24時間待つよう、ヘルプは書いています。</p>
 <p>予算を使い切らないこともあります。予算の配分のヘルプは、入札方法を変えても総額予算の配分は上書きされず、<strong>低い入札は配信を絞り、予算より少ない消化になり得る</strong>と書いています。FAQも、成果最適化のキャンペーンの目的は成果を良くすることで、予算を使い切ることではないとしています。消化が予算に届かないことだけで異常とは限りません（<a href="/articles/chatgpt-ads-not-serving/">配信されないときの記事</a>）。</p>
-<p>日予算と手動の入札を組み合わせる場合は、日予算を、対象の広告グループの実効入札額（オーディエンスの入札調整を含む）より低くできません。日予算を下げるときは、先に入札を下げます。この制約は、自動入札や総額予算のキャンペーンには適用されません。</p>
+<p>日予算と手動の入札を組み合わせる場合は、日予算を、対象の広告グループの実効入札額（オーディエンスの入札調整を含む）より低くできません。日予算を下げるときは、先に入札を下げます。目標CPA・目標CPCも、チェック対象の場合は希望する日予算以下にします。停止中を含む未アーカイブの広告グループを確認します。目標額のない自動入札と総額予算は対象外です。</p>
 <h2 id="s10"><strong>オーディエンスの入札調整</strong></h2>
-<p>カスタムオーディエンス（自社の顧客リストなどから作る対象者）に当てはまる人への上限入札を、広告グループごとに0.1倍〜10倍で調整できます。設定は広告グループの「Advanced settings」→「Audience bid adjustments」です。</p>
+<p>カスタムオーディエンス（自社の顧客リストなどから作る対象者）に当てはまる人への上限入札を、広告グループごとに0.1倍〜10倍で調整できます。目標入札で倍率が表示される場合は平均目標額を調整します。APIでは倍率を設定できるのは固定入札だけです。固定入札の設定は広告グループの「Advanced settings」→「Audience bid adjustments」です。</p>
 <div aria-label="比較表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col"><p><strong>項目</strong></p>
 </th><th scope="col"><p><strong>公式の記載</strong></p>
 </th></tr>
@@ -194,7 +194,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <ul>
 <li>入札は広告グループ単位。目的と予算に応じて自動入札、目標CPC、目標CPAなどを選ぶ</li>
 <li>実際に払う額はオークションで決まる。関連性も配信量に効く</li>
-<li>「成果を最大化」は日予算だけで、入札調整は使えない（開発者向け）。総額予算なら手動の入札</li>
+<li>「成果を最大化」は日予算だけで、入札調整は使えない（開発者向け）。総額予算で目標入札を使えるのは対応アカウントのみ</li>
 <li>手動の上限CPCを利用できる場合、基本ガイドの推奨初期値は3〜5米ドルです。Bid Capは推奨額なし。上限CPM・円建ての推奨値は示されていない</li>
 <li>低い入札の警告は目安で、広告グループの更新後24時間は出ない（開発者向け）。入札を上げる前に配信の妨げを確かめる</li>
 <li>入札は1回に1つ変え、件数がたまってから判断する</li>
@@ -203,7 +203,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <h3 id="s16"><strong>出典</strong></h3>
 <ul>
 <li><a href="https://help.openai.com/en/articles/20001425-maximize-results-bid-strategy">Maximize Results Bid Strategy</a>（自動入札の仕組み、既定、保証しないこと、手動への切り替え）</li>
-<li><a href="https://help.openai.com/en/articles/20001207-ads-in-chatgpt-the-basics">Ads in ChatGPT: The Basics</a>（広告グループ単位の上限入札、上限CPCの推奨初期値、入札の強さの目安、関連性で重みづけした第二価格オークション）</li>
+<li><a href="https://help.openai.com/en/articles/20001207-ads-in-chatgpt-the-basics">Ads in ChatGPT: The Basics</a>（広告グループ単位の上限入札、上限CPCの推奨初期値、入札の強さの目安）</li>
 <li><a href="https://help.openai.com/en/articles/20001412-conversion-optimized-campaigns">Conversion-optimized Campaigns</a>（Bid Capの意味、推奨額がないこと、課金方式ごとの最適化、十分な量を見てから変える）</li>
 <li><a href="https://help.openai.com/en/articles/20001047-ads-in-chatgpt">Ads in ChatGPT</a>（関連性と入札による順番）</li>
 <li><a href="https://help.openai.com/en/articles/20001210-create-campaigns-for-chatgpt-ads">Create Campaigns for ChatGPT Ads</a>（目的と課金、予算の種類の変更）</li>

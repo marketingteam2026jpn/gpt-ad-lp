@@ -49,11 +49,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </td><td><p><a href="/articles/chatgpt-ads-ad-specs/">入稿規定</a>、<a href="/articles/chatgpt-ads-multi-image/">マルチ画像広告</a></p>
 </td></tr>
 <tr><td><p>商品フィードのキャンペーン（<span style="white-space:nowrap">Product</span> feed <span style="white-space:nowrap">campaigns</span>）</p>
-</td><td><p>商品のカタログ（商品フィード）をアップロードして広告を作るキャンペーン。商品フィードはベータです。手動アップロードした商品の有効期間は再処理設定によって変わります。</p>
+</td><td><p>商品のカタログ（商品フィード）をアップロードして広告を作るキャンペーン。商品フィードはベータです。手動アップロードで失効防止設定が表示される場合、オンなら最新ファイルを毎日再処理し、オフならアップロードから14日で失効します。</p>
 </td><td><p><a href="/articles/chatgpt-ads-product-feed/">商品フィード</a></p>
 </td></tr>
 <tr><td><p><span style="white-space:nowrap">Sponsored</span> <span style="white-space:nowrap">Agents</span></p>
-</td><td><p>広告から会話を開き、事業者のAIの担当者に商品やサービスについて質問できる形式。Sponsored Agentsは対象の広告アカウントで利用できます。</p>
+</td><td><p>広告から会話を開き、事業者のAIの担当者に商品やサービスについて質問できる形式。対象の広告アカウントで利用でき、Ads Managerで対象アカウントを選んでサイドバーの「Business agent」を確認します。</p>
 </td><td><p><a href="/articles/chatgpt-ads-formats-trends/">表示形式と最新動向</a></p>
 </td></tr>
 <tr><td><p>オークション（<span style="white-space:nowrap">auction</span>）</p>
@@ -163,15 +163,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </td><td><p><a href="/articles/chatgpt-ads-cost/">費用</a></p>
 </td></tr>
 <tr><td><p>上限入札（Max bid、<span style="white-space:nowrap">Manual</span>: Max bid）</p>
-</td><td><p>広告グループで設定する入札の上限。表示の目的では上限CPM、クリックの目的では上限CPCです。</p>
+</td><td><p>広告グループで設定する入札の上限。手動入札が利用できる場合、表示目的では上限CPM、クリック目的では上限CPCを設定します。新規のクリック目的で平均単価を指定する方法は目標CPCです。</p>
 </td><td><p><a href="/articles/chatgpt-ads-bidding/">入札戦略</a></p>
 </td></tr>
 <tr><td><p>成果を最大化（<span style="white-space:nowrap">Maximize</span> <span style="white-space:nowrap">results</span>）</p>
-</td><td><p>予算の中で結果の件数をできるだけ増やすよう、入札を自動で決めて調整する入札戦略。対象の新しい広告グループでは既定で選ばれます。特定のCPA・CPC・ROASは保証しません。</p>
+</td><td><p>現在の入札ガイドではIntelligent bidding。予算の中で結果の件数をできるだけ増やすよう、入札を自動で決めて調整する入札戦略。対象の新しい広告グループでは既定で選ばれます。特定のCPA・CPC・ROASは保証しません。</p>
 </td><td><p><a href="/articles/chatgpt-ads-bidding/">入札戦略</a></p>
 </td></tr>
 <tr><td><p>Bid Cap</p>
-</td><td><p>成果最適化のキャンペーンで、成果1件に対して入札してよい上限額。クリック課金の場合、成果1件の請求額でも、達成するCPAの保証でもありません。</p>
+</td><td><p>成果最適化の個別ヘルプが説明する入札上限。新規で平均獲得単価を指定する場合は目標CPAを使います。既存のMax Bid・Max CPCは2027年1月1日に終了予定です。クリック課金の場合、成果1件の請求額でも、達成するCPAの保証でもありません。</p>
 </td><td><p><a href="/articles/chatgpt-ads-bidding/">入札戦略</a></p>
 </td></tr>
 <tr><td><p>日予算・予算週（<span style="white-space:nowrap">Daily</span> <span style="white-space:nowrap">budget</span>、<span style="white-space:nowrap">budget</span> week）</p>
@@ -291,7 +291,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </th><th scope="col"><p><strong>詳しい記事</strong></p>
 </th></tr>
 <tr><td><p>広告ポリシー（Ads <span style="white-space:nowrap">Policies</span>）</p>
-</td><td><p>掲載面・広告の内容・広告主についての方針と、審査の進め方をまとめた文書。2026年11月4日時点の版はv1.8（2026年12月9日更新）です。</p>
+</td><td><p>掲載面・広告の内容・広告主についての方針と、審査の進め方をまとめた文書。2026年12月11日時点の版はv1.8（2026年12月9日更新）です。</p>
 </td><td><p><a href="/articles/chatgpt-ads-policy-review/">審査</a></p>
 </td></tr>
 <tr><td><p>規制領域の国別表（Ads <span style="white-space:nowrap">Policy</span> <span style="white-space:nowrap">Eligibility</span> <span style="white-space:nowrap">Table</span>）</p>
@@ -350,7 +350,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p><strong>Q. 社内の資料にこの用語集の訳語を使ってもよいですか。</strong> 本記事の訳語は当社の訳で、OpenAIの公式の日本語訳ではありません。英語の表記を併記しておくと、画面やヘルプと照らしやすくなります。日々の確認で使う項目は<a href="/articles/chatgpt-ads-checklist/">運用チェックリストの記事</a>にまとめています。</p>
 <h2 id="s11"><strong>まとめ</strong></h2>
 <ul>
-<li>ChatGPT広告の用語を、6つの分野・67項目で整理した。意味は2026年11月4日時点の公式資料の説明どおり</li>
+<li>ChatGPT広告の用語を、6つの分野・67項目で整理した。12月11日に変更を確認した用語は現行の説明を掲載</li>
 <li>取り違えやすいのは、成果最適化と課金、日予算と予算週、支払いしきい値と予算、帰属期間とレポート、コンテキストヒントとキーワード</li>
 <li>資料ごとに表記が違う点（Views と Reach、確認の呼び方）は「分からないこと」に挙げた</li>
 <li>社内の報告では、成果の定義・帰属期間・提供段階を添えて、言葉のずれを防ぐ</li>
@@ -371,7 +371,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <li><a href="https://openai.com/policies/ad-policies/">OpenAI Ads Policies</a>（版、センシティブな文脈、画面の模倣）</li>
 <li><a href="https://developers.openai.com/ads/api-reference/authentication">Authentication（開発者向け）</a>（APIキーの範囲）</li>
 </ul>
-<p>いずれも2026年11月4日に本文を確認しています。</p>
+<p>初版の資料は11月4日、12月版で更新した用語の資料は12月11日に確認しました。</p>
 <p>今回確認した資料：<a href="https://help.openai.com/en/articles/20001634-bidding-strategies-and-pricing-for-chatgpt-ads" target="_blank" rel="noopener noreferrer">入札戦略と価格</a>。</p>
 <h3 id="s13"><strong>変更履歴</strong></h3>
 <div aria-label="比較表（横にスクロールできます）" class="table-scroll" role="region" tabindex="0"><table><tr><th scope="col"><p><strong>日付</strong></p>

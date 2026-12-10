@@ -156,7 +156,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <ul>
 <li>集計の単位は、アカウント・キャンペーン・広告グループ・広告。1行が何を表すかは集計の単位で決まる</li>
 <li>CTRは比率で返る（0.04は4%）。消化額・CPC・CPMは通貨の単位（12.50のように）で、予算の設定に使う100万分の1の単位（micros）ではない</li>
-<li>帰属期間と日付の基準は、指定しなければクリック30日・ビュー1日・広告に接触した時刻。それぞれ独立に既定が入る</li>
+<li>Reportingガイドではクリック30日・ビュー1日・広告接触日が既定。Account Insights参照仕様は全省略時にアカウントの既定を使用</li>
 <li>Ads Managerと比べるときは、同じ期間・日付の基準・帰属期間にそろえる</li>
 <li>成果の数字は1日ごとの処理で更新され、少なくとも1日待つよう書かれている</li>
 </ul>
@@ -206,7 +206,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <h2 id="s9"><strong>この記事で分からないこと</strong></h2>
 <ul>
 <li><strong>成果の合計にビュー経由を含めるか。</strong> ヘルプ・開発者向けのReportingと、開発者向けのPixel・Conversions APIのページで記述が分かれています。自社のAds Managerで帰属期間の設定と内訳を確かめます</li>
-<li><strong>Ads Managerの画面で、帰属期間と日付の基準の初期値が何か。</strong> APIの既定（クリック30日・ビュー1日・広告に接触した時刻）と同じとは限りません</li>
+<li><strong>Ads Managerの画面で、帰属期間と日付の基準の初期値が何か。</strong> Reportingガイドの既定はクリック30日・ビュー1日・広告接触日です。Account Insightsの参照仕様では、帰属条件をすべて省略した場合はアカウントの既定ポリシーに従います。 画面と比較する際は条件を明示します</li>
 <li><strong>Ads Managerの画面で、過去の数字をどこまでさかのぼれるか。</strong> 保存期間はAPIの説明だけです</li>
 <li><strong>画面のプラットフォームの内訳に「unknown」が出るか。</strong> APIの説明では、WindowsとmacOSのアプリの活動が unknown に入ります</li>
 <li><strong>画面で、キャンペーンの成果に設定していないイベントの帰属をどう見られるか。</strong> APIの説明だけです</li>
@@ -267,7 +267,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </td><td><p>11月の定期確認。指標と反映の時間、成果の列の設定、内訳とプラットフォームの unknown、レポートの保存期間、請求書の期間の説明、GA4 Conversions の列に変更がないことを確認</p>
 </td></tr>
 <tr data-edition="2026-12"><td><p>2026年12月11日</p>
-</td><td><p>12月版に更新。リーチ・フリークエンシーの定義と重複を反映。</p>
+</td><td><p>12月版に更新。リーチ・フリークエンシーの定義と重複を反映。全省略時のAPI帰属条件の資料差も追記。</p>
 </td></tr>
 </table></div>
 <p><strong>次回確認予定：2027年1月上旬。</strong> 画面の帰属期間の初期値、プラットフォームの unknown の表示、レポートの保存期間、GA4 Conversions の列の説明、ビュー経由の記述の食い違いを確認します。公式ヘルプは随時更新されるため、月1回の定点確認で見直します。</p>

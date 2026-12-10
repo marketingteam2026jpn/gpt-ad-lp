@@ -30,7 +30,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </th></tr>
 <tr><td><p>成果がWebサイトの中で完結し、サーバー側の開発の余裕がない</p>
 </td><td><p><span style="white-space:nowrap">Pixel</span>のみから始める</p>
-</td><td><p><span style="white-space:nowrap">oppref</span>の保存や自動詳細マッチングを<span style="white-space:nowrap">Pixel</span>が自動で行う</p>
+</td><td><p><span style="white-space:nowrap">oppref</span>をPixelが保存する。自動詳細マッチングは有効な場合に動作する</p>
 </td></tr>
 <tr><td><p>注文や申込がサーバーで確定し、ブラウザの完了ページを通らないことがある</p>
 </td><td><p><span style="white-space:nowrap">Pixel</span>と併用</p>
@@ -256,7 +256,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <li>[ ] 同意の扱いとプライバシーポリシーの記載を確かめた</li>
 </ul>
 <h2 id="s13"><strong>よくある質問</strong></h2>
-<p><strong>Q. PixelなしでCAPIだけでも計測できますか。</strong> できます。データソースのPixel IDは必要ですが、ブラウザにPixelを設置する必要はありません。ただし、Pixelが自動で行うopprefの受け取りと保存、自動詳細マッチングはなくなります。opprefをLPからサーバーまで受け渡す仕組みを自分で作ることになります。開発者向けドキュメントとヘルプは、両方を使うことを勧めています。</p>
+<p><strong>Q. PixelなしでCAPIだけでも計測できますか。</strong> できます。データソースのPixel IDは必要ですが、ブラウザにPixelを設置する必要はありません。ただし、Pixelによるopprefの受け取り・保存や、設定を有効にした場合の自動詳細マッチングは使えません。opprefをLPからサーバーまで受け渡す仕組みを自分で作ることになります。開発者向けドキュメントとヘルプは、両方を使うことを勧めています。</p>
 <p><strong>Q. 電話での問い合わせや店舗での購入も送れますか。</strong> action_source には phone_call（電話）・physical_store（店舗）・offline などの値があり、送ること自体はできる形になっています。LiveRampの連携には、店舗での購入などオフラインの成果の手順もあります。ただし、こうした成果がどのように広告のクリックや表示に結びつけられるかは書かれていません。当社は、まずWebで起きる成果で計測を固め、オフラインの成果は別の指標として扱うことを勧めます。</p>
 <p><strong>Q. 顧客情報を送らないと、成果は計上されませんか。</strong> user の項目は任意で、送らなくてもイベントは受け付けられます。広告への結びつけには、opprefや照合の情報などが使われます。ただし、イベント品質の評価では、メールアドレスや顧客IDが少ないと警告が出ることがあります。送るかどうかは、照合の改善と、プライバシーポリシー・同意の設計を合わせて判断します（当社の見解）。</p>
 <p><strong>Q. 送信に失敗したイベントは、どうすればよいですか。</strong> エラーの内容を記録し、形式・Pixel ID・キーを確かめます。1件の不正なイベントでまとまり全体が失敗するため、どのイベントが原因かを調べ、直してから送ります。届いたか分からない場合に再送するときは、元のイベントIDと元の時刻を使います。新しいIDにすると、別の成果として数えられる恐れがあります。</p>
@@ -298,7 +298,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </td><td><p>11月の定期確認。CAPIの位置づけ、重複の見分け方、顧客情報のリストの上限とHTTP 400、すべての成果を送る勧め、実装ツール（Stape・Datahash）、ビュー経由の記述に変更がないことを確認</p>
 </td></tr>
 <tr data-edition="2026-12"><td><p>2026年12月11日</p>
-</td><td><p>12月版に更新。クリック参照値とブラウザー識別子の保存期間を反映。</p>
+</td><td><p>12月版に更新。クリック参照値とブラウザー識別子の保存期間を反映。Web Pixelの自動詳細マッチングの地域条件を明記。</p>
 </td></tr>
 </table></div>
 <p><strong>次回確認予定：2027年1月上旬。</strong> CAPIのページのビュー経由の記述、顧客情報のリストの上限、カスタムイベントで送れる項目、オフラインの成果の扱い、実装ツールの追加を確認します。公式ヘルプは随時更新されるため、月1回の定点確認で見直します。</p>

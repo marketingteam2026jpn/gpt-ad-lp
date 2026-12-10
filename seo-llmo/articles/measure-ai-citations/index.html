@@ -52,7 +52,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </th></tr>
 <tr><td><p><span style="white-space:nowrap">Google</span> の AIによる概要・AIモード</p>
 </td><td><p><span style="white-space:nowrap">Search</span> <span style="white-space:nowrap">Console</span> の検索パフォーマンス（ウェブ）と生成 AI パフォーマンス レポート</p>
-</td><td><p>表示回数（ページ・国・デバイス・日付別）、クリック（検索パフォーマンスの合計の中で）</p>
+</td><td><p>クリック数・表示回数・CTR（ページ・国・デバイス・日付別）</p>
 </td><td><p>生成AIのレポートの検索語別の内訳（ヘルプのディメンションにない）</p>
 </td></tr>
 <tr><td><p><span style="white-space:nowrap">Microsoft</span> の <span style="white-space:nowrap">Copilot</span>・Bing のAIの要約</p>
@@ -93,7 +93,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </table></div>
 <p>これに加えて、Search Console には「生成 AI パフォーマンス レポート」があります。ヘルプは、2026年8月31日時点ですべてのサイトに提供したと書いています。</p>
 <ul>
-<li><strong>数えるもの</strong>：AIによる概要とAIモードで、自社サイトへのリンクが利用者に表示された回数（インプレッション）。ヘルプが説明している指標は表示回数で、クリックの説明はありません</li>
+<li><strong>数えるもの</strong>：AIによる概要とAIモードで、自社サイトへのリンクが利用者に表示された回数（インプレッション）。対象機能から自社サイトへのクリック数とCTRも確認できます</li>
 <li><strong>分け方</strong>：ページ（リダイレクト後の最終的なURL。多くは正規URLに集計）、国、日付（太平洋時間）、デバイス。ヘルプが挙げるディメンションはこの4つで、通常の検索パフォーマンスにある検索語（クエリ）は含まれていません</li>
 <li><strong>検索の種類</strong>：テキストの検索と、画像を使った検索（Google レンズ、かこって検索など）でフィルタできる</li>
 <li><strong>注意</strong>：グラフはサイト全体で集計し、同じサイトの2つのリンクが1つの回答に出ても1回と数える。最新のデータは暫定値で数時間で変わることがある。表の1,000行の制限など、通常の検索パフォーマンスの制限も当てはまる</li>
@@ -239,7 +239,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <h2 id="s11"><strong>この記事で分からないこと</strong></h2>
 <ul>
 <li><strong>ChatGPT・Perplexity・Claude の回答での表示回数。</strong> 本記事で確認した各社の資料に、サイト運営者が確かめる公式の画面はありませんでした。</li>
-<li><strong>生成 AI パフォーマンス レポートのクリックと検索語。</strong> ヘルプが説明するのは表示回数と4つのディメンションです。</li>
+<li><strong>生成 AI パフォーマンス レポートの検索語別内訳。</strong> 指標はクリック数・表示回数・CTRです。内訳はページ・国・日付・端末で、検索語は含まれません。</li>
 <li><strong>Bing Webmaster Tools の AI Performance の更新頻度・保存期間。</strong> ヘルプのページの本文を確認できませんでした。</li>
 <li><strong>ChatGPT からのリンクに付くパラメータ。</strong> 現在の OpenAI の資料で記載を確認できませんでした。</li>
 <li><strong>GA4 の AI アシスタントの分類が、2026年5月13日より前のデータにも当てはまるか。</strong> ヘルプに記載がありません。</li>
@@ -257,7 +257,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <li>[ ] 報告で、公式の数字・ツールの推計・手作業の確認を分けて書いている</li>
 </ul>
 <h2 id="s13"><strong>よくある質問</strong></h2>
-<p><strong>Q. Search Console で、AIによる概要からのクリックだけを取り出せますか。</strong> 本記事で確認したヘルプの範囲では、取り出す方法は書かれていません。AIによる概要・AIモードのクリックは、検索パフォーマンス（ウェブ）の合計の中に含まれます。生成 AI パフォーマンス レポートのヘルプが説明しているのは表示回数です。</p>
+<p><strong>Q. Search Console で、AIによる概要からのクリックだけを取り出せますか。</strong> 専用レポートでAIによる概要とAIモードを合わせたクリック数・表示回数・CTRを確認できます。公式ヘルプに、AIによる概要だけを選ぶ内訳はありません。</p>
 <p><strong>Q. GA4 で ChatGPT からの流入が「参照（Referral）」に入っています。</strong> 2026年5月13日の更新で、AIのアシスタントからの流入は既定のチャネルグループの「AI アシスタント」に分類されるようになりました。レポートで既定のチャネルグループではなく、主要なチャネルグループやカスタム チャネルグループを選んでいる場合、その定義にAIのチャネルがなければ、従来どおり別のチャネルに入ると考えられます（当社の見解）。カスタム チャネルグループでAIのチャネルを作るなら、Google のヘルプのとおり「参照」より上に並べます。</p>
 <p><strong>Q. AIによる概要に出ているのに、GA4 では流入が見当たりません。</strong> GA4 では、AIによる概要・AIモードからの流入は「オーガニック検索」に含まれ、AI アシスタントには入りません。Search Console の生成 AI パフォーマンス レポートで、AI機能での表示を確かめます。</p>
 <p><strong>Q. 定点確認は、何問くらい必要ですか。</strong> 決まった数はありません。当社は、検討の段階（指名・比較・課題・地域）ごとに数問ずつ、合計20〜30問から始めることを勧めています。少なすぎると偶然の変化に振り回され、多すぎると続きません。結果は標本として扱い、全体の傾向と言い切らないことが大切です。</p>
@@ -265,7 +265,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <h2 id="s14"><strong>まとめ</strong></h2>
 <ul>
 <li>AIでの見え方は、言及・引用・流入・成果に分けて測る。1つの数字にまとめない</li>
-<li>Google は Search Console で AIによる概要・AIモードのクリック数・表示回数・CTR（生成 AI パフォーマンス レポート、2026年8月31日時点で全サイトに提供）。クリックは検索パフォーマンスの合計の中</li>
+<li>Google は Search Console で AIによる概要・AIモードのクリック数・表示回数・CTR（生成 AI パフォーマンス レポート、2026年8月31日時点で全サイトに提供）。クリックは専用レポートでも確認できる</li>
 <li>Microsoft は Bing Webmaster Tools の AI Performance（プレビュー）で Copilot などでの引用の回数。引用は流入ではない</li>
 <li>GA4 は2026年5月13日から「AI アシスタント」のチャネル。Google のAI機能からの流入はオーガニック検索に入る</li>
 <li>ChatGPT・Perplexity・Claude の表示回数を見る公式の画面はない。質問を決めた定点確認で補い、推移で見る</li>
